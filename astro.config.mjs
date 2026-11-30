@@ -34,6 +34,9 @@ export default defineConfig({
         './src/styles/content.css',
       ],
       social: [
+        { label: 'Discord', icon: 'discord', href: 'https://discord.gg/Tza3V9aNBx' },
+        { label: 'X', icon: 'x.com', href: 'https://x.com/bitcoinunified' },
+        { label: 'Telegram', icon: 'telegram', href: 'https://t.me/bitcoinunified' },
         { label: 'GitHub', icon: 'github', href: 'https://github.com/bitcoinuniverseio/docs-inscribe' },
         { label: 'Open Inscribe', icon: 'external', href: 'https://inscribe.bitcoinuniverse.io' },
       ],
