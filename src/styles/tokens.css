@@ -2,7 +2,7 @@
   Inscribe documentation design tokens: the Bitcoin Creation Studio system.
 
   Source of truth is the established Universe and Inscribe brand: warm neutral
-  surfaces, graphite structural rules, controlled bitcoin-orange emphasis, and
+  surfaces, graphite structural rules, the Universe brand pink for emphasis, and
   semantic states that never rely on hue alone. Light is the primary theme;
   dark is a full-parity translation, not an afterthought. Layers:
   tokens (this file) -> base -> components -> content.
@@ -25,11 +25,11 @@
   --ins-ink-2: #4d4a43;
   --ins-ink-3: #6e6a61;
 
-  /* Controlled bitcoin-orange emphasis */
-  --ins-accent: #b35500;
-  --ins-accent-strong: #944600;
-  --ins-accent-soft: #f7e3cc;
-  --ins-accent-ink: #6b3504;
+  /* Universe brand pink, matched to the Inscribe app (--bu-brand) */
+  --ins-accent: #c40054;
+  --ins-accent-strong: #a3004f;
+  --ins-accent-soft: #fbe1ec;
+  --ins-accent-ink: #7a003b;
 
   /* Semantic states: never hue-only, always paired with a label */
   --ins-success: #1e7a46;
@@ -108,10 +108,10 @@
   --ins-ink-2: #c9c4b8;
   --ins-ink-3: #99948a;
 
-  --ins-accent: #e88b34;
-  --ins-accent-strong: #f0a45c;
-  --ins-accent-soft: #3a2a17;
-  --ins-accent-ink: #f6c894;
+  --ins-accent: #ff7fb0;
+  --ins-accent-strong: #ffa3c8;
+  --ins-accent-soft: #3a1626;
+  --ins-accent-ink: #ffc6dc;
 
   --ins-success: #55c387;
   --ins-success-soft: #1b2e23;

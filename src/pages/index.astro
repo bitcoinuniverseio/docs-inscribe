@@ -1,74 +1,95 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro'
 import type { Props } from '@astrojs/starlight/props'
+import { Image } from 'astro:assets'
+import logo from '../assets/logo.webp'
+
+const base = '/docs-inscribe'
+
+const paths = [
+  {
+    href: `${base}/guided/`,
+    step: '1',
+    title: 'Plan it',
+    desc: 'Say what you want to make. Get the steps, the cost, and the checks.',
+  },
+  {
+    href: `${base}/practice/`,
+    step: '2',
+    title: 'Practice it',
+    desc: 'Try the real screens with sample data. No wallet, no spending.',
+  },
+  {
+    href: 'https://inscribe.bitcoinuniverse.io',
+    step: '3',
+    title: 'Make it',
+    desc: 'Open Inscribe, review the full cost, and sign in your own wallet.',
+  },
+]
+
+const tools = [
+  { href: `${base}/labs/protocols/`, title: 'Compare protocols', desc: 'Which one fits what you are making.' },
+  { href: `${base}/labs/transaction-review/`, title: 'Read a transaction', desc: 'Every fee, explained before you sign.' },
+  { href: `${base}/visual-guides/`, title: 'See every screen', desc: 'Step-by-step pictures of each workspace.' },
+  { href: `${base}/recovery/navigator/`, title: 'Fix a stuck order', desc: 'Describe what happened. Get the next step.' },
+]
 ---
 
-<StarlightPage frontmatter={{ title: 'Inscribe documentation', description: 'Plan, practice, create, and recover Bitcoin digital artifacts: the learning environment around the Inscribe studio.', slug: 'index' }} {...(Astro.props as Props)}>
-  <section class="ins-hero">
-    <p class="ins-badge ins-badge--released">All released workspaces covered</p>
-    <h1>Make something on Bitcoin and know exactly what you are doing.</h1>
+<StarlightPage
+  frontmatter={{
+    title: 'Inscribe documentation',
+    description: 'Learn to make inscriptions, tokens and runes on Bitcoin with Inscribe. See every cost before you sign.',
+    slug: 'index',
+    tableOfContents: false,
+    ownHeading: true,
+  }}
+  {...(Astro.props as Props)}
+>
+  <section class="ins-hero" aria-labelledby="hero-title">
+    <Image src={logo} alt="" width={56} height={56} class="ins-hero__logo" loading="eager" />
+    <h1 id="hero-title">Make it on Bitcoin. Know the cost before you sign.</h1>
     <p class="ins-hero__lede">
-      Inscribe turns the public documentation from an article library into a learning environment: a guided planner,
-      a protocol decision lab, a safe practice studio built from the real interface, visual walkthroughs, a
-      transaction safety lab, and a recovery navigator that tells you the next move when something stops moving.
+      Guides for inscriptions, tokens and runes. Every step shows what it costs and what stays safe in your wallet.
     </p>
+    <p class="ins-hero__actions">
+      <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io">Open Inscribe</a>
+      <a class="ins-cta" href={`${base}/guided/`}>Plan my first creation</a>
+    </p>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <h2 id="how-title" class="ins-section-title">Three steps</h2>
+    <ol class="ins-steps">
+      {paths.map((p) => (
+        <li>
+          <a href={p.href}>
+            <span class="ins-steps__num" aria-hidden="true">{p.step}</span>
+            <span class="ins-entry__title">{p.title}</span>
+            <span class="ins-entry__desc">{p.desc}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-labelledby="tools-title">
+    <h2 id="tools-title" class="ins-section-title">Tools</h2>
     <ul class="ins-entry-grid">
-      <li>
-        <a href="/docs-inscribe/guided/">
-          <span class="ins-entry__title">What are you trying to make?</span>
-          <span class="ins-entry__desc">Answer a few questions; get an evidence-backed plan with every cost and safety check named.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/docs-inscribe/practice/">
-          <span class="ins-entry__title">Practice without spending</span>
-          <span class="ins-entry__desc">The real Inscribe interface against fixtures. No wallet, no network, no transactions.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/docs-inscribe/visual-guides/">
-          <span class="ins-entry__title">See every screen</span>
-          <span class="ins-entry__desc">Deterministic walkthrough captures, one per released workspace, with text equivalents.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/docs-inscribe/labs/protocols/">
-          <span class="ins-entry__title">Protocol Decision Lab</span>
-          <span class="ins-entry__desc">Which verified workflow fits your scenario, and what materially changes between valid choices.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/docs-inscribe/labs/transaction-review/">
-          <span class="ins-entry__title">Transaction Review Lab</span>
-          <span class="ins-entry__desc">Fee anatomy, transaction dissection, and wallet-review practice before real money moves.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/docs-inscribe/recovery/navigator/">
-          <span class="ins-entry__title">Something went wrong</span>
-          <span class="ins-entry__desc">The Recovery Navigator turns your situation into a diagnosis and a next action.</span>
-        </a>
-      </li>
+      {tools.map((t) => (
+        <li>
+          <a href={t.href}>
+            <span class="ins-entry__title">{t.title}</span>
+            <span class="ins-entry__desc">{t.desc}</span>
+          </a>
+        </li>
+      ))}
     </ul>
   </section>
 
-  <section aria-labelledby="release-state">
-    <h2 id="release-state">Released, deployment controlled, and read only are different things</h2>
+  <section aria-labelledby="read-title">
+    <h2 id="read-title" class="ins-section-title">Prefer to read?</h2>
     <p>
-      This documentation never calls a capability available when it is merely present in code. Every workflow in the
-      planner and every row in the protocol lab carries three separate states: whether it is implemented, whether the
-      current deployment enables it, and whether the live sources are healthy right now. When a live status cannot be
-      reached, the site shows <strong>unknown</strong>, never a blank or a zero.
-    </p>
-  </section>
-
-  <section aria-labelledby="traditional">
-    <h2 id="traditional">Prefer plain documentation?</h2>
-    <p>
-      Every interactive surface rests on static guides that read without JavaScript. Start with
-      <a href="/docs-inscribe/start/what-you-can-create/">what you can create</a>, then read
-      <a href="/docs-inscribe/create/what-it-costs/">what a transaction costs</a> and
-      <a href="/docs-inscribe/safety/asset-safety/">how asset safety works</a>.
+      Start with <a href={`${base}/start/what-you-can-create/`}>what you can create</a>, then <a href={`${base}/create/what-it-costs/`}>what it costs</a> and <a href={`${base}/safety/asset-safety/`}>how your assets stay safe</a>.
     </p>
   </section>
 </StarlightPage>

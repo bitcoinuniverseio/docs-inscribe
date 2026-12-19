@@ -36,12 +36,8 @@
 
 /* Provenance strip: provenance and last verification under every material page */
 .ins-provenance {
-  margin: 0.5rem 0 1.5rem;
-  padding: 0.55rem 0.9rem;
-  border: var(--ins-frame);
-  border-left: 3px solid var(--ins-line-strong);
-  border-radius: var(--ins-radius);
-  background: var(--ins-surface);
+  margin: 0.4rem 0 0;
+  padding: 0;
   font-size: var(--ins-text-sm);
   color: var(--ins-ink-3);
   display: flex;
@@ -393,28 +389,95 @@ ul[data-testid="protocol-matches"] > li::marker {
 
 /* Homepage hero */
 .ins-hero {
-  padding: 2.5rem 0 1.5rem;
-  max-width: 60rem;
+  padding: 2.5rem 0 1rem;
+  max-width: 52rem;
+}
+.ins-hero__logo {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  margin: 0 0 1.25rem;
+  box-shadow: 0 6px 24px -8px color-mix(in srgb, var(--ins-accent) 60%, transparent);
 }
 .ins-hero h1 {
-  font-size: clamp(1.9rem, 5vw, 3rem);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  margin: 0 0 0.8rem;
+  font-size: clamp(2rem, 5.5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.9rem;
+  text-wrap: balance;
 }
 .ins-hero__lede {
   font-size: var(--ins-text-lg);
   color: var(--ins-ink-2);
-  max-width: 44rem;
+  max-width: 38rem;
+  text-wrap: pretty;
 }
-.ins-entry-grid {
+.ins-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+}
+.sl-markdown-content .ins-cta,
+.ins-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--ins-line-strong);
+  color: var(--ins-ink);
+  background: var(--ins-surface);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--ins-duration) ease, background-color var(--ins-duration) ease,
+    border-color var(--ins-duration) ease;
+}
+.ins-cta:hover { border-color: var(--ins-accent); transform: translateY(-1px); }
+.ins-cta:active { transform: translateY(0); }
+.sl-markdown-content .ins-cta--primary,
+.ins-cta--primary {
+  background: #c40054;
+  border-color: #c40054;
+  color: #ffffff;
+}
+.ins-cta--primary:hover { background: #a80048; border-color: #a80048; color: #ffffff; }
+.ins-section-title {
+  font-size: var(--ins-text-lg);
+  margin: 2.25rem 0 0.25rem;
+}
+.ins-steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: 0.9rem;
-  margin: 1.5rem 0;
+  margin: 1rem 0;
   padding: 0;
   list-style: none;
 }
+.ins-steps li { margin: 0; }
+.ins-steps__num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--ins-accent-soft);
+  color: var(--ins-accent-ink);
+  font-weight: 700;
+  font-size: var(--ins-text-sm);
+  margin-bottom: 0.35rem;
+}
+.ins-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.ins-entry-grid li { margin: 0; }
+.ins-steps a,
 .ins-entry-grid a {
   display: flex;
   flex-direction: column;
@@ -428,22 +491,34 @@ ul[data-testid="protocol-matches"] > li::marker {
   text-decoration: none;
   height: 100%;
   box-sizing: border-box;
-  transition: border-color var(--ins-duration) ease;
+  transition: border-color var(--ins-duration) ease, transform var(--ins-duration) ease,
+    box-shadow var(--ins-duration) ease;
 }
+.ins-steps a:hover,
 .ins-entry-grid a:hover {
   border-color: var(--ins-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.35);
 }
+.ins-steps .ins-entry__title,
 .ins-entry-grid .ins-entry__title {
   font-weight: 700;
   display: block;
   line-height: 1.35;
   color: var(--ins-ink);
 }
+.ins-steps .ins-entry__desc,
 .ins-entry-grid .ins-entry__desc {
   font-size: var(--ins-text-sm);
   color: var(--ins-ink-3);
   display: block;
-  line-height: 1.4;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ins-cta:hover,
+  .ins-steps a:hover,
+  .ins-entry-grid a:hover { transform: none; }
 }
 
 /* Visual guide library card grid and modern layout */
@@ -592,4 +667,16 @@ ul[data-testid="protocol-matches"] > li::marker {
     forced-color-adjust: none;
     border: 1px solid CanvasText;
   }
+}
+
+/* A page that owns its heading leaves the title panel empty: drop the panel. */
+.content-panel:has(> .sl-container:empty) {
+  display: none;
+}
+.ins-provenance a {
+  color: var(--ins-accent-strong);
+}
+.sl-container > h1#_top {
+  line-height: 1.15;
+  text-wrap: balance;
 }

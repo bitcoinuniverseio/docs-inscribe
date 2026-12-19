@@ -1,16 +1,24 @@
 ---
-import type { Props } from '@astrojs/starlight/props'
-
-/** Renders the page title, then the provenance strip when frontmatter carries verification data. */
-const { frontmatter = {} } = Astro.props ?? {}
-const verified = frontmatter.lastVerified as string | undefined
+/**
+ * Renders the page title, then the provenance strip when frontmatter carries
+ * verification data. Starlight passes no props to PageTitle, so the page data
+ * comes from the route. A page that writes its own top heading (an `ownHeading`
+ * flag, or a body that opens with a level-one Markdown heading) gets no second
+ * h1 here.
+ */
+const route = Astro.locals.starlightRoute
+const data = (route?.entry?.data ?? {}) as Record<string, unknown>
+const body = (route?.entry as { body?: string } | undefined)?.body ?? ''
+const ownsHeading = data.ownHeading === true || /^#\s/m.test(body)
+const provenance = (typeof data.provenance === 'object' && data.provenance) || {}
+const verified = (data.lastVerified ?? (provenance as Record<string, unknown>).lastVerified) as string | Date | undefined
+const verifiedText = verified instanceof Date ? verified.toISOString().slice(0, 10) : verified
 ---
 
-<h1 id="_top">{frontmatter.title}</h1>
-{verified && (
+{!ownsHeading && <h1 id="_top">{route?.entry?.data?.title}</h1>}
+{verifiedText && (
   <p class="ins-provenance">
-    <span><strong>Verified:</strong> {verified}</span>
-    <span><strong>Source:</strong> <a class="ins-print-url" href="https://github.com/bitcoinuniverseio/docs-inscribe">docs-inscribe</a> on the develop branch</span>
-    <span><strong>Authoritative quote:</strong> always the live app</span>
+    <span>Checked {verifiedText}</span>
+    <span>Prices and status: always the <a href="https://inscribe.bitcoinuniverse.io">live app</a></span>
   </p>
 )}

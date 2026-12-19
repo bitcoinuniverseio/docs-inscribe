@@ -24,7 +24,8 @@ export default defineConfig({
       title: 'Inscribe',
       description:
         'Create Bitcoin digital artifacts with confidence: plan an inscription, compare protocols, practice safely, understand every cost, and recover when something goes wrong.',
-      favicon: '/favicon.svg',
+      favicon: '/favicon.png',
+      logo: { src: './src/assets/logo.webp', alt: '' },
       customCss: [
         '@fontsource-variable/inter',
         '@fontsource-variable/jetbrains-mono',
