@@ -70,6 +70,11 @@ they are how the protocol works.
 - **SRC-101** registers permanent Bitcoin domain names ending `.sats` or `.btc`, funded by
   one signature.
 
+## On a phone
+
+Token pages show one thing at a time. Switch between **Tokens** and **Mint** at the top.
+Tapping **Mint** on a token opens the form with that token filled in.
+
 ## When an index is slow or not answering
 
 Minting does not wait for an index. The token list and the remaining supply may be missing
