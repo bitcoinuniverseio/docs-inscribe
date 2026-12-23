@@ -38,6 +38,9 @@ permanently on Bitcoin.
 
 For anything you want to hold, transfer, or see in your wallet, use Ordinals.
 
+With OP_RETURN, the form tells you when your data passes 79 bytes. Some miners may skip larger
+records, so they can take longer to confirm.
+
 ## Safety considerations
 
 - **Text is public and permanent.** Anyone can read it, forever. Do not inscribe anything

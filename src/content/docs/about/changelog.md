@@ -17,6 +17,15 @@ number to quote. What identifies a build is its commit, and the footer of every 
 app names the build you are looking at. See
 [release evidence](/docs-inscribe/reference/release-evidence/).
 
+## 2026-12-23: mint links and clearer outages
+
+### Changed
+
+- [Mint a token](/docs-inscribe/create/mint-a-token/#on-a-phone) covers shared mint links, which
+  open the form with the token filled in, and what a list that did not load looks like.
+- [Inscribe text](/docs-inscribe/create/inscribe-text/#where-the-text-can-go) explains the
+  79-byte note on OP_RETURN.
+
 ## 2026-12-22: simpler wallet pages
 
 ### Changed
