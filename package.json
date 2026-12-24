@@ -28,6 +28,7 @@
     "test:e2e": "node scripts/test-e2e.mjs",
     "llms": "node scripts/generate-machine-readable.mjs",
     "test": "npm run check:copy && npm run check:public-safety && npm run check:manifest && npm run check:learning-manifest && npm run check:app-intents && npm run check:visual-coverage && npm run check:media-freshness && npm run check:practice-safety && npm run check:structured-data && npm run check:machine-readable && npm run check:markdown && npm run test:learning",
+    "capture:screens": "node scripts/capture-live-screens.mjs",
     "serve:dist": "node scripts/serve-dist.mjs"
   },
   "dependencies": {

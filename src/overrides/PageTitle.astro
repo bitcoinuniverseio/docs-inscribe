@@ -16,9 +16,4 @@ const verifiedText = verified instanceof Date ? verified.toISOString().slice(0, 
 ---
 
 {!ownsHeading && <h1 id="_top">{route?.entry?.data?.title}</h1>}
-{verifiedText && (
-  <p class="ins-provenance">
-    <span>Checked {verifiedText}</span>
-    <span>Prices and status: always the <a href="https://inscribe.bitcoinuniverse.io">live app</a></span>
-  </p>
-)}
+{verifiedText && <p class="ins-provenance">Checked {verifiedText}</p>}

@@ -30,11 +30,12 @@
   --ins-accent-strong: #a3004f;
   --ins-accent-soft: #fbe1ec;
   --ins-accent-ink: #7a003b;
+  --ins-on-accent: #ffffff;
 
   /* Semantic states: never hue-only, always paired with a label */
   --ins-success: #1e7a46;
   --ins-success-soft: #dff0e5;
-  --ins-warning: #9a6b00;
+  --ins-warning: #7a5400;
   --ins-warning-soft: #f6ecd0;
   --ins-danger: #b3321c;
   --ins-danger-soft: #f8e2dc;
@@ -53,7 +54,7 @@
   --ins-frame-strong: 2px solid var(--ins-ink);
 
   /* Typography scale */
-  --ins-text-sm: 0.875rem;
+  --ins-text-sm: 1rem;
   --ins-text-base: 1rem;
   --ins-text-lg: 1.125rem;
 
@@ -112,6 +113,7 @@
   --ins-accent-strong: #ffa3c8;
   --ins-accent-soft: #3a1626;
   --ins-accent-ink: #ffc6dc;
+  --ins-on-accent: #1a120a;
 
   --ins-success: #55c387;
   --ins-success-soft: #1b2e23;

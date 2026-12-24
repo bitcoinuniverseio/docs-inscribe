@@ -4,7 +4,6 @@ description: 'Route-aware preview images and the noindex rules for private surfa
 category: reference
 lastVerified: 2026-09-01
 ---
-# Route-aware link previews
 
 Universe Inscribe gives every public, shareable destination a designed large-card preview. The title, description, authoritative URL, visual family, and image identify the page being shared instead of repeating a generic Bitcoin logo.
 

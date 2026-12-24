@@ -25,19 +25,46 @@ function parseFrontmatter(source) {
   return { fm, body: source.slice(match[0].length) }
 }
 
+const coverage = JSON.parse(readFileSync(join(root, 'src', 'data', 'protocol-coverage.json'), 'utf8'))
+
+/** Plain text for the pictures and data an .mdx page draws. */
+function plainBody(source) {
+  return source
+    .replace(/^(?:import|export) .*$/gm, '')
+    .replace(/<CostBar\s+title="([^"]*)"\s+totalLabel="([^"]*)"\s+parts=\{\[([\s\S]*?)\]\}\s*\/>/g, (_, title, totalLabel, list) => {
+      const parts = [...list.matchAll(/label: '([^']*)', who: '([^']*)', sats: (\d+)/g)]
+      const total = parts.reduce((sum, part) => sum + Number(part[3]), 0)
+      return [`${title}:`, '', ...parts.map((part) => `- ${part[1]}: ${part[3]} sats. ${part[2]}.`), `- ${totalLabel}: ${total} sats.`].join('\n')
+    })
+    .replace(/<ul class="bench-stats">[\s\S]*?<\/ul>\s*/g, '')
+    .replace(/<ProtocolMatrix(?:\s+family="([^"]*)")?\s*\/>/g, (_, family) =>
+      coverage.inscribable
+        .filter((protocol) => !family || protocol.family === family)
+        .map((protocol) => `- ${protocol.name} (${protocol.chain}): ${protocol.creation.join(', ')}`)
+        .join('\n'))
+    .replace("{coverage.notInscribable.map((p) => p.name).join(', ')}", coverage.notInscribable.map((protocol) => protocol.name).join(', '))
+    .replace(/\{coverage\.(\w+)\.(\w+)(?:\.slice\(0, 12\))?\}/g, (_, group, key) => String(coverage[group][key]))
+    .replace(/\{'\s*'\}/g, ' ')
+    .replace(/<strong>([^<]*)<\/strong>\s*/g, '**$1**: ')
+    .replace(/<li[^>]*>\s*/g, '- ')
+    .replace(/<Icon [^>]*\/>|<\/?(?:ul|ol|li|span|div|code|p)\b[^>]*>/g, '')
+    .replace(/\n[ \t]+(?=\S)(?=[^\n]*\*\*:)/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+}
+
 function listPages(dir, prefix = '') {
   const pages = []
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry)
     if (statSync(full).isDirectory()) pages.push(...listPages(full, `${prefix}${entry}/`))
-    else if (entry.endsWith('.md')) pages.push({ full, route: `${prefix}${entry.replace(/\.md$/, '')}` })
+    else if (/\.mdx?$/.test(entry)) pages.push({ full, route: `${prefix}${entry.replace(/\.mdx?$/, '')}` })
   }
   return pages
 }
 
 const pages = listPages(docsDir).map(({ full, route }) => {
   const { fm, body } = parseFrontmatter(readFileSync(full, 'utf8'))
-  return { full, route: route === 'index' ? '' : route, fm, body }
+  return { full, route: route === 'index' ? '' : route, fm, body: full.endsWith('.mdx') ? plainBody(body) : body }
 })
 
 // Stable page ids: inscribe-docs/<route>

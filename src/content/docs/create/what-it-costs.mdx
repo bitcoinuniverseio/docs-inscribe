@@ -4,7 +4,8 @@ description: 'Network fee, service fee, and the output value that stays yours, p
 category: create
 lastVerified: 2026-09-01
 ---
-# What a transaction costs
+
+import CostBar from '../../../components/CostBar';
 
 Every Inscribe action that writes to Bitcoin shows its full cost before your
 wallet opens. Nothing is signed or paid until you approve the amounts on the
@@ -13,6 +14,16 @@ confirmation screen.
 This page explains the numbers you see there.
 
 ## The three parts of a total
+
+<CostBar
+  title="Example: a small item at 10 sat/vB"
+  totalLabel="You pay"
+  parts={[
+    { label: 'Network fee', who: 'Paid to miners', sats: 1500, kind: 'network' },
+    { label: 'Service fee', who: 'Paid to Universe', sats: 1500, kind: 'service' },
+    { label: 'Stays yours', who: 'Sits with your new item', sats: 546, kind: 'yours' },
+  ]}
+/>
 
 **Network fee.** What miners are paid to include your transaction. It is the
 fee rate you pick, in satoshis per virtual byte, times the size of the

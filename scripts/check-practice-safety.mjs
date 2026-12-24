@@ -20,6 +20,14 @@ const html = readFileSync(htmlPath, 'utf8')
 if (!/connect-src\s+'none'/.test(html)) problems.push('practice.html lacks the connect-src none policy')
 if (!/form-action\s+'none'/.test(html)) problems.push('practice.html lacks the form-action none policy')
 
+// Every practice link opens index.html, so it must be the audited page and
+// each file it loads must exist. A stale copy once served a blank page.
+const indexPath = join(simDir, 'index.html')
+if (!existsSync(indexPath) || readFileSync(indexPath, 'utf8') !== html) problems.push('index.html is not the same page as practice.html')
+for (const [, file] of html.matchAll(/(?:src|href)="\/docs-inscribe\/practice\/sim\/([^"]+)"/g)) {
+  if (!existsSync(join(simDir, file))) problems.push(`practice.html loads a missing file: ${file}`)
+}
+
 const manifestPath = join(simDir, 'practice-manifest.json')
 if (!existsSync(manifestPath)) {
   problems.push('practice-manifest.json is missing: the artifact must be the audited build')

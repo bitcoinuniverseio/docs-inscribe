@@ -4,7 +4,6 @@ description: 'Load order, caching windows, and where media is served from.'
 category: reference
 lastVerified: 2026-09-01
 ---
-# Speed and media delivery
 
 Universe Inscribe loads the workspace shell first and fills each section as its data arrives. This page explains what you can expect and where the data and media come from.
 

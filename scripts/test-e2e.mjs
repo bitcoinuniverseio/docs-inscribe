@@ -40,6 +40,16 @@ if (await overflowMobile.evaluate(() => document.documentElement.scrollWidth > d
   problems.push('/guided/: horizontal overflow at 375px')
 }
 
+// Practice: a run opens with its goal on screen, not a blank page.
+await page.goto(`http://localhost:${PORT}${BASE}/practice/sim/?scenario=ps-brc20-mint`, { waitUntil: 'load' })
+await page.getByText('Simulation').first().waitFor({ timeout: 15000 }).catch(() => problems.push('/practice/sim/: the practice run is blank'))
+
+// A plan: goal, protocol, then a picture of the real form and the app link.
+await page.goto(`http://localhost:${PORT}${BASE}/guided/`, { waitUntil: 'networkidle' })
+await page.getByRole('button', { name: 'Mint a token' }).click()
+await page.getByRole('button', { name: 'SRC-20' }).click()
+await page.getByRole('link', { name: 'Open in Inscribe' }).waitFor({ timeout: 5000 }).catch(() => problems.push('/guided/: no plan after two choices'))
+
 await browser.close()
 server.kill()
 
