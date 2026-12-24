@@ -1,8 +1,8 @@
 {
   "package": "@universe/inscribe-learning",
   "version": "0.1.0",
-  "sourceCommit": "6f93aaec87f5642bd1fdaf358cf1677a3118c8a7",
+  "sourceCommit": "ca848d96d04c2d76d29c25ff3c13f37e5c3d9bb2",
   "archive": "inscribe-learning-0.1.0.tgz",
-  "archiveSha256": "10ba658d4d72015e4fd0bd643a27ebbb66d3fb23e27850e9c5ff21fd05ba7215",
+  "archiveSha256": "e73cc28b2d8f8d97098556fbedc2628195dc8e0c6cdcd9566ffcd5de6bdbcd8b",
   "files": 48
 }
