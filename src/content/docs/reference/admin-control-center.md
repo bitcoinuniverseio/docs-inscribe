@@ -4,7 +4,6 @@ description: 'The private operations surface: health, orders, indexers, and audi
 category: reference
 lastVerified: 2026-09-01
 ---
-# Inscribe Control Center
 
 The Inscribe Control Center is a restricted operational workspace at `/admin`.
 It gives authorized operators one view of application health, protocol state,

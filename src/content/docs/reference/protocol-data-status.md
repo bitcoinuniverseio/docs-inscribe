@@ -5,8 +5,6 @@ category: reference
 lastVerified: 2026-10-09
 ---
 
-# Protocol data status and recovery
-
 When BRC-20 transaction counts are unavailable, the list shows no activity
 ranks or featured token. Unknown counts stay separate from zero. On phones,
 swipe the table for more details; mint and page controls keep a larger touch

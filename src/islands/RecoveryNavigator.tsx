@@ -1,8 +1,15 @@
 import { useMemo, useState } from 'react'
-import { loadManifest, walkRecoveryTable, type RecoveryOutcome } from '@universe/inscribe-learning'
+import { walkRecoveryTable, type RecoveryOutcome } from '@universe/inscribe-learning'
+import Icon from '../components/Icon'
+import { APP, BASE, manifest } from '../data/learn'
 
-const manifest = loadManifest()
 const table = manifest.recovery.table
+const STATE: Record<string, { label: string; tone: string }> = {
+  irreversible: { label: 'Cannot be undone', tone: 'irreversible' },
+  recoverable: { label: 'Can be fixed', tone: 'recoverable' },
+  wait: { label: 'Wait for now', tone: 'wait' },
+  action_required: { label: 'You need to act', tone: 'action' },
+}
 
 function firstUnanswered(answers: Record<string, string>): string | null {
   let nodeId = table.entry
@@ -47,93 +54,55 @@ export default function RecoveryNavigator() {
       return next
     })
 
-  const breadcrumb = Object.keys(answers)
+  const answered = Object.keys(answers)
     .map((questionId) => table.questions.find((q) => q.id === questionId))
-    .filter(Boolean)
+    .filter((q) => q != null)
+  const back = () => {
+    const last = answered[answered.length - 1]
+    if (!last) return
+    setAnswers((prev) => Object.fromEntries(Object.entries(prev).filter(([id]) => id !== last.id)))
+  }
+  const state = outcome ? STATE[outcome.reversibility] ?? { label: 'Not known', tone: 'unknown' } : null
 
   return (
-    <div className="ins-lab" data-testid="recovery-navigator" aria-live="polite">
-      {breadcrumb.length > 0 && (
-        <ol aria-label="Answers so far" style={{ listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: '0.4rem', padding: 0, marginBottom: '1rem' }}>
-          {breadcrumb.map((q) => (
-            <li key={q!.id}>
-              <button type="button" className="ins-btn" style={{ fontSize: '0.8rem', minHeight: '2.2rem' }}
-                onClick={() => setAnswers((prev) => {
-                  const next = { ...prev }
-                  delete next[q!.id]
-                  return next
-                })}>
-                {q!.question} change answer
-              </button>
-            </li>
-          ))}
-          <li>
-            <button type="button" className="ins-btn" style={{ fontSize: '0.8rem', minHeight: '2.2rem' }}
-              onClick={() => setAnswers({})}>Start over</button>
-          </li>
-        </ol>
-      )}
-
+    <div data-testid="recovery-navigator">
       {current ? (
-        <fieldset className="ins-wizard__fieldset">
+        <fieldset className="ins-wizard__fieldset" key={current.id}>
           <legend className="ins-wizard__legend">{current.question}</legend>
-          <div role="radiogroup" aria-label={current.question}>
-            {current.options.map((option) => (
-              <label key={option.value} className="ins-choice">
-                <input
-                  type="radio"
-                  name={current.id}
-                  value={option.value}
-                  checked={answers[current.id] === option.value}
-                  onChange={() => set(current.id, option.value)}
-                  data-testid={`recovery-${current.id}-${option.value}`}
-                />
-                <span><strong>{option.label}</strong></span>
-              </label>
-            ))}
-          </div>
+          {current.options.map((option) => (
+            <button key={option.value} type="button" className="ins-answer" onClick={() => set(current.id, option.value)} data-testid={`recovery-${current.id}-${option.value}`}>
+              <span>{option.label}</span>
+              <Icon name="arrow" />
+            </button>
+          ))}
         </fieldset>
-      ) : outcome ? (
-        <article className={`ins-card ${outcome.reversibility === 'irreversible' ? 'ins-card--danger' : ''}`} data-testid="recovery-outcome">
-          <h2 className="ins-card__title">{outcome.title}</h2>
-          <p>
-            <span className={`ins-badge ${outcome.reversibility === 'irreversible' ? 'ins-badge--irreversible' : outcome.reversibility === 'recoverable' ? 'ins-badge--recoverable' : outcome.reversibility === 'wait' ? 'ins-badge--wait' : 'ins-badge--action'}`}>
-              {outcome.reversibility === 'irreversible' ? 'Irreversible'
-                : outcome.reversibility === 'recoverable' ? 'Recoverable'
-                : outcome.reversibility === 'wait' ? 'Waiting is part of the fix'
-                : outcome.reversibility === 'action_required' ? 'Action required' : 'State unknown'}
-            </span>
-            {outcome.doNotPayAgain && (
-              <span className="ins-badge ins-badge--irreversible" style={{ marginLeft: '0.5rem' }}>Do not pay again</span>
-            )}
-          </p>
-          <p><strong>Diagnosis:</strong> {outcome.diagnosis}</p>
-          <p><strong>Next action:</strong> {outcome.nextAction}</p>
-
-          {outcome.stopConditions.length > 0 && (
-            <>
-              <h3>Stop conditions</h3>
-              <ul>{outcome.stopConditions.map((s, i) => <li key={i}>{s}</li>)}</ul>
-            </>
-          )}
-          <h3>Evidence to gather</h3>
-          <ul>{outcome.evidence.map((s, i) => <li key={i}>{s}</li>)}</ul>
-          <h3>What not to do</h3>
-          <ul>{outcome.whatNotToDo.map((s, i) => <li key={i}>{s}</li>)}</ul>
-          <p>
-            What live status can establish is source health and order state, never a promise about confirmations.
-            {outcome.guideId && <> Full detail: <a href="/docs-inscribe/safety/order-recovery/">the recovery guide</a>.</>}
-            {' '}
-            <a href="/docs-inscribe/practice/?scenario=ps-closed-tab-recovery">Practice recovery safely</a>.
-          </p>
-          <p className="ins-provenance">
-            <span><strong>Source:</strong> the recovery decision table owned by this documentation</span>
-            <span><strong>Sources:</strong> {outcome.sources.map((s) => `${s.repository}@${s.commit.slice(0, 12)}`).join(', ')}</span>
+      ) : outcome && state ? (
+        <article className="ins-result" data-testid="recovery-outcome" aria-live="polite">
+          <span className={`ins-badge ins-badge--${state.tone}`}>{state.label}</span>
+          <h2>{outcome.title}</h2>
+          {outcome.doNotPayAgain ? <p className="ins-result__stop"><Icon name="shield" /> <strong>Do not pay again.</strong></p> : null}
+          <p>{outcome.diagnosis}</p>
+          <p className="ins-result__next"><strong>Do this now</strong>{outcome.nextAction}</p>
+          <details>
+            <summary>What to avoid and what to save</summary>
+            <ul>
+              {[...outcome.stopConditions, ...outcome.whatNotToDo].map((text) => <li key={text}>{text}</li>)}
+            </ul>
+            <p><strong>Save this</strong></p>
+            <ul>{outcome.evidence.map((text) => <li key={text}>{text}</li>)}</ul>
+          </details>
+          <p className="ins-plan__actions">
+            <a className="ins-cta ins-cta--primary" href={APP} target="_blank" rel="noopener noreferrer">Open Inscribe</a>
+            <a className="ins-cta" href={`${BASE}/safety/order-recovery/`}>Read the full guide</a>
           </p>
         </article>
-      ) : (
-        <p>Answer the first question to begin.</p>
-      )}
+      ) : null}
+      {answered.length > 0 ? (
+        <p className="ins-plan__more">
+          <button type="button" className="ins-link" onClick={back}>Back</button>
+          <button type="button" className="ins-link" onClick={() => setAnswers({})}>Start over</button>
+        </p>
+      ) : null}
     </div>
   )
 }

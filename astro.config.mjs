@@ -33,6 +33,7 @@ export default defineConfig({
         './src/styles/base.css',
         './src/styles/components.css',
         './src/styles/content.css',
+        './src/styles/figures.css',
       ],
       social: [
         { label: 'GitHub', icon: 'github', href: 'https://github.com/bitcoinuniverseio/docs-inscribe' },
@@ -46,37 +47,37 @@ export default defineConfig({
           label: 'Start here',
           items: [
             { label: 'What you can create', link: '/start/what-you-can-create' },
-            { label: 'Guided plan', link: '/guided/' },
-            { label: 'Practice without spending', link: '/practice/' },
+            { label: 'Plan my creation', link: '/guided/' },
+            { label: 'Practice for free', link: '/practice/' },
           ],
         },
         {
           label: 'Create',
           items: [
             { label: 'First inscription', link: '/create/first-inscription' },
-            { label: 'Cost anatomy', link: '/create/what-it-costs' },
-            { label: 'Workspace map', link: '/create/workspaces' },
+            { label: 'What it costs', link: '/create/what-it-costs' },
+            { label: 'Every page in the app', link: '/create/workspaces' },
           ],
         },
         {
-          label: 'Decide',
+          label: 'Choose',
           items: [
-            { label: 'Protocol Decision Lab', link: '/labs/protocols/' },
-            { label: 'Transaction Review Lab', link: '/labs/transaction-review/' },
+            { label: 'Compare protocols', link: '/labs/protocols/' },
+            { label: 'Know the cost', link: '/labs/transaction-review/' },
           ],
         },
         {
-          label: 'Visual guides',
+          label: 'See it',
           items: [
-            { label: 'Walkthrough library', link: '/visual-guides/' },
+            { label: 'Picture guides', link: '/visual-guides/' },
           ],
         },
         {
           label: 'Safety',
           items: [
-            { label: 'Asset and UTXO safety', link: '/safety/asset-safety' },
-            { label: 'Recovery guide', link: '/safety/order-recovery' },
-            { label: 'Recovery Navigator', link: '/recovery/navigator/' },
+            { label: 'Keep your items safe', link: '/safety/asset-safety' },
+            { label: 'If an order stops', link: '/safety/order-recovery' },
+            { label: 'Fix an order', link: '/recovery/navigator/' },
           ],
         },
         {
@@ -84,9 +85,9 @@ export default defineConfig({
           items: [
             { label: 'Live data status', link: '/reference/protocol-data-status' },
             { label: 'Accessibility', link: '/reference/accessibility' },
-            { label: 'Performance and media', link: '/reference/performance-and-media' },
-            { label: 'Release evidence', link: '/reference/release-evidence' },
-            { label: 'For agents and LLMs', link: '/reference/agent-surfaces' },
+            { label: 'Speed and pictures', link: '/reference/performance-and-media' },
+            { label: 'How releases are checked', link: '/reference/release-evidence' },
+            { label: 'For AI tools', link: '/reference/agent-surfaces' },
           ],
         },
       ],

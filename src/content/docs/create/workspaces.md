@@ -4,7 +4,6 @@ description: 'Every Inscribe workspace, what it does, and which ones have in-app
 category: create
 lastVerified: 2026-09-14
 ---
-# Where things live
 
 Inscribe has one workspace per job. This page lists all of them, in the order
 the sidebar shows them, so you can find the right one without opening each.

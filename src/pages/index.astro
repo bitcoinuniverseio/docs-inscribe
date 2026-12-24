@@ -3,36 +3,26 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro'
 import type { Props } from '@astrojs/starlight/props'
 import { Image } from 'astro:assets'
 import logo from '../assets/logo.webp'
+import Icon from '../components/Icon'
+import ProtocolLogo from '../components/ProtocolLogo'
+import { manifest } from '../data/learn'
 
 const base = '/docs-inscribe'
 
+const makers = manifest.protocols.filter((p) => p.operations.length > 0)
+
 const paths = [
-  {
-    href: `${base}/guided/`,
-    step: '1',
-    title: 'Plan it',
-    desc: 'Say what you want to make. Get the steps, the cost, and the checks.',
-  },
-  {
-    href: `${base}/practice/`,
-    step: '2',
-    title: 'Practice it',
-    desc: 'Try the real screens with sample data. No wallet, no spending.',
-  },
-  {
-    href: 'https://inscribe.bitcoinuniverse.io',
-    step: '3',
-    title: 'Make it',
-    desc: 'Open Inscribe, review the full cost, and sign in your own wallet.',
-  },
-]
+  { href: `${base}/guided/`, icon: 'compare', title: 'Plan it', desc: 'Pick what to make. See the steps.' },
+  { href: `${base}/practice/`, icon: 'practice', title: 'Practice it', desc: 'Sample data. No spending.' },
+  { href: 'https://inscribe.bitcoinuniverse.io', icon: 'wallet', title: 'Make it', desc: 'Check the total, then sign.' },
+] as const
 
 const tools = [
-  { href: `${base}/labs/protocols/`, title: 'Compare protocols', desc: 'Which one fits what you are making.' },
-  { href: `${base}/labs/transaction-review/`, title: 'Read a transaction', desc: 'Every fee, explained before you sign.' },
-  { href: `${base}/visual-guides/`, title: 'See every screen', desc: 'Step-by-step pictures of each workspace.' },
-  { href: `${base}/recovery/navigator/`, title: 'Fix a stuck order', desc: 'Describe what happened. Get the next step.' },
-]
+  { href: `${base}/visual-guides/`, icon: 'file', title: 'Picture guides', desc: 'See every screen first.' },
+  { href: `${base}/labs/transaction-review/`, icon: 'cost', title: 'What will it cost?', desc: 'Every fee, before you sign.' },
+  { href: `${base}/labs/protocols/`, icon: 'compare', title: 'Compare protocols', desc: 'Find the one that fits.' },
+  { href: `${base}/recovery/navigator/`, icon: 'recover', title: 'Fix an order', desc: 'Get your next step.' },
+] as const
 ---
 
 <StarlightPage
@@ -46,50 +36,45 @@ const tools = [
   {...(Astro.props as Props)}
 >
   <section class="ins-hero" aria-labelledby="hero-title">
-    <Image src={logo} alt="" width={56} height={56} class="ins-hero__logo" loading="eager" />
-    <h1 id="hero-title">Make it on Bitcoin. Know the cost before you sign.</h1>
-    <p class="ins-hero__lede">
-      Guides for inscriptions, tokens and runes. Every step shows what it costs and what stays safe in your wallet.
-    </p>
-    <p class="ins-hero__actions">
-      <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io">Open Inscribe</a>
-      <a class="ins-cta" href={`${base}/guided/`}>Plan my first creation</a>
-    </p>
+    <div>
+      <Image src={logo} alt="" width={56} height={56} class="ins-hero__logo" loading="eager" />
+      <h1 id="hero-title">Make it on Bitcoin. Know the cost first.</h1>
+      <p class="ins-hero__lede">Collectibles, tokens and Runes, step by step.</p>
+      <p class="ins-hero__actions">
+        <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io">Open Inscribe</a>
+        <a class="ins-cta" href={`${base}/guided/`}>Plan my creation</a>
+      </p>
+    </div>
+    <div class="ins-hero__phones" aria-hidden="true">
+      <img src={`${base}/screens/vw-stamps-inscribe-file-1.webp`} width="780" height="1560" alt="" />
+      <img src={`${base}/screens/vw-src20-mint-2.webp`} width="780" height="1560" alt="" />
+    </div>
+  </section>
+
+  <section aria-labelledby="protocols-title">
+    <h2 id="protocols-title" class="ins-section-title">What you can use</h2>
+    <ul class="ins-logos">
+      {makers.map((p) => (
+        <li><a href={`${base}/visual-guides/#${p.id}`}><ProtocolLogo id={p.id} label={p.label} size={56} /><span>{p.label}</span></a></li>
+      ))}
+    </ul>
   </section>
 
   <section aria-labelledby="how-title">
     <h2 id="how-title" class="ins-section-title">Three steps</h2>
-    <ol class="ins-steps">
+    <ol class="ins-tiles ins-tiles--wide">
       {paths.map((p) => (
-        <li>
-          <a href={p.href}>
-            <span class="ins-steps__num" aria-hidden="true">{p.step}</span>
-            <span class="ins-entry__title">{p.title}</span>
-            <span class="ins-entry__desc">{p.desc}</span>
-          </a>
-        </li>
+        <li><a class="ins-tile" href={p.href}><span class="ins-tile__icon"><Icon name={p.icon} size={32} /></span><span>{p.title}</span><span class="ins-tile__note">{p.desc}</span></a></li>
       ))}
     </ol>
   </section>
 
   <section aria-labelledby="tools-title">
-    <h2 id="tools-title" class="ins-section-title">Tools</h2>
-    <ul class="ins-entry-grid">
+    <h2 id="tools-title" class="ins-section-title">Help when you need it</h2>
+    <ul class="ins-tiles ins-tiles--wide">
       {tools.map((t) => (
-        <li>
-          <a href={t.href}>
-            <span class="ins-entry__title">{t.title}</span>
-            <span class="ins-entry__desc">{t.desc}</span>
-          </a>
-        </li>
+        <li><a class="ins-tile" href={t.href}><span class="ins-tile__icon"><Icon name={t.icon} size={32} /></span><span>{t.title}</span><span class="ins-tile__note">{t.desc}</span></a></li>
       ))}
     </ul>
-  </section>
-
-  <section aria-labelledby="read-title">
-    <h2 id="read-title" class="ins-section-title">Prefer to read?</h2>
-    <p>
-      Start with <a href={`${base}/start/what-you-can-create/`}>what you can create</a>, then <a href={`${base}/create/what-it-costs/`}>what it costs</a> and <a href={`${base}/safety/asset-safety/`}>how your assets stay safe</a>.
-    </p>
   </section>
 </StarlightPage>
