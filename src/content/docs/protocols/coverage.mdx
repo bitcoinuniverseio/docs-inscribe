@@ -1,6 +1,6 @@
 ---
-title: Coverage matrix
-description: Every protocol Inscribe implements a creation operation for, which operations, whether it is released, and where its workspace lives. Generated from the Bitcoin Universe protocol registry.
+title: What works where
+description: Every protocol in Inscribe and what you can do with it.
 provenance:
   owner: bitcoinuniverseio/core
   sourcePath: backend/packages/ecosystem-contracts/lib/protocols.js
@@ -13,114 +13,51 @@ provenance:
 
 import ProtocolMatrix from '@components/ProtocolMatrix.astro';
 import coverage from '@data/protocol-coverage.json';
+import workspaces from '@data/workspaces.json';
 
-This table is generated from the Bitcoin Universe protocol registry, which is itself
-generated from the protocol contracts module in Core. The operations listed for each
-protocol are exactly the ones the registry records Inscribe implementing. Nothing here is
-typed by hand, and the build fails if a page on this site claims an operation the registry
-does not carry.
-
-Registry entries describe offered operations. They do not prove that a wallet,
-service, or transaction has completed that operation. Check the workspace's
-current availability before signing. An unavailable operation needs its provider
-connection and outcome checks before it can be used.
-
-A complete verified Signet journey counts as functional acceptance on Signet.
-It does not establish the state of an untested mainnet deployment.
-
-If you change accounts or networks while signing, restart the review with your
-current selection. A stale wallet request or mismatched search result must not
-appear as a completed operation.
+export const usable = Object.values(workspaces.protocols).filter((p) => p.route && ['core', 'enabled'].includes(p.production)).length;
 
 <ul class="bench-stats">
   <li>
-    <span class="figure">{coverage.counts.protocolsTotal}</span>
-    <span class="label">protocols in the registry</span>
+    <span class="figure">{usable}</span>{' '}
+    <span class="label">protocols with a page in the app</span>
   </li>
   <li>
-    <span class="figure">{coverage.counts.protocolsWithInscribeSurface}</span>
-    <span class="label">with a creation surface in Inscribe</span>
-  </li>
-  <li>
-    <span class="figure">{coverage.counts.protocolsWithoutInscribeSurface}</span>
-    <span class="label">with none, so not creatable here at all</span>
+    <span class="figure">{coverage.counts.protocolsWithoutInscribeSurface}</span>{' '}
+    <span class="label">not in Inscribe</span>
   </li>
 </ul>
 
-## Creation is not trading
+## Protocols
 
-A protocol being creatable in Inscribe says nothing about whether it is tradeable in Core,
-and the reverse is also true. They are separate surfaces with separate availability, and
-this site never imports one to imply the other.
-
-Of the protocols below, the registry records marketplace availability across four
-different states, including read-only and feature-gated. None of that changes what you can
-make here. For trading availability, read the Core documentation on the
-[central platform](https://docs.bitcoinuniverse.io).
-
-## The matrix
+A listed action is offered in the app. It is not proof that every wallet and
+service behind it is working right now, so check the page before you sign.
 
 <ProtocolMatrix />
 
-## Reading the columns
+## What the labels mean
 
-**Creation operations** are the registry's own words:
-
-| Operation | What it does |
+| Label | Meaning |
 | --- | --- |
-| `inscribe` | Write content onto the chain as an inscription |
-| `deploy` | Create a new token, defining its ticker and supply |
-| `etch` | Create a new rune, the Runes equivalent of a deploy |
-| `mint` | Claim an amount of an existing token or rune |
-| `transfer` | Move an asset you already hold to another address |
+| May be off | Built, but the site owner can turn it off |
+| View only | You can look, not create |
+| Not released | Not finished, so do not rely on it |
 
-**Released** carries Inscribe's own production classification. See
-[status and lifecycle](/docs-inscribe/start/status/) for what each state means. In short:
-released and ungated is available; released means a deployment decides; not released means
-do not rely on it; read-only means Inscribe recognises the protocol but cannot create it.
+Making something here does not mean it can be traded in
+[Bitcoin Universe](https://docs.bitcoinuniverse.io).
 
-**Workspace** is where the operation lives in the app. Three protocols with a registry
-surface have no workspace of their own and are handled inside another one, which is noted
-in the cell.
+## Not in Inscribe
 
-## What is not creatable here
+{coverage.notInscribable.map((p) => p.name).join(', ')}.
 
-Eleven protocols in the registry have no creation surface in Inscribe at all. They appear
-in Bitcoin Universe elsewhere, in discovery and wallet surfaces, but there is no way to
-make one here:
+## Source
 
-<div class="table-scroll" tabindex="0" role="region" aria-label="Protocols with no creation surface in Inscribe">
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">Protocol</th>
-        <th scope="col">Chain</th>
-        <th scope="col">Surfaces it does appear on</th>
-      </tr>
-    </thead>
-    <tbody>
-      {coverage.notInscribable.map((p) => (
-        <tr>
-          <th scope="row">{p.name}</th>
-          <td>{p.chain}</td>
-          <td>{p.surfaces.join(', ')}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-</div>
-
-## Provenance
-
-| Field | Value |
-| --- | --- |
-| Registry source | `{coverage.provenance.repository}` |
-| Source path | `{coverage.provenance.sourcePath}` |
-| Source commit | `{coverage.provenance.sourceCommit}` |
-| Snapshot generated | {coverage.provenance.registryCommittedAt} |
+This list is built from the Bitcoin Universe protocol registry, commit
+<code>{coverage.provenance.sourceCommit.slice(0, 12)}</code>. The build fails if a page here claims an
+action the registry does not have.
 
 ## Related
 
-- [Status and lifecycle](/docs-inscribe/start/status/)
-- [Workspace map](/docs-inscribe/create/workspaces/)
-- [Ordinals family](/docs-inscribe/protocols/ordinals-family/)
+- [What each status means](/docs-inscribe/start/status/)
+- [Every page in the app](/docs-inscribe/create/workspaces/)
+- [Compare protocols](/docs-inscribe/labs/protocols/)

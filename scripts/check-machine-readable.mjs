@@ -16,7 +16,7 @@ function countContentPages(dir) {
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry)
     if (statSync(full).isDirectory()) count += countContentPages(full)
-    else if (entry.endsWith('.md')) count += 1
+    else if (/\.mdx?$/.test(entry)) count += 1
   }
   return count
 }

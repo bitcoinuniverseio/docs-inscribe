@@ -70,10 +70,17 @@ they are how the protocol works.
 - **SRC-101** registers permanent Bitcoin domain names ending `.sats` or `.btc`, funded by
   one signature.
 
+## On a phone
+
+Token pages show one thing at a time. Switch between **Tokens** and **Mint** at the top.
+Tapping **Mint** on a token opens the form with that token filled in. A shared mint link, such
+as `/alkanes?ticker=2:27&action=mint`, does the same.
+
 ## When an index is slow or not answering
 
 Minting does not wait for an index. The token list and the remaining supply may be missing
-or out of date while an index catches up, but the Mint form stays open:
+or out of date while an index catches up, but the Mint form stays open. A list that cannot be
+read says **This list did not load** and has a **Try again** button:
 
 - **BRC-20**: if the index cannot look up the ticker's mint limit, you type the mint amount
   yourself. Check the limit somewhere else first. An amount above it makes an invalid mint,

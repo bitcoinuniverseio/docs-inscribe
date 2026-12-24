@@ -4,7 +4,6 @@ description: 'The release gates every page and screen must pass, in both themes.
 category: reference
 lastVerified: 2026-09-01
 ---
-# Accessibility
 
 Inscribe is built to be used with a keyboard, a screen reader, a magnifier, or
 none of those. This page says what that means in practice and how it is

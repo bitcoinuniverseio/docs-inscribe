@@ -1,185 +1,135 @@
 import { useMemo, useState } from 'react'
-import {
-  loadManifest,
-  selectProtocols,
-  comparisonRows,
-  COMPARISON_DIMENSIONS,
-  readinessOf,
-  type ProtocolFilters,
-} from '@universe/inscribe-learning'
+import { comparisonRows, readinessOf } from '@universe/inscribe-learning'
+import ProtocolLogo from '../components/ProtocolLogo'
+import { BASE, manifest } from '../data/learn'
 
-const manifest = loadManifest()
-
-const OPERATIONS = ['', 'inscribe', 'deploy', 'mint', 'etch', 'transfer']
-const READINESS = ['', 'ready', 'gated', 'read_only', 'incomplete']
-const CATEGORIES = ['', 'text', 'image', 'audio', 'video', 'json']
-
-const READINESS_LABEL: Record<string, string> = {
-  ready: 'Released',
-  gated: 'Deployment controlled',
-  read_only: 'Read only',
-  incomplete: 'Not complete',
-  unknown: 'State unknown',
+const OPERATIONS = [
+  { value: '', label: 'All' },
+  { value: 'inscribe', label: 'Write text or files' },
+  { value: 'deploy', label: 'Launch a token' },
+  { value: 'mint', label: 'Mint' },
+  { value: 'etch', label: 'Launch a Rune' },
+  { value: 'transfer', label: 'Send' },
+]
+const VERB: Record<string, string> = { inscribe: 'Write', deploy: 'Launch', mint: 'Mint', etch: 'Launch', transfer: 'Send' }
+const STATE: Record<string, { label: string; tone: string }> = {
+  ready: { label: 'Available', tone: 'released' },
+  gated: { label: 'May be off', tone: 'gated' },
+  read_only: { label: 'View only', tone: 'readonly' },
+  incomplete: { label: 'Not finished', tone: 'incomplete' },
 }
+type Protocol = (typeof manifest.protocols)[number]
+const STORED: ReadonlyArray<[RegExp, string]> = [
+  [/^(Ordinals )?inscription|Ordinals/i, 'An Ordinals item'],
+  [/Atomicals/i, 'An Atomicals item'],
+  [/OP_DROP/, 'Transaction data'],
+  [/OP_RETURN/, 'An OP_RETURN note'],
+  [/Stamps|multisig/i, 'Bitcoin outputs'],
+  [/^Witness/, 'Transaction data'],
+]
+const KEPT: ReadonlyArray<[RegExp, string]> = [
+  [/546 sats/, '546 sats'],
+  [/as fees|no postage/i, 'None, they pay the fees'],
+  [/at least dust/i, 'A few hundred sats'],
+  [/output value itself/i, 'The token is the sats'],
+]
+const first = (rules: ReadonlyArray<[RegExp, string]>, text: string | null | undefined) =>
+  rules.find(([rule]) => rule.test(text ?? ''))?.[1] ?? 'Not known'
+
+/** Rows that help someone choose, in plain words. The facts come from the learning data. */
+const ROWS: ReadonlyArray<{ label: string; value: (protocol: Protocol, cell: (dimension: string) => string | null) => string }> = [
+  { label: 'You can', value: (p) => verbs(p.operations) },
+  { label: 'Stored as', value: (_, cell) => first(STORED, cell('Carrier')) },
+  { label: 'Sats you keep', value: (_, cell) => first(KEPT, cell('Output value')) },
+  { label: 'Many at once', value: (_, cell) => (cell('Batch behavior') === 'Batch supported' ? 'Yes' : 'One at a time') },
+  { label: 'Collections', value: (_, cell) => (cell('Collections and parents') === 'Supported' ? 'Yes' : 'No') },
+]
+
+const verbs = (operations: readonly string[]) => [...new Set(operations.map((op) => VERB[op] ?? op))].join(', ') || 'View'
 
 export default function ProtocolLab() {
   const [operation, setOperation] = useState('')
-  const [readiness, setReadiness] = useState('')
-  const [category, setCategory] = useState('')
-  const [batchOnly, setBatchOnly] = useState(false)
-  const [collectionOnly, setCollectionOnly] = useState(false)
   const [selected, setSelected] = useState<string[]>([])
-
-  const filters: ProtocolFilters = useMemo(
-    () => ({
-      ...(operation ? { operations: [operation] } : {}),
-      ...(readiness ? { readiness: [readiness as never] } : {}),
-      ...(batchOnly ? { batch: true } : {}),
-      ...(collectionOnly ? { collection: true } : {}),
-    }),
-    [operation, readiness, batchOnly, collectionOnly],
+  const shown = useMemo(
+    () => manifest.protocols
+      .filter((p) => p.operations.length > 0 && (!operation || p.operations.includes(operation as never))),
+    [operation],
   )
-
-  const result = useMemo(() => selectProtocols(manifest, filters), [filters])
-  const rows = useMemo(
-    () => (selected.length >= 2 ? comparisonRows(manifest, selected) : []),
-    [selected],
-  )
-
-  const shareUrl = useMemo(() => {
-    if (typeof window === 'undefined') return '/labs/protocols/'
-    const params = new URLSearchParams()
-    if (operation) params.set('operation', operation)
-    if (readiness) params.set('state', readiness)
-    if (selected.length >= 2) params.set('compare', selected.join(','))
-    const query = params.toString()
-    return query ? `${window.location.pathname}?${query}` : window.location.pathname
-  }, [operation, readiness, selected])
-
-  const toggle = (id: string) => {
-    setSelected((prev) => {
-      if (prev.includes(id)) return prev.filter((x) => x !== id)
-      if (prev.length >= 4) return [...prev.slice(1), id]
-      return [...prev, id]
-    })
-  }
+  const rows = useMemo(() => (selected.length >= 2 ? comparisonRows(manifest, selected) : []), [selected])
+  const toggle = (id: string) =>
+    setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id].slice(-4)))
 
   return (
-    <div className="ins-lab" data-testid="protocol-lab">
-      <div className="ins-lab__filters">
-        <label>
-          Operation
-          <select value={operation} onChange={(e) => setOperation(e.target.value)} data-testid="filter-operation">
-            {OPERATIONS.map((op) => <option key={op} value={op}>{op === '' ? 'Any' : op}</option>)}
-          </select>
-        </label>
-        <label>
-          Release state
-          <select value={readiness} onChange={(e) => setReadiness(e.target.value)} data-testid="filter-state">
-            {READINESS.map((r) => <option key={r} value={r}>{r === '' ? 'Any' : READINESS_LABEL[r]}</option>)}
-          </select>
-        </label>
-        <label>
-          Content
-          <select value={category} onChange={(e) => setCategory(e.target.value)}>
-            {CATEGORIES.map((c) => <option key={c} value={c}>{c === '' ? 'Any' : c}</option>)}
-          </select>
-        </label>
-        <label style={{ flexDirection: 'row', alignItems: 'center', gap: '0.4rem', fontWeight: 600 }}>
-          <input type="checkbox" checked={batchOnly} onChange={(e) => setBatchOnly(e.target.checked)} />
-          Batch support
-        </label>
-        <label style={{ flexDirection: 'row', alignItems: 'center', gap: '0.4rem', fontWeight: 600 }}>
-          <input type="checkbox" checked={collectionOnly} onChange={(e) => setCollectionOnly(e.target.checked)} />
-          Collections
-        </label>
-        <a className="ins-btn" href={shareUrl}>Share this view</a>
-        <a className="ins-btn" href={`/docs-inscribe/guided/?protocol=${selected[0] ?? 'help_me_choose'}`}>Open the planner</a>
+    <div data-testid="protocol-lab">
+      <div className="ins-pills" role="group" aria-label="Show protocols that can" data-testid="filter-operation">
+        {OPERATIONS.map((op) => (
+          <button key={op.value} type="button" aria-pressed={operation === op.value} onClick={() => setOperation(op.value)}>{op.label}</button>
+        ))}
       </div>
 
-      <h3>Matching protocols ({result.matches.length})</h3>
-      <ul data-testid="protocol-matches" className="ins-choice-list">
-        {result.matches.map(({ protocol, matched }) => (
-          <li key={protocol.id} style={{ marginBottom: '0.5rem' }}>
-            <label className="ins-choice">
-              <input type="checkbox" checked={selected.includes(protocol.id)} onChange={() => toggle(protocol.id)}
-                aria-label={`Compare ${protocol.label}`} />
-              <span>
-                <strong>{protocol.label}</strong> ({protocol.id}) · /{protocol.workspace} · {protocol.operations.join(', ') || 'view only'}
-                <br />
-                <span className={`ins-badge ${readinessOf(protocol.state) === 'ready' ? 'ins-badge--released' : readinessOf(protocol.state) === 'gated' ? 'ins-badge--gated' : 'ins-badge--readonly'}`}>
-                  {READINESS_LABEL[readinessOf(protocol.state)]}
-                </span>
-                <span style={{ color: 'var(--ins-ink-3)', fontSize: '0.9rem' }}> {matched.join(' ')}</span>
-              </span>
-            </label>
-          </li>
-        ))}
-        {result.matches.length === 0 && <li>No protocol matches every filter. Loosen a filter to see partial matches.</li>}
+      <h2 className="ins-lab-title">Pick two to four to compare</h2>
+      <ul className="ins-tiles" data-testid="protocol-matches">
+        {shown.map((protocol) => {
+          const state = STATE[readinessOf(protocol.state)] ?? { label: 'Not known', tone: 'unknown' }
+          return (
+            <li key={protocol.id}>
+              <label className="ins-tile ins-tile--check">
+                <input type="checkbox" checked={selected.includes(protocol.id)} onChange={() => toggle(protocol.id)} aria-label={`Compare ${protocol.label}`} />
+                <ProtocolLogo id={protocol.id} label={protocol.label} size={56} />
+                <span>{protocol.label}</span>
+                <span className="ins-tile__note">{verbs(protocol.operations)}</span>
+                {protocol.operations.length > 0 && state.tone !== 'released' ? <span className={`ins-badge ins-badge--${state.tone}`}>{state.label}</span> : null}
+              </label>
+            </li>
+          )
+        })}
       </ul>
 
-      {result.partial.length > 0 && (
-        <>
-          <h3>Partial matches</h3>
-          <ul>
-            {result.partial.map(({ protocol, unmet }) => (
-              <li key={protocol.id}>
-                <strong>{protocol.label}</strong> ({protocol.id}): {unmet.join(' ')}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      {selected.length > 0 ? (
+        <div className="ins-compare-bar" role="status">
+          {selected.length === 1
+            ? <span>Pick one more</span>
+            : <a className="ins-cta ins-cta--primary" href="#comparison">See {selected.length} side by side</a>}
+          <button type="button" className="ins-link" onClick={() => setSelected([])}>Clear</button>
+        </div>
+      ) : null}
 
-      {result.excluded.length > 0 && (
-        <details>
-          <summary>Excluded ({result.excluded.length}) with reasons</summary>
-          <ul>
-            {result.excluded.map(({ protocol, reason }) => (
-              <li key={protocol.id}><strong>{protocol.label}</strong>: {reason}</li>
-            ))}
-          </ul>
-        </details>
-      )}
-
-      <h3>Comparison ({selected.length}/4 selected)</h3>
-      {rows.length >= 2 ? (
-        <div className="table-scroll" data-testid="protocol-comparison">
-          <table className="ins-tx">
-            <caption>Source-backed comparison. A cell the sources do not establish reads "Not established"; nothing is invented.</caption>
-            <thead>
-              <tr>
-                <th scope="col">Dimension</th>
-                {rows.map(({ protocol }) => <th scope="col" key={protocol.id}>{protocol.label}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {COMPARISON_DIMENSIONS.map((dimension, di) => (
-                <tr key={dimension}>
-                  <th scope="row">{dimension}</th>
-                  {rows.map(({ cells }) => (
-                    <td key={protocol_key(cells, di)}>{cells[di].value ?? 'Not established by an authoritative source'}</td>
+      <div id="comparison">
+        {rows.length >= 2 ? (
+          <div className="ins-compare" data-testid="protocol-comparison" tabIndex={0} role="region" aria-label="Comparison">
+            <table>
+              <thead>
+                <tr>
+                  <td />
+                  {rows.map(({ protocol }) => (
+                    <th scope="col" key={protocol.id}>
+                      <ProtocolLogo id={protocol.id} label={protocol.label} size={48} />
+                      <span>{protocol.label}</span>
+                    </th>
                   ))}
                 </tr>
-              ))}
-              <tr>
-                <th scope="row">Sources</th>
-                {rows.map(({ protocol }) => (
-                  <td key={protocol.id}>
-                    {protocol.sources.map((s) => `${s.repository}@${s.commit.slice(0, 12)}`).join(', ')}
-                  </td>
+              </thead>
+              <tbody>
+                {ROWS.map(({ label, value }) => (
+                  <tr key={label}>
+                    <th scope="row">{label}</th>
+                    {rows.map(({ protocol, cells }) => (
+                      <td key={protocol.id}>{value(protocol, (dimension) => cells.find((c) => c.dimension === dimension)?.value ?? null)}</td>
+                    ))}
+                  </tr>
                 ))}
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <p>Select two to four protocols above to compare them here. Every dimension comes from the learning manifest; nothing is estimated to fill a cell.</p>
-      )}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+      </div>
+      <h2 className="ins-lab-title">View only</h2>
+      <ul className="ins-logos">
+        {manifest.protocols.filter((p) => p.operations.length === 0).map((p) => (
+          <li key={p.id}><span className="ins-logos__item"><ProtocolLogo id={p.id} label={p.label} size={48} />{p.label}</span></li>
+        ))}
+      </ul>
+      <p><a className="ins-cta ins-cta--primary" href={`${BASE}/guided/`}>Plan my creation</a></p>
     </div>
   )
-}
-
-function protocol_key(cells: Array<{ dimension: string; value: string | null }>, di: number): string {
-  return cells[di]?.dimension ?? String(di)
 }

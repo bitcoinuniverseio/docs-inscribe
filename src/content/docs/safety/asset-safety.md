@@ -4,7 +4,6 @@ description: 'How Inscribe protects asset-bearing outputs, and the checks to run
 category: safety
 lastVerified: 2026-09-01
 ---
-# Asset safety
 
 Inscribe will not pay a fee with an output that holds your assets.
 

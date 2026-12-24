@@ -76,9 +76,10 @@ funder something to work with that is not your savings.
 It is also how you prepare for a busy mint: separate outputs mean separate transactions can
 be funded without waiting for each other.
 
-**What it shows you.** A full asset preflight report per output before you sign. It lists
-only plain bitcoin outputs large enough to cover the new outputs, the network fee and the
-service fee, so an asset-bearing output is not offered as split material.
+**How it works.** Pick a coin, choose how many pieces you want, and check the fee. Your
+coins are listed with their size. One that holds an inscription or a token shows what it
+carries and stays locked, so it cannot be split by accident. If the coin is too small for
+the number you chose, the page says so before you sign.
 
 ## Asset Recovery
 

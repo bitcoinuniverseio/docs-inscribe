@@ -4,7 +4,6 @@ description: 'Every Inscribe workspace, what it does, and which ones have in-app
 category: create
 lastVerified: 2026-09-14
 ---
-# Where things live
 
 Inscribe has one workspace per job. This page lists all of them, in the order
 the sidebar shows them, so you can find the right one without opening each.
@@ -38,7 +37,7 @@ Stamps protocol tab, though Stamps inscription is covered under Create.
 | AVM Studio | Build, test, deploy, call and verify Atomicals AVM contracts, with the academy alongside the editor |
 | ChainBloom | Grow a shared world one contribution at a time |
 | Witness Circles | Taproot outputs a group authorises together |
-| Send Inscriptions | Move inscriptions or UTXOs you already hold |
+| Send | Pick one or more inscriptions you hold and send them |
 | Search Txt | Find text inscriptions by their content |
 
 ## Account
@@ -47,7 +46,7 @@ Stamps protocol tab, though Stamps inscription is covered under Create.
 | --- | --- |
 | Portfolio | Everything your connected wallet holds, grouped by protocol |
 | Explore | The same view for any address you paste, no wallet needed |
-| Watchlist | Track wallets without connecting them |
+| Watchlist | Keep Bitcoin addresses to look at later, without connecting them |
 | Activity | Orders this browser has started, and the recovery tools for them |
 
 ## Protocols

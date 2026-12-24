@@ -4,7 +4,6 @@ description: 'Immutable images, verified revisions, and browser route validation
 category: reference
 lastVerified: 2026-09-01
 ---
-# Verified release artifacts
 
 Inscribe releases use recorded backend and frontend artifacts, including container images. The normal release process verifies the exact source revision, supported runtimes, production configuration and completed checks for that revision.
 

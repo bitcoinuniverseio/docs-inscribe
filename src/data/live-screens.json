@@ -1,0 +1,200 @@
+{
+  "screens": {
+    "vw-alkanes-mint": {
+      "url": "/alkanes?action=mint",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-arc20-deploy": {
+      "url": "/arc20?action=deploy",
+      "steps": 1,
+      "takenOn": "2026-12-24"
+    },
+    "vw-arc20-mint": {
+      "url": "/arc20?action=mint",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-arc20-transfer": {
+      "url": "/arc20?action=transfer",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-block20-deploy": {
+      "url": "/block20?action=deploy",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-block20-mint": {
+      "url": "/block20?action=mint",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-block20-transfer": {
+      "url": "/block20?action=transfer",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-brc20-deploy": {
+      "url": "/brc20?action=deploy",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-brc20-mint": {
+      "url": "/brc20?action=mint",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-brc20-transfer": {
+      "url": "/brc20?action=transfer",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-dust20-deploy": {
+      "url": "/dust20?action=deploy",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-dust20-mint": {
+      "url": "/dust20?action=mint",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-mezcal-etch": {
+      "url": "/mezcal?action=etch",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-mezcal-mint": {
+      "url": "/mezcal?action=mint",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-mezcal-transfer": {
+      "url": "/mezcal?action=transfer",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-op-drop-deploy": {
+      "url": "/op-drop?action=deploy",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-op-drop-mint": {
+      "url": "/op-drop?action=mint",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-op-return-deploy": {
+      "url": "/op-return?action=deploy",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-op-return-inscribe": {
+      "url": "/op-return?action=inscribe",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-op-return-inscribe-file": {
+      "url": "/op-return?action=inscribe",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-op-return-mint": {
+      "url": "/op-return?action=mint",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-op-return-transfer": {
+      "url": "/op-return?action=transfer",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-ordinals-collection": {
+      "url": "/inscribe?sub=parent",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-ordinals-inscribe": {
+      "url": "/inscribe?sub=text",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-ordinals-inscribe-batch": {
+      "url": "/inscribe?sub=text",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-ordinals-inscribe-file": {
+      "url": "/inscribe?sub=file",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-ordinals-inscribe-text": {
+      "url": "/inscribe?sub=text",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-ordinals-transfer": {
+      "url": "/send",
+      "steps": 1,
+      "takenOn": "2026-12-24"
+    },
+    "vw-runes-etch": {
+      "url": "/runes?action=etch",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-runes-mint": {
+      "url": "/runes?action=mint",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-runes-transfer": {
+      "url": "/runes?action=transfer",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-src20-deploy": {
+      "url": "/src20?action=deploy",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-src20-mint": {
+      "url": "/src20?action=mint",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-src20-transfer": {
+      "url": "/src20?action=transfer",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-stamps-inscribe": {
+      "url": "/stamps",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-stamps-inscribe-file": {
+      "url": "/stamps",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-tap-deploy": {
+      "url": "/tap?action=deploy",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-tap-mint": {
+      "url": "/tap?action=mint",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    },
+    "vw-tap-transfer": {
+      "url": "/tap?action=transfer",
+      "steps": 2,
+      "takenOn": "2026-12-24"
+    }
+  },
+  "source": "https://inscribe.bitcoinuniverse.io"
+}

@@ -20,7 +20,7 @@ provenance:
 
 | What you are moving | Where |
 | --- | --- |
-| An inscription, or an output you hold | **Send Inscriptions** workspace |
+| An inscription, or an output you hold | **Send**, at `/send` |
 | A token balance | The Transfer form in that protocol workspace |
 | Part of a rune balance | The Runes workspace, which can split a balance across outputs |
 | A Taproot Assets balance | **Send** in the Taproot Assets workspace |
@@ -63,7 +63,7 @@ plain bitcoin to cover its fee, so paying to move one asset cannot cost you anot
 
 **Open the right workspace.**
 
-**Send Inscriptions** for an inscription or an output. The protocol own workspace for a
+**Send** for an inscription or an output. The protocol own workspace for a
 token balance.
 
 </li>
