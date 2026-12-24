@@ -40,9 +40,19 @@ if (await overflowMobile.evaluate(() => document.documentElement.scrollWidth > d
   problems.push('/guided/: horizontal overflow at 375px')
 }
 
-// Practice: a run opens with its goal on screen, not a blank page.
+// Practice: a run opens and can be played to the end, one safe choice at a time.
 await page.goto(`http://localhost:${PORT}${BASE}/practice/sim/?scenario=ps-brc20-mint`, { waitUntil: 'load' })
-await page.getByText('Simulation').first().waitFor({ timeout: 15000 }).catch(() => problems.push('/practice/sim/: the practice run is blank'))
+try {
+  await page.getByText('Nothing is spent').waitFor({ timeout: 15000 })
+  for (let step = 0; step < 6 && !(await page.getByRole('heading', { name: 'Well done' }).isVisible()); step++) {
+    const choices = page.getByRole('radio')
+    for (let i = 0; i < (await choices.count()) && !(await page.getByText('Right.').isVisible()); i++) await choices.nth(i).check()
+    await page.getByRole('button', { name: /^(Next|Finish)$/ }).click({ timeout: 10000 })
+  }
+  await page.getByRole('heading', { name: 'Well done' }).waitFor({ timeout: 5000 })
+} catch {
+  problems.push('/practice/sim/: the practice run does not open or cannot be finished')
+}
 
 // A plan: goal, protocol, then a picture of the real form and the app link.
 await page.goto(`http://localhost:${PORT}${BASE}/guided/`, { waitUntil: 'networkidle' })
