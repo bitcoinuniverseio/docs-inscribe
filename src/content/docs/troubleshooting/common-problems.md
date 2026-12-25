@@ -44,7 +44,7 @@ The fee rate was too low for conditions. Two tools:
 
 - **Fix My Payment** at `/fix-payment`, when the stuck transaction is your payment to a
   commit address.
-- **Bump Stuck TX**, for any transaction of yours, comparing RBF against CPFP.
+- **Speed up a payment**, for any transaction of yours, comparing RBF against CPFP.
 
 Neither charges a service fee.
 

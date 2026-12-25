@@ -161,7 +161,7 @@ the recipient before approving.
 
 </ol>
 
-### Bump Stuck TX
+### Speed up a payment
 
 The fee-bumping workspace. Use this for a transaction of your own that is not confirming.
 
@@ -224,7 +224,7 @@ At `/asset-recovery` (also `/recover-sats`, and **Tools → Asset-safe padding
 recovery**). Inscriptions sit on outputs with satoshis in them, and some of those
 satoshis can be reclaimed without disturbing the inscription.
 
-**Review both fees.** Asset Recovery's transaction quote includes a service fee
+**Review both fees.** The quote in Recover spare sats includes a service fee
 and a network fee. The current service-fee policy is 1,500 sats; use the amount
 in the actual quote. The protected output stays with your assets and is not a
 fee. The net recovery figure already deducts the fees and any added funding.
@@ -332,7 +332,7 @@ the same transaction. There is no version of the retry that spends your money tw
 ## The situation with no route
 
 **A transaction you signed that did what you told it to.** If you sent an asset to the
-wrong address, deliberately spent an asset-bearing output in the Advanced TX Builder, or
+wrong address, deliberately spent an asset-bearing output in the Transaction builder, or
 approved a wallet send from an address holding assets after being warned, the result is
 final.
 
