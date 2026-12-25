@@ -15,20 +15,20 @@ an output before you sign it.
 
 | Tool | What it is for |
 | --- | --- |
-| **Bump Stuck TX** | Compare RBF and CPFP for a transaction that is not confirming |
-| **Advanced TX Builder** | Choose inputs and outputs yourself |
-| **UTXO Split** | Split one output into several |
-| **Asset Recovery** | Reclaim satoshis locked in inscription padding |
+| **Speed up a payment** | Compare RBF and CPFP for a transaction that is not confirming |
+| **Transaction builder** | Choose inputs and outputs yourself |
+| **Split coins** | Split one output into several |
+| **Recover spare sats** | Reclaim satoshis locked in inscription padding |
 
 ## Read this first
 
 Three of these four screen your outputs and refuse to spend anything carrying an asset.
 
-**One does not.** The Advanced TX Builder will let you spend an output holding an
+**One does not.** The Transaction builder will let you spend an output holding an
 inscription or a Rune, on purpose, after labelling it. If you do not need that, use a
 different tool.
 
-## Bump Stuck TX
+## Speed up a payment
 
 A transaction that is broadcast and not confirming, because the fee rate was too low for
 conditions at the time.
@@ -49,10 +49,15 @@ own assessment.
 If the stuck transaction is the payment to an order commit address, use **Fix My Payment**
 instead. See [recovery routes](/docs-inscribe/manage/recovery/#the-payment-is-stuck).
 
-## Advanced TX Builder
+## Transaction builder
 
-Choose the inputs and outputs yourself. This exists for people who need a specific satoshi
-in a specific position, which is not something an automatic rule can do for you.
+Choose the coins you spend and who gets them. This exists for people who need a specific
+satoshi in a specific position, which is not something an automatic rule can do for you.
+
+The summary shows what you send, both fees, what comes back to you, and every receiver's
+full address. Read it before you press **Sign and send**: there is no other review before
+your wallet opens. If the rest is too small to send back, it goes to the network fee and
+the summary says so.
 
 **This is the one surface that will spend an asset-bearing output.** It has an
 inscription-output picker that labels what it finds, with a badge naming the inscription
@@ -64,7 +69,7 @@ responsibility.
 Everywhere else, an output the index reports as carrying an asset is never chosen
 automatically. See [asset safety](/docs-inscribe/concepts/asset-safety/).
 
-## UTXO Split
+## Split coins
 
 Split one output into several.
 
@@ -81,7 +86,7 @@ coins are listed with their size. One that holds an inscription or a token shows
 carries and stays locked, so it cannot be split by accident. If the coin is too small for
 the number you chose, the page says so before you sign.
 
-## Asset Recovery
+## Recover spare sats
 
 Reclaim satoshis locked in inscription padding, at `/recover-sats`.
 
@@ -90,7 +95,7 @@ while keeping the inscription in a protected output. A candidate still needs a
 valid plan backed by the required asset indexes and protocol rules. A detected
 label alone does not establish safe recovery.
 
-**Asset Recovery includes a service fee and a network fee.** Read the actual
+**Recover spare sats includes a service fee and a network fee.** Read the actual
 quote; the current service-fee policy is 1,500 sats. The protected output stays
 yours, and net recovery already deducts both fees and any added funding. This
 does not change the separate fee policy for Fix My Payment.

@@ -131,10 +131,10 @@ asset report for an output before you sign it.
 
 | Workspace | What it is for |
 | --- | --- |
-| Bump Stuck TX | Compare RBF and CPFP for a transaction that is not confirming |
-| Advanced TX Builder | Choose inputs and outputs yourself |
-| UTXO Split | Split one output into several |
-| Asset Recovery | Reclaim sats locked in inscription padding |
+| Speed up a payment | Compare RBF and CPFP for a transaction that is not confirming |
+| Transaction builder | Choose inputs and outputs yourself |
+| Split coins | Split one output into several |
+| Recover spare sats | Reclaim sats locked in inscription padding |
 
 ## Provenance, rights and compute
 

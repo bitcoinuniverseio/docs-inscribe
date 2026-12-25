@@ -202,7 +202,7 @@ the balance view.
 | The token is not listed | The index is behind, or the ticker does not exist on this protocol | Check you are on the right protocol. Then wait for the index to catch up and refresh the list |
 | The workspace is visible but refuses to act | Its release gate is off in this deployment | Not a fault you can clear. See [status](/docs-inscribe/start/status/) |
 | CAT-20 features do not work | CAT-20 is not released and stays fail-closed | Do not plan around it |
-| The payment will not confirm | Fee rate too low, and on a mint this may cost you the claim | **Bump Stuck TX** immediately |
+| The payment will not confirm | Fee rate too low, and on a mint this may cost you the claim | **Speed up a payment** immediately |
 
 ## Recovery route
 

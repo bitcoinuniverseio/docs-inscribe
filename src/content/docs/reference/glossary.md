@@ -64,7 +64,7 @@ usage, the narrower sense is the one given.
 
 <dl class="glossary">
 <dt><strong>Padding</strong></dt>
-<dd>The satoshis in an inscription output beyond what the inscription strictly needs. Some can be reclaimed with Asset Recovery.</dd>
+<dd>The satoshis in an inscription output beyond what the inscription strictly needs. Some can be reclaimed with Recover spare sats.</dd>
 </dl>
 
 ## Transactions
