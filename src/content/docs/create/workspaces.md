@@ -168,5 +168,5 @@ because a missing workspace looks like a product that never had the feature.
 Its reads may be missing or out of date until the index catches up. Its writes
 keep working.
 
-[Protocol data status and recovery](/reference/protocol-data-status/) explains what
+[Protocol data status and recovery](/docs-inscribe/reference/protocol-data-status/) explains what
 a slow or missing source affects.
