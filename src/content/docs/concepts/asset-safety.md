@@ -58,7 +58,7 @@ picks anything.
 - An output nothing could be established about is chosen **only after** those.
 
 Everyday flows go further than ranking: they fund fees from plain-bitcoin outputs only.
-UTXO Split lists only plain bitcoin outputs large enough to cover the outputs, the network
+Split coins lists only plain bitcoin outputs large enough to cover the outputs, the network
 fee and the service fee. Sending an inscription pulls in only plain bitcoin outputs to
 cover its fee.
 
@@ -67,7 +67,7 @@ from doing it on your behalf.
 
 ## The one place this is deliberately left to you
 
-The **Advanced TX Builder** has an inscription-output picker, and it will let you spend an
+The **Transaction builder** has an inscription-output picker, and it will let you spend an
 output carrying an inscription or a Rune. It labels them, with a badge naming the
 inscription number and a badge marking a Rune, and then it lets you proceed.
 

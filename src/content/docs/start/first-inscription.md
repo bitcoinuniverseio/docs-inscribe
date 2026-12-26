@@ -206,7 +206,7 @@ approved.
 | **Awaiting payment**, and you did pay | The payment has not appeared at the commit address yet, or it went somewhere else | Wait a few minutes. Then check the transaction actually went to the commit address. Do not pay again |
 | Payment below the quote | You sent less than the total | Top the same address up to the quoted amount. The flow resumes |
 | The hour ran out | The price quote expired | Start a new order at a current price. If you already paid, do not pay again, see recovery |
-| The payment is not confirming | Your fee rate was too low for current conditions | Use **Fix My Payment** or **Bump Stuck TX**. See [recovery routes](/docs-inscribe/manage/recovery/) |
+| The payment is not confirming | Your fee rate was too low for current conditions | Use **Fix My Payment** or **Speed up a payment**. See [recovery routes](/docs-inscribe/manage/recovery/) |
 | The workspace says a read failed | An index the workspace reads is down or catching up | What it shows may be missing or out of date. Inscribing keeps working, and nothing already signed is at risk |
 | The screen you clicked does not open | A release landed while your tab was open | Reload. Nothing you started is lost |
 

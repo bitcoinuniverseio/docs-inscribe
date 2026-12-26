@@ -137,7 +137,7 @@ transaction id you can look up on any explorer.
 | The text exceeds the destination limit | OP_RETURN and Drops have hard caps | Shorten it, or use Ordinals |
 | Still **Awaiting payment** | The payment has not reached the commit address | Wait. Do not pay again |
 | Payment below the quote | You sent less than the total | Top the same address up to the quoted amount |
-| The payment will not confirm | Fee rate too low for current conditions | **Fix My Payment** or **Bump Stuck TX** |
+| The payment will not confirm | Fee rate too low for current conditions | **Fix My Payment** or **Speed up a payment** |
 | The hour ran out | The price quote expired | Start a fresh order. If you already paid, see recovery |
 
 ## Recovery route

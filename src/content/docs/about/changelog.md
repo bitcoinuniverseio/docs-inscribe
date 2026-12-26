@@ -31,7 +31,7 @@ app names the build you are looking at. See
 ### Changed
 
 - [Transfer an asset](/docs-inscribe/create/transfer-an-asset/) uses the new name **Send**.
-- [UTXO Split](/docs-inscribe/manage/advanced-transactions/#utxo-split) describes the
+- [UTXO Split](/docs-inscribe/manage/advanced-transactions/#split-coins) describes the
   coin picker and why some coins are locked.
 - [Mint a token](/docs-inscribe/create/mint-a-token/#on-a-phone) explains the Tokens and
   Mint switch on phones.

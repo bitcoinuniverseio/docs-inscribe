@@ -89,7 +89,7 @@ The central platform is at
 - **It does not fall back to public explorers.** If the private source cannot answer, the
   app says so rather than quietly asking someone else.
 - **It does not block you from spending your own assets on purpose.** One surface, the
-  Advanced TX Builder, lets you spend an asset-bearing output deliberately. It labels them
+  Transaction builder, lets you spend an asset-bearing output deliberately. It labels them
   and leaves the choice to you.
 - **It does not hold your assets.** Nothing is custodial. Your wallet signs what moves your
   money, and the one key Inscribe holds exists for a single order and is scoped to

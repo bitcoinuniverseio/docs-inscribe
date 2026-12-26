@@ -90,13 +90,13 @@ the address that funded the order where it is large enough to send back.
 ## Two things that genuinely need action
 
 - **Your payment is not confirming.** The fee rate is too low for current conditions. Use
-  **Fix My Payment** or **Bump Stuck TX**.
+  **Fix My Payment** or **Speed up a payment**.
 - **You sent less than the quote.** Top the same address up to the quoted amount.
 
 ## The one thing with no recovery route
 
 A transaction you signed and broadcast that did what you told it to. If you deliberately
-spent an asset-bearing output in the Advanced TX Builder, or approved a wallet send from
+spent an asset-bearing output in the Transaction builder, or approved a wallet send from
 an address holding assets after being warned, the result is final. The fee is spent and
 the asset has moved.
 
