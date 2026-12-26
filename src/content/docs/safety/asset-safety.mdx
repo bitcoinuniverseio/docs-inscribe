@@ -1,0 +1,37 @@
+---
+title: 'Keep your items safe'
+description: 'How Inscribe avoids spending your collectibles by accident, and what to check yourself.'
+category: safety
+lastVerified: 2026-09-01
+---
+
+import Icon from '../../../components/Icon';
+
+Your art and tokens sit on small amounts of bitcoin. Spend that bitcoin by accident and the item goes with it.
+
+![One wallet, two addresses. A payment address holds spendable bitcoin and pays
+fees. An Ordinals address holds inscriptions, rune balances and token balances.
+Inscribe reads both, signs from whichever holds what it moves, and never adds
+the two together.](../../assets/two-addresses.svg)
+
+## What Inscribe does
+
+<ul class="ins-path">
+  <li><span class="ins-path__icon"><Icon name="shield" /></span><span><strong>Leaves your items alone</strong>Bitcoin known to hold an item never pays a fee.</span></li>
+  <li><span class="ins-path__icon"><Icon name="check" /></span><span><strong>Uses plain bitcoin first</strong>Anything unknown comes last.</span></li>
+  <li><span class="ins-path__icon"><Icon name="wallet" /></span><span><strong>Warns before you pay</strong>It lists items it can see on the address you pay from.</span></li>
+</ul>
+
+## What you should check
+
+Your wallet picks the bitcoin for a payment, not Inscribe.
+
+- **Pay from an address with only bitcoin on it.** This is the safest habit.
+- **See a warning?** Pay from another address, or pick the bitcoin yourself in your wallet.
+- **No warning is not a promise.** Inscribe can only warn about items it knows.
+
+## Not enough bitcoin?
+
+Inscribe may hold some back because it carries an item. It shows how much, and why. Add plain bitcoin, or choose a lower fee.
+
+To choose the bitcoin yourself, open **Split UTXO** or **Custom transaction** in the app. Both show what each amount holds.
