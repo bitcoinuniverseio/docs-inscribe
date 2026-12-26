@@ -42,6 +42,10 @@ Do not open a public issue. See [SECURITY.md](SECURITY.md).
 | The product | [inscribe.bitcoinuniverse.io](https://inscribe.bitcoinuniverse.io) |
 | In-app guides | **Docs and Guides** in the app, 63 guides with exact field names and worked examples |
 | Central platform | [docs.bitcoinuniverse.io](https://docs.bitcoinuniverse.io) |
+| Official product directory | [bitcoinuniverse.io/links/](https://bitcoinuniverse.io/links/) |
+| Community Discord | [discord.gg/Tza3V9aNBx](https://discord.gg/Tza3V9aNBx) |
+| Telegram community | [t.me/bitcoinunified](https://t.me/bitcoinunified) |
+| Official X updates | [x.com/bitcoinunified](https://x.com/bitcoinunified) |
 | This documentation | [github.com/bitcoinuniverseio/docs-inscribe](https://github.com/bitcoinuniverseio/docs-inscribe) |
 
 ## What this repository cannot do
