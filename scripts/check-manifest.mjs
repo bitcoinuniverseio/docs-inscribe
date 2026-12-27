@@ -2,7 +2,7 @@
 // Per-page provenance gate: every material page carries a title, a
 // description, and a last-verified date. Navigation-only pages may opt out
 // with `provenance: false` in frontmatter.
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -41,6 +41,17 @@ function check(file) {
 }
 
 walk(docsDir)
+
+// A redirect target is written with the base. Without it the old address leads
+// to a page that does not exist, and no other check notices.
+const config = readFileSync(join(root, 'astro.config.mjs'), 'utf8')
+const base = /base: '([^']+)'/.exec(config)[1]
+const block = config.slice(config.indexOf('redirects: {'), config.indexOf('\n  },', config.indexOf('redirects: {')))
+for (const [, from, to] of block.matchAll(/'([^']+)': '([^']+)'/g)) {
+  const page = to.startsWith(`${base}/`) ? to.slice(base.length + 1).replace(/\/$/, '') : null
+  const found = page === '' || (page !== null && [`${page}.md`, `${page}.mdx`].some((name) => existsSync(join(docsDir, name))))
+  if (!found) problems.push(`redirect ${from}: ${to} is not a page of this site`)
+}
 
 if (problems.length > 0) {
   console.error(`check-manifest: ${problems.length} problem(s):`)

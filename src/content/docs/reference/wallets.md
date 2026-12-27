@@ -86,10 +86,10 @@ to spend**. Inscribe scans the paying address first and lists any outputs holdin
 then gets out of the way.
 
 It does not block you, because the wallet owns the selection and you may have a good reason.
-Read [asset safety](/docs-inscribe/concepts/asset-safety/).
+Read [asset safety](/docs-inscribe/safety/asset-safety/).
 
 ## Related
 
 - [Wallets and the two addresses](/docs-inscribe/concepts/wallets-and-addresses/)
-- [Your first inscription](/docs-inscribe/start/first-inscription/)
-- [Asset safety](/docs-inscribe/concepts/asset-safety/)
+- [Your first inscription](/docs-inscribe/create/first-inscription/)
+- [Asset safety](/docs-inscribe/safety/asset-safety/)

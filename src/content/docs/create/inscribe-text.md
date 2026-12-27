@@ -47,7 +47,7 @@ records, so they can take longer to confirm.
   you would not publish under your own name.
 - **Check spelling before you sign.** There is no edit.
 - **Fund from an address holding only bitcoin** where you can. See
-  [asset safety](/docs-inscribe/concepts/asset-safety/).
+  [asset safety](/docs-inscribe/safety/asset-safety/).
 
 ## Steps
 
@@ -149,4 +149,4 @@ not lost, and its signing key is not discarded.
 
 - [Inscribe a file](/docs-inscribe/create/inscribe-a-file/)
 - [Inscribe in a batch](/docs-inscribe/create/batch/), for many lines at once
-- [What a transaction costs](/docs-inscribe/concepts/what-it-costs/)
+- [What a transaction costs](/docs-inscribe/create/what-it-costs/)

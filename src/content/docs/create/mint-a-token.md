@@ -108,7 +108,7 @@ read says **This list did not load** and has a **Try again** button:
   still spent.
 - **A confirmed transaction is not a credited balance.** See the verification section.
 - **Fund from an address holding only bitcoin** where you can. See
-  [asset safety](/docs-inscribe/concepts/asset-safety/).
+  [asset safety](/docs-inscribe/safety/asset-safety/).
 
 ## Steps
 

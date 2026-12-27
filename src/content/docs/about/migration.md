@@ -18,10 +18,10 @@ different questions.
 
 | Was | Is now |
 | --- | --- |
-| `README.md` | [The homepage](/docs-inscribe/), and [what Inscribe is](/docs-inscribe/start/what-inscribe-is/) |
+| `README.md` | [The homepage](/docs-inscribe/), and [what Inscribe is](/docs-inscribe/) |
 | `workspaces.md` | [Workspace map](/docs-inscribe/create/workspaces/) |
-| `what-it-costs.md` | [What a transaction costs](/docs-inscribe/concepts/what-it-costs/), with [fee tiers](/docs-inscribe/reference/fee-tiers/) split out as reference |
-| `asset-safety.md` | [Asset safety and UTXO classification](/docs-inscribe/concepts/asset-safety/) |
+| `what-it-costs.md` | [What a transaction costs](/docs-inscribe/create/what-it-costs/), with [fee tiers](/docs-inscribe/reference/fee-tiers/) split out as reference |
+| `asset-safety.md` | [Asset safety and UTXO classification](/docs-inscribe/safety/asset-safety/) |
 | `protocol-data-status.md` | Split three ways: [where the data comes from](/docs-inscribe/concepts/source-freshness/), [orders you started](/docs-inscribe/manage/pending-orders/), and [failure states](/docs-inscribe/troubleshooting/failure-states/) |
 | `accessibility.md` | [Accessibility](/docs-inscribe/reference/accessibility/) |
 | `performance-and-media.md` | [Speed and media](/docs-inscribe/reference/performance-and-media/) |

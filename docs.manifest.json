@@ -53,8 +53,8 @@
   "owners": ["bitcoinuniverseio"],
   "redirects": [
     { "from": "/workspaces", "to": "/docs-inscribe/reference/workspaces/" },
-    { "from": "/what-it-costs", "to": "/docs-inscribe/concepts/what-it-costs/" },
-    { "from": "/asset-safety", "to": "/docs-inscribe/concepts/asset-safety/" },
+    { "from": "/what-it-costs", "to": "/docs-inscribe/create/what-it-costs/" },
+    { "from": "/asset-safety", "to": "/docs-inscribe/safety/asset-safety/" },
     { "from": "/protocol-data-status", "to": "/docs-inscribe/concepts/source-freshness/" },
     { "from": "/accessibility", "to": "/docs-inscribe/about/accessibility/" },
     { "from": "/performance-and-media", "to": "/docs-inscribe/about/performance-and-media/" },

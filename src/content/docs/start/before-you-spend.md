@@ -32,7 +32,7 @@ because it cannot change that selection.
 **What you do.** Fund orders from an address holding only bitcoin where you can. If you
 see the warning before your wallet opens, read it rather than clicking through it.
 
-[Asset safety in full](/docs-inscribe/concepts/asset-safety/).
+[Asset safety in full](/docs-inscribe/safety/asset-safety/).
 
 ## 2. Confusing the two addresses
 
@@ -61,7 +61,7 @@ asked for exactly that amount.
 **What you do.** Compare the amount in your wallet's send screen against the Total Cost
 you just read. If they differ, reject it.
 
-[What a transaction costs](/docs-inscribe/concepts/what-it-costs/).
+[What a transaction costs](/docs-inscribe/create/what-it-costs/).
 
 ## 4. Paying twice
 
@@ -104,6 +104,6 @@ Everything else on this site has a route back. That one does not.
 
 ## Related
 
-- [Your first inscription](/docs-inscribe/start/first-inscription/)
+- [Your first inscription](/docs-inscribe/create/first-inscription/)
 - [Recovery routes](/docs-inscribe/manage/recovery/)
 - [Common problems](/docs-inscribe/troubleshooting/common-problems/)

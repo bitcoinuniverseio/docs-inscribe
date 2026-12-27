@@ -11,7 +11,7 @@ provenance:
 ---
 
 A reference table. For what the fee actually buys, read
-[what a transaction costs](/docs-inscribe/concepts/what-it-costs/).
+[what a transaction costs](/docs-inscribe/create/what-it-costs/).
 
 ## The tiers
 
@@ -114,6 +114,6 @@ recommended tier says that it is recommended.
 
 ## Related
 
-- [What a transaction costs](/docs-inscribe/concepts/what-it-costs/)
+- [What a transaction costs](/docs-inscribe/create/what-it-costs/)
 - [Recovery routes](/docs-inscribe/manage/recovery/#the-payment-is-stuck), when a rate turns
   out to be too low

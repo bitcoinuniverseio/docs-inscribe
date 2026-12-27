@@ -62,7 +62,7 @@ That is a decision, not a gap. On this screen, where the satoshi ends up is your
 responsibility.
 
 Everywhere else, an output the index reports as carrying an asset is never chosen
-automatically. See [asset safety](/docs-inscribe/concepts/asset-safety/).
+automatically. See [asset safety](/docs-inscribe/safety/asset-safety/).
 
 ## UTXO Split
 
@@ -125,6 +125,6 @@ what is waiting to confirm, grouped by protocol family and sized by transaction 
 
 ## Related
 
-- [Asset safety](/docs-inscribe/concepts/asset-safety/)
+- [Asset safety](/docs-inscribe/safety/asset-safety/)
 - [Recovery routes](/docs-inscribe/manage/recovery/)
 - [Workspace map](/docs-inscribe/create/workspaces/)

@@ -236,6 +236,6 @@ usage, the narrower sense is the one given.
 
 ## Related
 
-- [What a transaction costs](/docs-inscribe/concepts/what-it-costs/)
+- [What a transaction costs](/docs-inscribe/create/what-it-costs/)
 - [Order states](/docs-inscribe/reference/order-states/)
-- [Asset safety](/docs-inscribe/concepts/asset-safety/)
+- [Asset safety](/docs-inscribe/safety/asset-safety/)

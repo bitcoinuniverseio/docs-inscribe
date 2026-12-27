@@ -127,5 +127,5 @@ and reports the service as unavailable rather than serving a fallback price.
 ## Related
 
 - [Failure states](/docs-inscribe/troubleshooting/failure-states/)
-- [What a transaction costs](/docs-inscribe/concepts/what-it-costs/)
-- [Asset safety](/docs-inscribe/concepts/asset-safety/)
+- [What a transaction costs](/docs-inscribe/create/what-it-costs/)
+- [Asset safety](/docs-inscribe/safety/asset-safety/)
