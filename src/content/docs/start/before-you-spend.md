@@ -32,8 +32,8 @@ send screen, the **wallet** picks the coins. Inscribe can only warn you. Read th
 | You see | Why |
 | --- | --- |
 | **In progress**, although Bitcoin confirmed it | Inscribe waits until the item shows in your wallet. |
-| You closed the tab | The work goes on. Find the order on **Home**. |
-| The hour is over | Only the price ends. Your order and your payment are not lost. |
+| You closed the tab | Inscribe goes on with a paid order. Find it on **Home**. If it does not move on, [get help here](/docs-inscribe/manage/recovery/). |
+| The hour is over | Only the price ends. Your order stays. If you have paid, do not pay again. |
 
 ## This needs you
 
