@@ -58,6 +58,7 @@ export default defineConfig({
           label: 'Create',
           items: [
             { label: 'First inscription', link: '/create/first-inscription' },
+            { label: 'Mint a token', link: '/create/mint-a-token' },
             { label: 'What it costs', link: '/create/what-it-costs' },
             { label: 'Every page in the app', link: '/create/workspaces' },
           ],
