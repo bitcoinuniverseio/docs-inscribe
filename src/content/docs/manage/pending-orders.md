@@ -102,5 +102,5 @@ it.
 ## Related
 
 - [Recovery routes](/docs-inscribe/manage/recovery/)
-- [The life of an order](/docs-inscribe/concepts/order-lifecycle/)
+- [How an order works](/docs-inscribe/concepts/order-lifecycle/)
 - [Order states](/docs-inscribe/reference/order-states/)

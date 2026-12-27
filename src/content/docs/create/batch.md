@@ -202,5 +202,5 @@ See [recovery routes](/docs-inscribe/manage/recovery/).
 ## Related
 
 - [Create a collection](/docs-inscribe/create/collections/), for a gallery of up to 500
-- [The life of an order](/docs-inscribe/concepts/order-lifecycle/)
+- [How an order works](/docs-inscribe/concepts/order-lifecycle/)
 - [Orders you started](/docs-inscribe/manage/pending-orders/)
