@@ -1,0 +1,43 @@
+---
+title: Every page in the app
+description: What do you want to do? Tap it and Inscribe opens the right page.
+provenance:
+  owner: bitcoinuniverseio/inscribe
+  chain: Bitcoin and Dogecoin
+  network: mainnet
+  release: Continuous, from a verified commit
+  lifecycle: Stable
+  lastVerified: 2026-12-27
+---
+
+import AppPages from '@components/AppPages.astro';
+import TokenPages from '@components/TokenPages.astro';
+
+What do you want to do? Tap it to open the page.
+
+## Make something
+
+<AppPages group="make" />
+
+## My items
+
+<AppPages group="own" />
+
+## Fix a payment or a coin
+
+<AppPages group="fix" />
+
+## Look around
+
+<AppPages group="look" />
+
+## Tokens and collectibles
+
+<TokenPages />
+
+A page can be switched off for a while. [What works where](/docs-inscribe/protocols/coverage/)
+
+## Even faster
+
+Press <kbd>Ctrl</kbd> + <kbd>K</kbd>, or <kbd>Cmd</kbd> + <kbd>K</kbd> on a Mac, and type what you need. You can also paste an address or a
+transaction on [Home](https://inscribe.bitcoinuniverse.io/home), and Inscribe opens the right page.
