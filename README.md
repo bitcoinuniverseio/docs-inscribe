@@ -57,7 +57,7 @@ The documentation site provides nine interactive learning products built directl
 
 | Section | Description |
 | :--- | :--- |
-| **[Start Here](https://bitcoinuniverseio.github.io/docs-inscribe/start/what-inscribe-is/)** | What Inscribe is, what you can create, and what to know before spending sats |
+| **[Start Here](https://bitcoinuniverseio.github.io/docs-inscribe/)** | What Inscribe is, what you can create, and what to know before spending sats |
 | **[First Inscription](https://bitcoinuniverseio.github.io/docs-inscribe/create/first-inscription/)** | End-to-end tutorial from wallet connection to confirmed inscription |
 | **[What It Costs](https://bitcoinuniverseio.github.io/docs-inscribe/create/what-it-costs/)** | Complete cost anatomy: network fee, service fee, and postage output |
 | **[Workspace Map](https://bitcoinuniverseio.github.io/docs-inscribe/create/workspaces/)** | Directory of every creation, minting, batch, and management workspace |

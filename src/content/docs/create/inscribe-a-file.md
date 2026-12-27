@@ -27,7 +27,7 @@ provenance:
 | Reversible? | No |
 
 If this is your first time, do
-[your first inscription](/docs-inscribe/start/first-inscription/) instead. It covers the
+[your first inscription](/docs-inscribe/create/first-inscription/) instead. It covers the
 same ground with more explanation.
 
 ## What you can upload
@@ -66,7 +66,7 @@ into outputs, which is why they are more expensive per byte and why they cannot 
 - **The preview is the contract.** What the preview shows is what is written. There is no
   edit afterwards.
 - **Fund from an address holding only bitcoin** where possible. See
-  [asset safety](/docs-inscribe/concepts/asset-safety/).
+  [asset safety](/docs-inscribe/safety/asset-safety/).
 - **Active content is sandboxed on display, not on chain.** HTML, scripts and SVG with
   scripts render inside an isolated sandbox when Inscribe shows them. That protects the
   viewer; it does not change what you wrote.
@@ -195,4 +195,4 @@ paying twice is never the fix.
 - [Inscribe text](/docs-inscribe/create/inscribe-text/)
 - [Inscribe in a batch](/docs-inscribe/create/batch/)
 - [Create a collection](/docs-inscribe/create/collections/)
-- [What a transaction costs](/docs-inscribe/concepts/what-it-costs/)
+- [What a transaction costs](/docs-inscribe/create/what-it-costs/)

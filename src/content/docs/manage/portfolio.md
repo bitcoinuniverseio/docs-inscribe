@@ -97,5 +97,5 @@ isolated sandbox.
 ## Related
 
 - [Where the data comes from](/docs-inscribe/concepts/source-freshness/)
-- [Asset safety](/docs-inscribe/concepts/asset-safety/)
+- [Asset safety](/docs-inscribe/safety/asset-safety/)
 - [Speed and media](/docs-inscribe/reference/performance-and-media/)

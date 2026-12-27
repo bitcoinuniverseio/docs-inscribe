@@ -187,6 +187,6 @@ output.
 
 ## Related
 
-- [Asset safety](/docs-inscribe/concepts/asset-safety/)
+- [Asset safety](/docs-inscribe/safety/asset-safety/)
 - [Wallets and the two addresses](/docs-inscribe/concepts/wallets-and-addresses/)
 - [Advanced transaction tools](/docs-inscribe/manage/advanced-transactions/)

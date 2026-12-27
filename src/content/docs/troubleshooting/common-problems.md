@@ -89,7 +89,7 @@ Check which of the three lines grew. The network fee scales with the size of wha
 inscribing; the service fee is flat; the inscription output is not a fee at all and stays
 yours.
 
-[Read a quote](/docs-inscribe/concepts/what-it-costs/).
+[Read a quote](/docs-inscribe/create/what-it-costs/).
 
 ### Inscribe says I do not have enough bitcoin, but I do
 
