@@ -1,0 +1,16 @@
+---
+// Every released protocol that has a page of its own, with its logo. Same data as the full table.
+import coverage from '../data/protocol-coverage.json';
+import workspaces from '../data/workspaces.json';
+import ProtocolLogo from './ProtocolLogo';
+import { APP } from '../data/learn';
+
+const pages = Object.entries(workspaces.protocols)
+  .filter(([, w]) => w.route && ['core', 'enabled'].includes(w.production) && !('sharedWith' in w))
+  .map(([id, w]) => ({ id, route: w.route, name: coverage.inscribable.find((p) => p.id === id)?.name ?? w.workspace ?? id }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<ul class="ins-logos not-content">
+  {pages.map((p) => <li><a href={APP + p.route}><ProtocolLogo id={p.id} label={p.name} size={56} /><span>{p.name}</span></a></li>)}
+</ul>

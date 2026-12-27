@@ -1,0 +1,21 @@
+---
+// What people come to do, as tiles that open the page of the app.
+import Icon from './Icon';
+import ProtocolLogo from './ProtocolLogo';
+import { APP_PAGES } from '../data/app-map';
+import { APP } from '../data/learn';
+
+interface Props { group: keyof typeof APP_PAGES }
+---
+
+<ul class="ins-tiles ins-tiles--wide not-content">
+  {APP_PAGES[Astro.props.group].map((page) => (
+    <li>
+      <a class="ins-tile" href={APP + page.path}>
+        {page.logo ? <ProtocolLogo id={page.logo} label={page.title} size={56} /> : <span class="ins-tile__icon"><Icon name={page.icon!} size={32} /></span>}
+        <span>{page.title}</span>
+        <span class="ins-tile__note">{page.text}</span>
+      </a>
+    </li>
+  ))}
+</ul>
