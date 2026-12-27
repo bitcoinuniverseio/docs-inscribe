@@ -1,0 +1,82 @@
+---
+title: Make a collection
+description: Three ways to show that inscriptions belong together, which one to pick, and what each one needs from you.
+protocols: [ordinals]
+operations: [inscribe]
+provenance:
+  owner: bitcoinuniverseio/inscribe
+  chain: Bitcoin
+  network: mainnet
+  release: Continuous, from a verified commit
+  lifecycle: Stable, ungated
+  lastVerified: 2026-12-27
+tableOfContents: false
+---
+import Icon from '../../../components/Icon'
+
+Pick one before you start. You cannot switch later.
+
+| You want | Choose |
+| --- | --- |
+| Proof that an item is yours, so nobody else can add to your set | **Parent/Child** |
+| The same picture many times, for a lower fee | **Delegate** |
+| To group inscriptions that already exist | **Gallery** |
+
+You find all three in **Inscribe**, under **More**.
+
+## Parent/Child
+
+First inscribe the parent, for example your logo. Every item then becomes its child. Only the owner of the parent can
+do that, and everyone can check it on Bitcoin.
+
+<ol class="ins-guide">
+  <li>
+    <h2>1. Pick the parent, add the item</h2>
+    <p>Connect the wallet that holds the parent, or paste its ID and press <strong>Verify</strong>.</p>
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-collection-1.webp" width="780" height="1560" alt="The Parent/Child tab on a phone, with the field for the parent inscription and the content of the child below it" />
+  </li>
+  <li>
+    <h2>2. Check fee and total, then pay</h2>
+    <p>The price is shown line by line.</p>
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-collection-2.webp" width="780" height="1560" loading="lazy" alt="Network fee choices, and below them the inscription value, the network fee and the service fee" />
+  </li>
+  <li>
+    <h2>3. Sign a second time</h2>
+    <p>Your parent moves in this transaction and comes straight back.</p>
+    <ul class="ins-checks">
+      <li><span class="ins-path__icon"><Icon name="shield" /></span><span><strong>Does the parent return to you?</strong>Your wallet shows it.</span></li>
+      <li><span class="ins-path__icon"><Icon name="transfer" /></span><span><strong>You have 15 minutes</strong>Too late? The order asks you again.</span></li>
+    </ul>
+  </li>
+</ol>
+
+<p class="ins-plan__actions">
+  <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io/inscribe">Open Inscribe</a>
+  <a class="ins-cta" href="/docs-inscribe/practice/">Practice first</a>
+</p>
+
+## Delegate
+
+You write the picture to Bitcoin once. Every other item only points to it, which is much cheaper. You can make up to
+1,000 in one order. All of them show the same content.
+
+## Gallery
+
+A gallery is a list of inscriptions that already exist. Paste their IDs, one per line, or upload a JSON file with
+titles and traits. It can hold up to 100 items, and the file can be up to 512 KB. The price is good for 24 hours.
+
+Being in a gallery does not prove who made an item. Anyone can list any inscription.
+
+## If something is not right
+
+| You see | What to do |
+| --- | --- |
+| The parent is refused | It moved, or it is in another wallet. Reload the page and pick it again. |
+| Your order waits for a signature | Open it under [orders you started](/docs-inscribe/manage/pending-orders/) and sign. |
+| The gallery is refused | More than 100 items, a wrong ID, or a file that is too large. |
+| It still waits for your payment | Wait. Do not pay twice. |
+
+## Next
+
+- [Inscribe many texts at once](/docs-inscribe/create/batch/)
+- [Inscribe a file](/docs-inscribe/create/inscribe-a-file/)
