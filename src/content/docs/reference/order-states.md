@@ -35,11 +35,11 @@ still checked, less and less often. A late payment is still found.
 | First new try after a failed broadcast | 30 seconds |
 | Items sent in one group | Up to 24 |
 
-| Items in one order | Confirmations before they are made |
+| Items in one order | Blocks to wait before they are made |
 | --- | --- |
 | Up to 22 | None |
 | 23 to 500 | 1 |
-| More than 500 | 2 |
+| More than 500 | 3 |
 
 ## Too little or too much
 
