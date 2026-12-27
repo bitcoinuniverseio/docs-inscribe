@@ -23,7 +23,8 @@ const rows = coverage.inscribable
   .filter((p) => family === undefined || p.family === family)
   .map((p) => ({
     ...p,
-    ops: OPERATION_ORDER.filter((op) => p.creation.includes(op)),
+    // The registry can list an operation that the app has no form for yet.
+    ops: OPERATION_ORDER.filter((op) => p.creation.includes(op) && !(workspaces.protocols[p.id]?.noForm ?? []).includes(op)),
     ws: workspaces.protocols[p.id] ?? null,
   }));
 
