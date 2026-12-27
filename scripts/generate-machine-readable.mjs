@@ -26,6 +26,7 @@ function parseFrontmatter(source) {
 }
 
 const coverage = JSON.parse(readFileSync(join(root, 'src', 'data', 'protocol-coverage.json'), 'utf8'))
+const workspaces = JSON.parse(readFileSync(join(root, 'src', 'data', 'workspaces.json'), 'utf8'))
 
 /** Plain text for the pictures and data an .mdx page draws. */
 function plainBody(source) {
@@ -40,7 +41,7 @@ function plainBody(source) {
     .replace(/<ProtocolMatrix(?:\s+family="([^"]*)")?\s*\/>/g, (_, family) =>
       coverage.inscribable
         .filter((protocol) => !family || protocol.family === family)
-        .map((protocol) => `- ${protocol.name} (${protocol.chain}): ${protocol.creation.join(', ')}`)
+        .map((protocol) => `- ${protocol.name} (${protocol.chain}): ${protocol.creation.filter((op) => !(workspaces.protocols[protocol.id]?.noForm ?? []).includes(op)).join(', ')}`)
         .join('\n'))
     .replace("{coverage.notInscribable.map((p) => p.name).join(', ')}", coverage.notInscribable.map((protocol) => protocol.name).join(', '))
     .replace(/\{coverage\.(\w+)\.(\w+)(?:\.slice\(0, 12\))?\}/g, (_, group, key) => String(coverage[group][key]))

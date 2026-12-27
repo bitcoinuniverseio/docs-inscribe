@@ -102,6 +102,7 @@
       "workspace": "DUST-20",
       "production": "enabled",
       "gated": false,
+      "noForm": ["transfer"],
       "contractEntries": ["dust20"]
     },
     "arc20": {
