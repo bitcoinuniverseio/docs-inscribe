@@ -23,8 +23,8 @@ none, described the same way.
 
 Most workspaces also have a guide under **Docs & Guides** in the app, with the
 exact field names, the diagrams, and worked examples. This page is the map;
-those guides are the detail. Seven workspaces have no guide yet: ChainBloom,
-Witness Circles, Tandem, Patina, Atomicals NFTs, Atomicals Realms, and the
+those guides are the detail. Five workspaces have no guide yet: ChainBloom,
+Witness Circles, Atomicals NFTs, Atomicals Realms, and the
 Stamps protocol tab, though Stamps inscription is covered under Create.
 
 ## Workspace
@@ -94,13 +94,6 @@ app before your first one.
 | drops | Browse confirmed artifacts, search and review supported transfers. Creation runs through Inscribe; signing requires verified custody |
 | drop pacts | Reference tools and a resumable tutorial; no live contract execution or spend authority |
 | op-drop | Deploy, mint and transfer op-drop tokens. Every operation is a compact JSON inscription, funded wallet-only |
-
-**Collaborative and time**
-
-| Workspace | What it is for |
-| --- | --- |
-| Tandem | Build and change one object together, with a signed record of each change |
-| Patina | How long a value-carrying output has stayed where it is |
 
 **Other protocols**
 
