@@ -1,0 +1,57 @@
+---
+title: Inscribe text
+description: Write a message, a name or JSON on Bitcoin. Where it goes, how long it may be, and three steps.
+protocols: [ordinals, op_return, drops, chainbloom]
+operations: [inscribe]
+provenance:
+  owner: bitcoinuniverseio/inscribe
+  chain: Bitcoin
+  network: mainnet
+  release: Continuous, from a verified commit
+  lifecycle: Ordinals and OP_RETURN are released and ungated. Drops and ChainBloom are released but a deployment must switch them on
+  lastVerified: 2026-12-27
+---
+
+<ol class="ins-guide">
+  <li>
+    <h2>1. Write your text</h2>
+    <p>Open <strong>Text</strong> and type or paste. Read it again: everybody can see it, for good, and nobody can correct it.</p>
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-inscribe-text-1.webp" width="780" height="1560" alt="The Text tab on a phone, with a field for the text" />
+  </li>
+  <li>
+    <h2>2. Check the address and the total</h2>
+    <p><strong>Receive to</strong> is the owner. <strong>Normal</strong> is fine for most people.</p>
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-inscribe-text-2.webp" width="780" height="1560" loading="lazy" alt="Fee choices, with the inscription value, network fee and service fee listed below" />
+  </li>
+  <li>
+    <h2>3. Pay once</h2>
+    <p>Compare the address and the total in your wallet with the ones on the page. A confirmed payment is final.</p>
+  </li>
+</ol>
+
+<p class="ins-plan__actions">
+  <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io/inscribe">Open Inscribe</a>
+  <a class="ins-cta" href="/docs-inscribe/practice/">Practice first</a>
+</p>
+
+## Where does it go?
+
+| Choose | What you get | Longest text |
+| --- | --- | --- |
+| **Ordinals** | A collectible you own. Right for most people | 5,000 characters |
+| **OP_RETURN** | A note in the transaction, not a collectible. Over 79 bytes some miners may skip it | 34,000 bytes |
+| **Drops** | A tiny piece of raw data | 256 bytes |
+
+Longer? Save it as a TXT file and [inscribe the file](/docs-inscribe/create/inscribe-a-file/), up to 4 MB.
+
+A letter or digit is one byte. An emoji is four or more.
+
+## After you pay
+
+You can close the page. **Activity** shows where it stands, and **Portfolio** shows the finished item.
+
+Still **Awaiting payment** after you paid? Wait, and do not pay again. [Fix an order](/docs-inscribe/recovery/navigator/)
+
+## Next
+
+[Many lines at once](/docs-inscribe/create/batch/) · [What it costs](/docs-inscribe/create/what-it-costs/)
