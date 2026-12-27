@@ -10,10 +10,12 @@ provenance:
   lastVerified: 2026-12-27
 ---
 
+import { LinkButton } from '@astrojs/starlight/components';
+
 Nostr is a network for messages without a company in the middle. Your key is your account, and you can take it to any
 other Nostr app.
 
-[Open Nostr](https://inscribe.bitcoinuniverse.io/nostr)
+<LinkButton href="https://inscribe.bitcoinuniverse.io/nostr">Open Nostr</LinkButton>
 
 :::danger[Save your secret key]
 It is kept in this browser tab only. If you close the tab without a copy, the account is gone, and nobody can restore it.
@@ -41,8 +43,8 @@ browser. Only you and the other person can read them.
 
 ## Get tips
 
-Claim a name under **Identity**, **Lightning address**. People can then pay to
-`yourname@inscribe.bitcoinuniverse.io`.
+Claim a name under **Identity**, **Lightning address**. Then `yourname@inscribe.bitcoinuniverse.io` is
+where people send you tips.
 
 ## Let a wallet app pay
 
