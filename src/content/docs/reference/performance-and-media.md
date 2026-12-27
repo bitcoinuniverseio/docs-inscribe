@@ -1,37 +1,32 @@
 ---
-title: 'Performance and media'
-description: 'Load order, caching windows, and where media is served from.'
+title: 'Speed and pictures'
+description: 'What loads first, and how pictures, sound and video are shown.'
 category: reference
-lastVerified: 2026-09-01
+lastVerified: 2026-12-27
 ---
 
-Universe Inscribe loads the workspace shell first and fills each section as its data arrives. This page explains what you can expect and where the data and media come from.
+The page comes first, the lists follow. You can start while a list is still loading.
 
-## What loads first
+| You see | It means |
+| --- | --- |
+| A grey box | This part is still loading |
+| A message with **Try again** | It could not be read. It is not empty |
+| A list with a time | How fresh the list is |
 
-- The app shell, navigation, and your current page appear before protocol data. Each page reserves its space while it loads, so content does not jump when lists and panels arrive.
-- Scripts and styles are compressed at build time and cached by your browser for a year under unique file names. A new release never mixes old and new files.
-- Production builds preload only the runtime and shared interface library needed by the first screen. Wallet and protocol workspaces continue loading when you open them, which keeps the initial page within its reviewed download budget.
-- Icons, fonts, and logos are small files served from Inscribe itself, stored at the size they are shown.
+Your balance, your items and your orders are always read new. They are never taken from a shared copy.
 
-## Protocol data
+## Pictures, sound and video
 
-- Public token lists, indexer status, and fee reads may be reused for a short time (10 to 300 seconds depending on the read) so repeat views and other users get an instant answer. Every list shows the time window it covers.
-- Wallet balances, portfolio reads, orders, and anything tied to your session are never cached by the browser or by shared caches.
-- When an indexer is slow, Inscribe can serve the last good answer while it refreshes in the background. It never shows a failed read as an empty result.
+- They come from our own servers.
+- In a list you see a small picture. The original is never changed.
+- Sound and video play when you press play.
+- Items that run code are closed in a frame. They cannot reach your wallet.
 
-## Inscription media
+## Slow connection?
 
-- Inscription images, text, HTML, audio, and video load from Universe-operated infrastructure. Inscribe does not depend on third-party explorers to show your assets.
-- Thumbnails use small AVIF or WebP renders where the shared Universe media service has one. Otherwise the original bytes are shown, scaled to the tile.
-- Video and audio in galleries do not download until you open them.
-- Active content (HTML, scripts, SVG with scripts) always renders inside an isolated sandbox. Recursive inscriptions resolve their dependencies through the same Inscribe origin.
-- The exact original bytes are never altered; derived previews are only used for display.
+Turn movement down in **Settings**, and open one page at a time. You can keep minting while a list loads.
 
-## Light, dark, and mobile
+## Next
 
-Every page works in light and dark themes and from 320 px phones to large desktops. Text in tables uses fixed-width digits so numbers stay aligned while they refresh.
-
-Light and dark themes now read from the same role-based colour tokens. The old light-theme repaint sheet is gone, so changing theme updates a compact set of tokens instead of making the browser consider thousands of component overrides.
-
-This was an intentional visual redesign, not a claim that the old appearance stayed unchanged. Contract tests and browser checks cover both themes across supported viewports, including text contrast, focus states, native controls, and layout stability.
+- [Live data status](/docs-inscribe/reference/protocol-data-status/)
+- [What a message means](/docs-inscribe/troubleshooting/failure-states/)

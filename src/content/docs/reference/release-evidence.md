@@ -1,27 +1,22 @@
 ---
-title: 'Release evidence'
-description: 'Immutable images, verified revisions, and browser route validation.'
+title: 'How releases are checked'
+description: 'What happens before a new version of Inscribe goes live.'
 category: reference
-lastVerified: 2026-09-01
+lastVerified: 2026-12-27
 ---
 
-Inscribe releases use recorded backend and frontend artifacts, including container images. The normal release process verifies the exact source revision, supported runtimes, production configuration and completed checks for that revision.
+| Step | What is checked |
+| --- | --- |
+| 1. **Build** | The version is made from one exact state of the code |
+| 2. **Test** | Real pages open in real browsers, on phone and desktop size |
+| 3. **Compare** | What goes live is the same as what was tested |
+| 4. **Look** | The live app must answer and show the new version |
 
-An explicit owner deployment override may authorize a software update while protocol qualification is incomplete. Failed checks remain recorded, and that deployment does not establish full functional acceptance.
+If a check fails, that is written down and stays visible to the team.
 
-Already verified compiled outputs can be reused when their source inputs,
-toolchain and every output hash still match. Changed or extra files refuse reuse.
-The source and release checks still apply; a cache match is not a wallet or
-protocol test. This avoids rebuilding unchanged components during promotion.
+**A tested release does not mean that every protocol is open.** See [What works today](/docs-inscribe/start/status/).
 
-Release evidence includes image identities, dependency inventories, and checks that the production artifact matches the approved source. It is designed to make a release traceable without exposing credentials or customer data.
+## Next
 
-Production browser route validation builds with the same reviewed feature
-profile as the release artifact. This ensures that production-enabled routes,
-including Drops and OP-DROP, are tested in their enabled state before a release
-is promoted.
-
-Browser route validation also treats an already-dismissed consent choice as the
-successful state. A consent control that disappears while the test is
-interacting with it does not block release evidence, while a control that
-remains visible after an interaction error still fails the validation.
+- [Accessibility](/docs-inscribe/reference/accessibility/)
+- [What changed](/docs-inscribe/about/changelog/)

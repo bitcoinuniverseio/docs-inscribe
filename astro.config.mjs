@@ -89,6 +89,7 @@ export default defineConfig({
           label: 'Reference',
           items: [
             { label: 'Live data status', link: '/reference/protocol-data-status' },
+            { label: 'Words you will meet', link: '/reference/glossary' },
             { label: 'Accessibility', link: '/reference/accessibility' },
             { label: 'Speed and pictures', link: '/reference/performance-and-media' },
             { label: 'How releases are checked', link: '/reference/release-evidence' },
@@ -123,7 +124,8 @@ export default defineConfig({
     '/performance-and-media': '/docs-inscribe/reference/performance-and-media',
     '/release-evidence': '/docs-inscribe/reference/release-evidence',
     '/social-previews': '/docs-inscribe/reference/social-previews',
-    '/admin-control-center': '/docs-inscribe/reference/admin-control-center',
+    '/admin-control-center': '/docs-inscribe/start/status',
+    '/reference/admin-control-center': '/docs-inscribe/start/status',
   },
   build: {
     inlineStylesheets: 'auto',

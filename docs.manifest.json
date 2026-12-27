@@ -52,15 +52,15 @@
   "audiences": ["user", "collector", "app-developer"],
   "owners": ["bitcoinuniverseio"],
   "redirects": [
-    { "from": "/workspaces", "to": "/docs-inscribe/reference/workspaces/" },
+    { "from": "/workspaces", "to": "/docs-inscribe/create/workspaces/" },
     { "from": "/what-it-costs", "to": "/docs-inscribe/create/what-it-costs/" },
     { "from": "/asset-safety", "to": "/docs-inscribe/safety/asset-safety/" },
-    { "from": "/protocol-data-status", "to": "/docs-inscribe/concepts/source-freshness/" },
-    { "from": "/accessibility", "to": "/docs-inscribe/about/accessibility/" },
-    { "from": "/performance-and-media", "to": "/docs-inscribe/about/performance-and-media/" },
-    { "from": "/release-evidence", "to": "/docs-inscribe/about/release-evidence/" },
-    { "from": "/social-previews", "to": "/docs-inscribe/about/social-previews/" },
-    { "from": "/admin-control-center", "to": "/docs-inscribe/about/control-center/" }
+    { "from": "/protocol-data-status", "to": "/docs-inscribe/reference/protocol-data-status/" },
+    { "from": "/accessibility", "to": "/docs-inscribe/reference/accessibility/" },
+    { "from": "/performance-and-media", "to": "/docs-inscribe/reference/performance-and-media/" },
+    { "from": "/release-evidence", "to": "/docs-inscribe/reference/release-evidence/" },
+    { "from": "/social-previews", "to": "/docs-inscribe/reference/social-previews/" },
+    { "from": "/admin-control-center", "to": "/docs-inscribe/start/status/" }
   ],
   "lastVerified": {
     "commit": "c433c6aeb43cdf4c31a0d3651cca61d03d645707",

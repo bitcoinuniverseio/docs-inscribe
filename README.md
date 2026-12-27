@@ -53,7 +53,6 @@ The documentation site provides nine interactive learning products built directl
 | [Release evidence](release-evidence.md) | How releases are built, sealed, and verified |
 | [Social previews](social-previews.md) | Route-aware link previews, and what is never published in them |
 | [Accessibility](accessibility.md) | Contrast, themes, display controls, and what every release is checked against |
-| [Inscribe Control Center](admin-control-center.md) | The restricted operations surface |
 
 | Section | Description |
 | :--- | :--- |
