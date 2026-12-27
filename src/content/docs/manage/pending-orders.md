@@ -1,6 +1,6 @@
 ---
 title: Orders you started
-description: Closed the tab or reloaded the page? How to get back to an order in Inscribe, what Home remembers, and why you never pay twice.
+description: Closed the tab or reloaded the page? How to get back to an order in Inscribe, and what Home remembers.
 provenance:
   owner: bitcoinuniverseio/inscribe
   chain: Bitcoin
@@ -10,8 +10,8 @@ provenance:
   lastVerified: 2026-12-27
 ---
 
-**Your order is not lost, and you do not pay again.** After your payment Inscribe finishes the work,
-also when your browser is closed.
+**Your order is still there. If you have paid, do not pay again.** Inscribe goes on with a paid order, also when your
+browser is closed. If it does not move on, use one of the ways back below.
 
 ## Get back to it
 
