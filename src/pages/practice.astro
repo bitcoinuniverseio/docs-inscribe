@@ -7,9 +7,11 @@ import { PRACTICE } from '../data/practice'
 import { BASE, manifest, protocolLabel } from '../data/learn'
 
 const RESCUE = new Set(['ps-quote-review', 'ps-wallet-review', 'ps-order-lifecycle', 'ps-underpayment', 'ps-stuck-payment', 'ps-closed-tab-recovery', 'ps-utxo-warning', 'ps-recoverability'])
+// Teaches people to send the missing part of a payment. The order never adds it up.
+const HELD = new Set(['ps-underpayment'])
 const groups = [
   { id: 'create', title: 'Make something', items: manifest.practiceScenarios.filter((s) => !RESCUE.has(s.id)) },
-  { id: 'safety', title: 'Stay safe', items: manifest.practiceScenarios.filter((s) => RESCUE.has(s.id)) },
+  { id: 'safety', title: 'Stay safe', items: manifest.practiceScenarios.filter((s) => RESCUE.has(s.id) && !HELD.has(s.id)) },
 ]
 ---
 

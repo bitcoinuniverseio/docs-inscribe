@@ -59,6 +59,16 @@ for (const id of audit.unreachable) problems.push(`recovery question unreachable
 for (const loop of audit.loops) problems.push(`recovery loop: ${loop.from} -> ${loop.to}`)
 for (const id of audit.missingOutcomes) problems.push(`recovery outcome missing: ${id}`)
 
+// The page Fix an order reads the table of this repository itself.
+const table = JSON.parse(readFileSync(join(root, 'data', 'recovery-decision-table.json'), 'utf8'))
+const own = auditRecoveryTable(table, table.outcomes.map((o) => `outcome:${o.id}`))
+for (const kind of ['unreachable', 'loops', 'missingOutcomes', 'deadEnds']) {
+  if (own[kind].length > 0) problems.push(`recovery-decision-table.json: ${kind} ${JSON.stringify(own[kind])}`)
+}
+for (const outcome of table.outcomes) {
+  if (!table.questions.some((q) => q.options.some((o) => o.next === `outcome:${outcome.id}`))) problems.push(`recovery-decision-table.json: nothing leads to ${outcome.id}`)
+}
+
 // References.
 for (const workflow of manifest.workflows) {
   for (const guideId of workflow.guides) {

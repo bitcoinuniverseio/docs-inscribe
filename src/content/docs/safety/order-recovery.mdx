@@ -1,47 +1,68 @@
 ---
 title: 'If an order stops'
-description: 'What each state of an order means, and what to do next.'
+description: 'Paid, but nothing happens? Find what you see and what to do next.'
 category: safety
-lastVerified: 2026-09-02
+lastVerified: 2026-12-27
 ---
 import Icon from '../../../components/Icon'
 
 <ul class="ins-checks">
-  <li><span class="ins-path__icon"><Icon name="shield" /></span><span><strong>Do not pay twice</strong>A slow payment still counts once it confirms.</span></li>
-  <li><span class="ins-path__icon"><Icon name="wallet" /></span><span><strong>Keep your recovery kit private</strong>Nobody honest will ask for it.</span></li>
+  <li><span class="ins-path__icon"><Icon name="shield" /></span><span><strong>Do not pay twice</strong>Your order is kept, and a slow or late payment still counts.</span></li>
+  <li><span class="ins-path__icon"><Icon name="wallet" /></span><span><strong>Never share your 12 words</strong>Nobody from Universe will ask for them.</span></li>
 </ul>
 
 <p class="ins-plan__actions">
   <a class="ins-cta ins-cta--primary" href="/docs-inscribe/recovery/navigator/">Find my next step</a>
 </p>
 
-## Paying
+## Your payment
 
 | What you see | What to do |
 | --- | --- |
-| Not paid yet | Pay the exact total before the timer ends. |
-| Time ran out before you paid | Get a new price. Do not pay the old amount. |
-| You paid, but it does not show | Wait for the next block, then reload the order page. |
-| You paid too little | Send only the missing part shown on the order page. |
-| You paid too little, and no missing part is shown | Stop. Do not send more. Contact support. |
-| You paid too much | Let the order finish, then ask for a refund. |
+| You paid, but it does not show | Compare the address in your wallet with the one on the order. Is it the same? Then wait. |
+| You paid too little | **Stop. Do not send the missing part**, it is not added up. [Ask us](#ask-us). |
+| You paid too much | Nothing. The rest goes back to the address that paid. A few sats stay with your item. |
+| The hour ran out before you paid | Start a new order. The old price is no longer good. |
+| The hour ran out after you paid | Wait. A late payment is still found. |
 
-## Waiting
+Only **one payment with the full total** starts an order. Do you pay from an exchange? Check that its fee is not taken
+out of the amount.
+
+## Stuck payment
+
+Your payment does not confirm because its fee is too low. Raise the fee of the same payment:
+
+1. Open [Fix a stuck payment](https://inscribe.bitcoinuniverse.io/fix-payment) with the wallet that paid.
+2. Choose your payment, then **Speed it up**.
+3. Check the cost and sign.
+
+You pay only the network. Did you pay from an exchange? Then you can only wait.
+
+## Lost order
+
+| You have | Do this |
+| --- | --- |
+| The same browser | Open [Home](https://inscribe.bitcoinuniverse.io/home). Your orders are listed there. |
+| The same wallet | Connect it and open [Activity](https://inscribe.bitcoinuniverse.io/activity). |
+| A recovery kit | Open the order page and restore the kit there. |
+
+Your wallet asks for a signature to prove the order is yours. It costs nothing.
+
+## Your item
 
 | What you see | What to do |
 | --- | --- |
-| The payment is stuck | Raise its fee in your wallet, or wait. Do not send a second payment. |
-| Your inscription was not sent | Press retry on the order page. Your payment still counts. |
-| You lost the order page | Open your orders in the same browser, or use your recovery kit. |
-| Live data is delayed | Wait until it is back before you pay or repair. |
+| **Inscribing** for a long time | Wait. If sending fails, Inscribe sends the same transaction again by itself. |
+| **Order stopped** | Paid? Do not start again. [Ask us](#ask-us). |
+| **On Bitcoin**, but not in your wallet | Wait a few blocks. |
+| Sent to a wrong address | Is it yours? Open it there. If not, nobody can bring it back. |
 
-## Afterwards
+## Leftover sats
 
-| What you see | What to do |
-| --- | --- |
-| Small amounts left over | Collect them with the recover sats tool and the same wallet. |
-| Sent to the wrong address | If it is yours, open it there. If not, nobody can bring it back. |
+Every item sits on a few hundred sats or more. [Recover sats](https://inscribe.bitcoinuniverse.io/recover-sats) takes out
+what the item does not need, and shows both fees before you sign. Wait for **Recovery complete** before you move the item.
 
-## Asking for help
+## Ask us
 
-Send the order link, the payment ID and the amounts. Never send your 12 words, keys or recovery kit.
+Write to us on [Discord](https://discord.gg/Tza3V9aNBx) or [GitHub](https://github.com/bitcoinuniverseio/docs-inscribe/issues).
+Send the order link, the payment ID and both amounts. Never send your 12 words, a key or a recovery kit.

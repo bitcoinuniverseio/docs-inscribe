@@ -1,9 +1,22 @@
 import { useMemo, useState } from 'react'
 import { walkRecoveryTable, type RecoveryOutcome } from '@universe/inscribe-learning'
 import Icon from '../components/Icon'
-import { APP, BASE, manifest } from '../data/learn'
+import { APP, BASE } from '../data/learn'
+import table from '../../data/recovery-decision-table.json'
 
-const table = manifest.recovery.table
+const outcomes: readonly RecoveryOutcome[] = table.outcomes as unknown as RecoveryOutcome[]
+/** Where the button leads, when the next step has a page of its own. */
+const OPEN: Record<string, { path: string; label: string }> = {
+  'recovery-stuck-payment': { path: '/fix-payment', label: 'Fix a stuck payment' },
+  'recovery-padding-recoverable': { path: '/recover-sats', label: 'Recover sats' },
+  'recovery-expired-quote': { path: '/inscribe', label: 'New order' },
+  'recovery-closed-tab': { path: '/home', label: 'Find my order' },
+  'recovery-failed-reveal': { path: '/activity', label: 'Open Activity' },
+  'recovery-order-in-progress': { path: '/activity', label: 'Open Activity' },
+  'recovery-done-not-visible': { path: '/portfolio', label: 'Open Portfolio' },
+}
+/** Outcomes that a person has to look at. */
+const ASK = new Set(['recovery-underpayment-contact', 'recovery-payment-not-detected', 'recovery-failed-reveal'])
 const STATE: Record<string, { label: string; tone: string }> = {
   irreversible: { label: 'Cannot be undone', tone: 'irreversible' },
   recoverable: { label: 'Can be fixed', tone: 'recoverable' },
@@ -32,7 +45,7 @@ export default function RecoveryNavigator() {
   const current = table.questions.find((q) => q.id === currentQuestionId) ?? null
   const outcomeId = currentQuestionId == null ? walkRecoveryTable(table, answers).outcomeId : null
   const outcome: RecoveryOutcome | null = outcomeId
-    ? manifest.recovery.outcomes.find((o) => o.id === outcomeId) ?? null
+    ? outcomes.find((o) => o.id === outcomeId) ?? null
     : null
 
   const set = (questionId: string, value: string) =>
@@ -88,11 +101,19 @@ export default function RecoveryNavigator() {
             <ul>
               {[...outcome.stopConditions, ...outcome.whatNotToDo].map((text) => <li key={text}>{text}</li>)}
             </ul>
-            <p><strong>Save this</strong></p>
-            <ul>{outcome.evidence.map((text) => <li key={text}>{text}</li>)}</ul>
+            {outcome.evidence.length > 0 ? (
+              <>
+                <p><strong>Save this</strong></p>
+                <ul>{outcome.evidence.map((text) => <li key={text}>{text}</li>)}</ul>
+              </>
+            ) : null}
           </details>
           <p className="ins-plan__actions">
-            <a className="ins-cta ins-cta--primary" href={APP} target="_blank" rel="noopener noreferrer">Open Inscribe</a>
+            {ASK.has(outcome.id) ? (
+              <a className="ins-cta ins-cta--primary" href={`${BASE}/safety/order-recovery/#ask-us`}>Ask us</a>
+            ) : (
+              <a className="ins-cta ins-cta--primary" href={`${APP}${OPEN[outcome.id]?.path ?? ''}`} target="_blank" rel="noopener noreferrer">{OPEN[outcome.id]?.label ?? 'Open Inscribe'}</a>
+            )}
             <a className="ins-cta" href={`${BASE}/safety/order-recovery/`}>Read the full guide</a>
           </p>
         </article>

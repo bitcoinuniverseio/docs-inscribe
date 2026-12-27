@@ -48,4 +48,4 @@ price may be old. If there is no price that we can trust, Inscribe shows none.
 ## Next
 
 - [What it costs](/docs-inscribe/create/what-it-costs/)
-- [Your payment is stuck](/docs-inscribe/manage/recovery/#the-payment-is-stuck)
+- [Your payment is stuck](/docs-inscribe/safety/order-recovery/#stuck-payment)

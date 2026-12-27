@@ -113,6 +113,8 @@ export default defineConfig({
     '/concepts/what-it-costs': '/docs-inscribe/create/what-it-costs',
     '/concepts/asset-safety': '/docs-inscribe/safety/asset-safety',
     '/start/what-inscribe-is': '/docs-inscribe/',
+    '/manage/recovery': '/docs-inscribe/safety/order-recovery',
+    '/troubleshooting/common-problems': '/docs-inscribe/troubleshooting/failure-states',
     '/workspaces': '/docs-inscribe/create/workspaces',
     '/what-it-costs': '/docs-inscribe/create/what-it-costs',
     '/asset-safety': '/docs-inscribe/safety/asset-safety',

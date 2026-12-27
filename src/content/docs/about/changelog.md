@@ -81,7 +81,7 @@ navigation and per-page provenance.
   Universe protocol registry, plus seven protocol family pages.
 - [The life of an order](/docs-inscribe/concepts/order-lifecycle/), documenting commit and
   reveal, payment detection, and what the four order states cover.
-- [Recovery routes](/docs-inscribe/manage/recovery/), collecting every route back from an
+- [Recovery routes](/docs-inscribe/safety/order-recovery/), collecting every route back from an
   unpaid, underpaid, stuck or interrupted order, and naming the one situation that has none.
 - [Wallets and the two addresses](/docs-inscribe/concepts/wallets-and-addresses/) and a
   [wallet matrix](/docs-inscribe/reference/wallets/) recording the known limitations of each

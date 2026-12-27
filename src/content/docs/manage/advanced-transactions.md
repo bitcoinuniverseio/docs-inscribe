@@ -47,7 +47,7 @@ asset report for every output before you sign.
 own assessment.
 
 If the stuck transaction is the payment to an order commit address, use **Fix My Payment**
-instead. See [recovery routes](/docs-inscribe/manage/recovery/#the-payment-is-stuck).
+instead. See [Stuck payment](/docs-inscribe/safety/order-recovery/#stuck-payment).
 
 ## Advanced TX Builder
 
@@ -104,7 +104,7 @@ If this route returns the 404 page, the feature is switched off in this deployme
 one of only two surfaces that 404 rather than loading and refusing to act.
 
 Full steps are in
-[recovery routes](/docs-inscribe/manage/recovery/#recover-padding-satoshis).
+[Leftover sats](/docs-inscribe/safety/order-recovery/#leftover-sats).
 
 ## Safety rules for all four
 
@@ -126,5 +126,5 @@ what is waiting to confirm, grouped by protocol family and sized by transaction 
 ## Related
 
 - [Asset safety](/docs-inscribe/safety/asset-safety/)
-- [Recovery routes](/docs-inscribe/manage/recovery/)
+- [If an order stops](/docs-inscribe/safety/order-recovery/)
 - [Workspace map](/docs-inscribe/create/workspaces/)

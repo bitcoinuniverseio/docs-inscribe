@@ -25,7 +25,7 @@ provenance:
 3. Look at the address in **Explore**. Does your wallet have two addresses? Items are on the one that starts with `bc1p`.
 4. A new item shows after Bitcoin confirmed it.
 
-[Still missing](/docs-inscribe/troubleshooting/common-problems/)
+[Still missing](/docs-inscribe/troubleshooting/failure-states/)
 
 ## Why is my bitcoin less than I think?
 

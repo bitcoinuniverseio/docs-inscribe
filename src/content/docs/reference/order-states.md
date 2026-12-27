@@ -15,7 +15,7 @@ provenance:
 | **Waiting for payment** | Nobody has paid the address yet. | **Yes.** Pay it, or leave it. |
 | **In progress** | Paid. Your item is being made, sent and confirmed. | No. |
 | **Done** | The item shows in your wallet. | No. |
-| **Failed** | Something needs you. | **Yes.** [Get it going](/docs-inscribe/manage/recovery/) |
+| **Failed** | Something needs you. | **Yes.** [Get it going](/docs-inscribe/safety/order-recovery/) |
 
 The app may word a state a little differently.
 
@@ -43,9 +43,9 @@ still checked, less and less often. A late payment is still found.
 
 ## Too little or too much
 
-- **Too little:** send the missing part to the same address. The order goes on.
+- **Too little:** the order does not start. Do not send the missing part, because payments are not added up. [Ask us](/docs-inscribe/safety/order-recovery/#ask-us)
 - **Too much:** the rest comes back to the address that paid. If it is only a few sats, it stays with your item.
-- **Several payments:** Inscribe uses the one that matches the price, or else the smallest that covers it.
+- **Several payments:** only one is used: the one that matches the price, or else the smallest that covers it.
 
 ## A failed broadcast
 

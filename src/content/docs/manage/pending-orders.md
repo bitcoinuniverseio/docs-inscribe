@@ -23,7 +23,7 @@ browser is closed. If it does not move on, use one of the ways back below.
 | --- | --- |
 | Another browser or device | Connect the wallet that paid and open **Activity** |
 | You saved a recovery kit | Open the page of the order and restore it there |
-| Nothing works | [All ways back to an order](/docs-inscribe/manage/recovery/) |
+| Nothing works | [All ways back to an order](/docs-inscribe/safety/order-recovery/) |
 
 ## Why must I sign again?
 
