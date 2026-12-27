@@ -44,6 +44,7 @@ function plainBody(source) {
         .filter((protocol) => !family || protocol.family === family)
         .map((protocol) => `- ${protocol.name} (${protocol.chain}): ${protocol.creation.filter((op) => !(workspaces.protocols[protocol.id]?.noForm ?? []).includes(op)).join(', ')}`)
         .join('\n'))
+    .replace(/<img [^>]*alt=""[^>]*>/g, '')
     .replace(/<ProtocolNames\s+group="([^"]+)"[^>]*\/>/g, (_, group) =>
       Object.entries(workspaces.protocols)
         .filter(([, w]) => GROUPS[group](w))
