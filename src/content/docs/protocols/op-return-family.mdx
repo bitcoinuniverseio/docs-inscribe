@@ -1,6 +1,6 @@
 ---
 title: OP_RETURN family
-description: OP-20 tokens and OP Names, OP_RETURN inscriptions, OP_DROP and Drops. The one protocol in Inscribe that implements all four creation operations.
+description: Write text and files, launch OP-20 tokens, register OP Names, and use Drops and OP_DROP, with the size limits and the price for each.
 protocols: [op_return, op_drop, drops]
 operations: [inscribe, deploy, mint, transfer]
 provenance:
@@ -9,102 +9,45 @@ provenance:
   network: mainnet
   release: Continuous, from a verified commit
   lifecycle: OP_RETURN inscriptions and OP-20 are released and ungated. Drops and OP_DROP are released, and a deployment must switch them on
-  lastVerified: 2026-09-01
+  lastVerified: 2026-12-27
 ---
 
 import ProtocolMatrix from '@components/ProtocolMatrix.astro';
 
-Protocols that write their data into an OP_RETURN output or an OP_DROP script rather than
-into witness data or the UTXO set.
+These write their data straight into a Bitcoin transaction.
 
 <ProtocolMatrix family="op-return" />
 
-## OP-20 and OP_RETURN inscriptions
+## Which one?
 
-One workspace, `/op-return`, covers two things the production contract tracks separately:
-free-form OP_RETURN inscriptions, and OP-20 tokens.
+| You want | Use | Largest size |
+| --- | --- | --- |
+| Write text or a small file | [OP_RETURN](https://inscribe.bitcoinuniverse.io/op-return) | 25,000 bytes for a file |
+| Launch, mint or send a token | [OP-20](https://inscribe.bitcoinuniverse.io/op-return) | A ticker has up to 12 characters |
+| Register a name | [OP Names](https://inscribe.bitcoinuniverse.io/op-return) | 10 names in one order |
+| Write something tiny with its own number | [Drops](https://inscribe.bitcoinuniverse.io/drops) | 256 bytes |
+| Launch a token with a picture | [OP_DROP](https://inscribe.bitcoinuniverse.io/op-drop) | 256 KB for the picture |
 
-**OP-20 is the only protocol in Inscribe with all four creation operations**: `deploy`,
-`mint`, `inscribe` and `transfer`. The same workspace also registers and transfers **OP
-Names**.
+**Drops** and **OP_DROP** may be off. The page tells you.
 
-| Property | Detail |
-| --- | --- |
-| Payload limit | 34,000 bytes, well above the 79-byte standard relay reference |
-| File path limit | 25,000 bytes |
-| Operations | inscribe, deploy, mint, transfer |
-| Service fee note | An `op_names` batch pays the flat 1,500 satoshis **once per name**, not once per order |
+The service fee for OP_RETURN, OP-20 and OP Names is 1,500 sats for each order. Ten names in one
+order pay it once. OP_DROP shows its own total before you pay.
 
-That service fee behaviour is the exception worth remembering: for most flows the fee is
-charged once per order, and for an OP Names batch it is per name.
+## Find a Drop
 
-Workspace: `/op-return`. Released and ungated.
+Open [Drops](https://inscribe.bitcoinuniverse.io/drops) and use **Find**. It takes a number, a full
+Drop ID, a mark, a file type or a transaction ID. Is the mark only digits? Write `mark:` in front of it.
 
-## Drops
+- Images and plain text show on the page. Everything else is a download.
+- The list did not load? Press **Refresh**. It does not mean that there are no Drops.
 
-Confirmed data artifacts with stable IDs and on-chain proof.
+## Pay safely
 
-| Property | Detail |
-| --- | --- |
-| Payload limit | **256 bytes.** Drops are deliberately small |
-| Operations | inscribe, transfer |
-| The `/drops` workspace | Browse artifacts and review supported transfers; signing requires verified current custody |
-| Where creation happens | Through the Inscribe workspace |
-
-**Drop Pacts** provides reference tools and a resumable tutorial. These tools do not grant
-transaction signing, custody, or live contract execution authority.
-
-### Search and recovery
-
-The September 6 repair candidate adds the behavior below. It is under validation;
-this documentation does not establish a production deployment or a completed Signet journey.
-
-Use **Find** to search the complete confirmed index by Drop number, full Drop ID, mark,
-MIME type, or reveal transaction ID. An all-digit mark needs the `mark:` prefix so it is
-not interpreted as a Drop number. Search results retain their filtered total and pages,
-including transactions containing more than fifty artifacts. **Refresh** keeps the active
-search and page; **Browse all Drops** clears the search and returns to page one. Submitted
-searches remain in the URL for reload and browser back/forward navigation.
-
-A search that could not load is different from a successful search with no results.
-**Retry artifacts** retries the collection. A failed read cannot establish that no Drops
-exist. Transfers and proof links require the network you selected to match the Drops
-deployment.
-
-Choose the exact chain used by the order and wallet. Signet and Testnet can share address
-prefixes; matching prefixes do not prove the same chain. A connected wallet must report
-the selected chain before creating or funding a Drops order. Reloading a saved order
-retains its recorded network and requires the same chain before continuing.
-
-Only passive images and plain text preview inline. HTML, SVG, and unknown media remain
-downloads. A failed preview does not remove the metadata; **Refresh** retries it. **Copy**
-copies the full Drop ID, while the owner control copies the current owner address.
-
-Drops verifies its finalized checkpoint and custody evidence against the shared
-Universe-operated Bitcoin Core service. An unavailable verifier, stale checkpoint, or
-disagreement with the recorded chain evidence leaves readiness unavailable. There is no
-fallback to a public blockchain provider. This verification description does not establish
-Signet marketplace availability.
-
-Workspace: `/drops`. Released, and a deployment must switch it on.
-
-## OP_DROP
-
-Deploy, mint and transfer, where every operation is a compact JSON inscription and funding
-is **wallet-only**.
-
-OP_DROP appears repeatedly in the asset-safety screening, because several of its flows
-choose funding outputs on your behalf: order funding, settlement fee inputs, and ownership
-receipt inputs all pass through the classification described in
-[asset safety](/docs-inscribe/safety/asset-safety/).
-
-Its service fee is quoted as its own total rather than as the flat amount.
-
-Workspace: `/op-drop`. Released, and a deployment must switch it on.
+An OP_DROP order picks the coins for you, and skips coins where it finds something of value.
+[How your items are protected](/docs-inscribe/safety/asset-safety/)
 
 ## Related
 
-- [Deploy a token](/docs-inscribe/create/deploy-a-token/)
-- [Inscribe text](/docs-inscribe/create/inscribe-text/)
-- [Asset safety](/docs-inscribe/safety/asset-safety/)
-- [Coverage matrix](/docs-inscribe/protocols/coverage/)
+- [Launch a token](/docs-inscribe/create/deploy-a-token/)
+- [Write text](/docs-inscribe/create/inscribe-text/)
+- [What it costs](/docs-inscribe/create/what-it-costs/)

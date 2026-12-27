@@ -2,7 +2,7 @@
 title: Other protocols
 description: DUST-20, ChainBloom, Spark and Taproot Assets in Inscribe, and which workspaces are not ready to use yet.
 protocols: [dust20, chainbloom, cat20]
-operations: [deploy, mint, inscribe, transfer]
+operations: [deploy, mint, inscribe]
 provenance:
   owner: bitcoinuniverseio/inscribe
   chain: Bitcoin
@@ -24,7 +24,8 @@ import ProtocolMatrix from '@components/ProtocolMatrix.astro';
 ## DUST-20
 
 A token where **the bitcoin in the output is the amount of tokens**. You can look up tokens in
-[DUST-20](https://inscribe.bitcoinuniverse.io/dust20), and create, mint and send them. Start with a small amount.
+[DUST-20](https://inscribe.bitcoinuniverse.io/dust20), create one and mint one. Start with a small amount.
+**Inscribe cannot send DUST-20 yet.**
 
 :::caution
 Do not spend these outputs as normal bitcoin, and do not change their size. You would change or lose the tokens.

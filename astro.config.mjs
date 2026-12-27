@@ -52,6 +52,7 @@ export default defineConfig({
             { label: 'What you can create', link: '/start/what-you-can-create' },
             { label: 'Plan my creation', link: '/guided/' },
             { label: 'Practice for free', link: '/practice/' },
+            { label: 'What works today', link: '/start/status' },
           ],
         },
         {

@@ -1,0 +1,22 @@
+---
+// The protocols in one release state, with their logos. Rendered from the same data as the full table.
+import coverage from '../data/protocol-coverage.json';
+import workspaces from '../data/workspaces.json';
+import ProtocolLogo from './ProtocolLogo';
+
+import { GROUPS } from '../data/protocol-groups.mjs';
+
+interface Props {
+  group: keyof typeof GROUPS;
+  label: string;
+}
+const { group, label } = Astro.props;
+const rows = Object.entries(workspaces.protocols)
+  .filter(([, w]) => GROUPS[group](w))
+  .map(([id]) => ({ id, name: coverage.inscribable.find((p) => p.id === id)?.name ?? id }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<ul class="ins-names" aria-label={label}>
+  {rows.map((p) => <li><ProtocolLogo id={p.id} label={p.name} size={32} /><span>{p.name}</span></li>)}
+</ul>
