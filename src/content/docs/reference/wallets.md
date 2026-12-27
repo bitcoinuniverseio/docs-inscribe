@@ -10,13 +10,13 @@ provenance:
   lastVerified: 2026-12-27
 ---
 
-| Wallet | Good for | Addresses | Know this first |
-| --- | --- | --- | --- |
-| **Universe** | Everything in Bitcoin Universe | Two | Not installed? Inscribe opens the store page |
-| **UniSat** | Ordinals, BRC-20, Runes | Two | Locked? You connect again |
-| **Xverse** | Ordinals, Stamps, Runes | Two | |
-| **OKX** | Many chains | Two, if the wallet offers them | |
-| **Wizz** | Ordinals, Atomicals, Runes | **One** | On a phone, some actions need a newer Wizz |
+| Wallet | Good for | Know this first |
+| --- | --- | --- |
+| **Universe** | All of Bitcoin Universe | Not installed? Inscribe opens the store page |
+| **UniSat** | Ordinals, BRC-20, Runes | Locked? You connect again |
+| **Xverse** | Ordinals, Stamps, Runes | |
+| **OKX** | Many chains | It may show one address only |
+| **Wizz** | Ordinals, Atomicals, Runes | One address for everything |
 
 [What the two addresses are for](/docs-inscribe/concepts/wallets-and-addresses/)
 
