@@ -140,4 +140,4 @@ Every page from the previous structure has a new home. See
 ## Related
 
 - [Release evidence](/docs-inscribe/reference/release-evidence/)
-- [Status and lifecycle](/docs-inscribe/start/status/)
+- [What works today](/docs-inscribe/start/status/)
