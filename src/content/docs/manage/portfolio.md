@@ -64,7 +64,7 @@ OP_DROP balances are still real numbers from indexes that did answer.
 
 Around thirty protocol categories are recognised, including BRC-20, ARC-20, CAT-20, Runes,
 Ordinals, Bitmap, rare sats, Stamps, SRC-20, SRC-101, Atomicals, Alkanes, Mezcal, DMT, TAP,
-UNAT, BLOCK-20, DUST-20, OP-20, OP Names, OP_RETURN, Drops, OP_DROP and Tandem.
+UNAT, BLOCK-20, DUST-20, OP-20, OP Names, OP_RETURN, Drops and OP_DROP.
 
 Anything it cannot place shows as **Unclassified** rather than being dropped from the list.
 A dropped item would look like an item you do not own.
