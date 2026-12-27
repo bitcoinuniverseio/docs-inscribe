@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: Something went wrong with my order
-    url: https://bitcoinuniverseio.github.io/docs-inscribe/manage/recovery/
+    url: https://bitcoinuniverseio.github.io/docs-inscribe/safety/order-recovery/
     about: Recovery routes covers unpaid, underpaid, stuck and interrupted orders. If you have already paid, do not pay again.
   - name: Security vulnerability
     url: https://github.com/bitcoinuniverseio/docs-inscribe/security/advisories/new

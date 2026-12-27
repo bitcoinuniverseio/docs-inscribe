@@ -20,7 +20,7 @@ provenance:
    [What it costs](/docs-inscribe/create/what-it-costs/)
 3. **What pays.** Use an address that holds only bitcoin. A coin with an inscription looks like any other coin to many
    wallets. [How your items are protected](/docs-inscribe/safety/asset-safety/)
-4. **Paid already?** Never pay a second time to fix the first. [Find your order](/docs-inscribe/manage/recovery/)
+4. **Paid already?** Never pay a second time to fix the first. [Find your order](/docs-inscribe/safety/order-recovery/)
 
 ## If you see a warning
 
@@ -32,15 +32,15 @@ send screen, the **wallet** picks the coins. Inscribe can only warn you. Read th
 | You see | Why |
 | --- | --- |
 | **In progress**, although Bitcoin confirmed it | Inscribe waits until the item shows in your wallet. |
-| You closed the tab | Inscribe goes on with a paid order. Find it on **Home**. If it does not move on, [get help here](/docs-inscribe/manage/recovery/). |
+| You closed the tab | Inscribe goes on with a paid order. Find it on **Home**. If it does not move on, [get help here](/docs-inscribe/safety/order-recovery/). |
 | The hour is over | Only the price ends. Your order stays. If you have paid, do not pay again. |
 
 ## This needs you
 
 | You see | What to do |
 | --- | --- |
-| Your payment does not confirm | The fee is too low. [Raise it](/docs-inscribe/manage/recovery/#the-payment-is-stuck) |
-| You sent too little | Send the missing part to the same address. |
+| Your payment does not confirm | The fee is too low. [Raise it](/docs-inscribe/safety/order-recovery/#stuck-payment) |
+| You sent too little | Stop. The missing part is not added up. [Ask us](/docs-inscribe/safety/order-recovery/#ask-us) |
 
 ## Next
 

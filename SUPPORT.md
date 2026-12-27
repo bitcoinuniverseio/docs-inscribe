@@ -2,7 +2,7 @@
 
 ## Something in the app went wrong
 
-Start with [recovery routes](https://bitcoinuniverseio.github.io/docs-inscribe/manage/recovery/).
+Start with [If an order stops](https://bitcoinuniverseio.github.io/docs-inscribe/safety/order-recovery/).
 It covers unpaid orders, underpayment, overpayment, stuck payments, closed tabs, expired
 quotes and trapped satoshis.
 
@@ -10,7 +10,7 @@ quotes and trapped satoshis.
 second payment and none is fixed by one.
 
 Then try
-[common problems](https://bitcoinuniverseio.github.io/docs-inscribe/troubleshooting/common-problems/).
+[common problems](https://bitcoinuniverseio.github.io/docs-inscribe/troubleshooting/failure-states/).
 
 ## A page here is wrong or missing
 

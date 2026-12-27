@@ -231,7 +231,7 @@ usage, the narrower sense is the one given.
 
 <dl class="glossary">
 <dt><strong>Failed</strong></dt>
-<dd>Needs attention. See recovery routes.</dd>
+<dd>Needs attention. See If an order stops.</dd>
 </dl>
 
 ## Related
