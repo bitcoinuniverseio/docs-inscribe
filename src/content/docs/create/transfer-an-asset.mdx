@@ -1,192 +1,67 @@
 ---
-title: Transfer an asset
-description: Move an inscription, rune or token balance you already hold, which address signs, why TAP transfers take two steps, and how fees are funded without touching your assets.
+title: Send something
+description: Send an inscription, a token or a rune to somebody else. Which button to use, what to check, and why some tokens need two steps.
 protocols: [ordinals, brc20, runes, mezcal, stamps, src20, src101, tap, block20, dust20, op_return, op_drop, arc20, atomicals, atomicals_nft, realms, subrealms, drops, bitmap, unat]
 operations: [transfer]
-provenance:
-  owner: bitcoinuniverseio/inscribe
-  chain: Bitcoin
-  network: mainnet
-  release: Continuous, from a verified commit
-  lifecycle: Mixed by protocol. Ordinals, BRC-20, Runes, Stamps, SRC-20, SRC-101, TAP and OP-20 transfers are released and ungated
-  lastVerified: 2026-09-01
+lastVerified: 2026-12-27
+tableOfContents: false
 ---
+import Icon from '../../../components/Icon'
 
-**Who this is for.** Anyone moving something they already own to another address.
+Nobody can bring it back from a wrong address. Take ten seconds to compare it.
 
-**Goal.** The asset at its destination, and nothing else spent by accident.
-
-## Where to do it
-
-| What you are moving | Where |
-| --- | --- |
-| An inscription, or an output you hold | **Send**, at `/send` |
-| A token balance | The Transfer form in that protocol workspace |
-| Part of a rune balance | The Runes workspace, which can split a balance across outputs |
-| A Taproot Assets balance | **Send** in the Taproot Assets workspace |
-
-## Which address signs
-
-The address that actually holds the thing. For inscriptions and token balances that is your
-**Ordinals address**, not your payment address. Inscribe works this out and signs from the
-right one rather than assuming.
-
-The network fee is funded separately, from plain bitcoin outputs at your payment address.
-That separation is the point: sending an inscription pulls in only outputs proved to be
-plain bitcoin to cover its fee, so paying to move one asset cannot cost you another.
-
-## Prerequisites
-
-| Requirement | Detail |
-| --- | --- |
-| Chain and network | Bitcoin mainnet |
-| Wallet | Universe, UniSat, Xverse, OKX or Wizz, connected to the address holding the asset |
-| Funds | Plain bitcoin at your payment address for the network fee |
-| Destination | An address that can hold the asset type. For inscriptions, a Taproot address |
-| Reversible? | No |
-
-## Safety considerations
-
-- **Check the destination address character by character.** A transfer to a wrong address
-  is final. Paste it, do not type it.
-- **Send inscriptions to an Ordinals-aware address.** An exchange deposit address is
-  usually not one, and an inscription sent to an exchange is usually gone.
-- **Do not send an inscription to a wallet that does not understand inscriptions.** That
-  wallet may later spend the output as ordinary bitcoin.
-- **Two-step protocols are not finished until step two.** TAP is the common case.
-
-## Steps
-
-<ol class="steps">
-
-<li>
-
-**Open the right workspace.**
-
-**Send** for an inscription or an output. The protocol own workspace for a
-token balance.
-
-</li>
-
-<li>
-
-**Connect the wallet holding the asset.**
-
-If the asset is at your Ordinals address, that is the account that needs to be active.
-
-</li>
-
-<li>
-
-**Choose what to send, and where.**
-
-Paste the destination. Check it. The confirmation screen names it again, and that is
-deliberate.
-
-</li>
-
-<li>
-
-**Review the asset report.**
-
-Where a surface lets you pick outputs, it shows what each one holds before you sign. Read
-it. An output carrying something you did not intend to move is the one thing worth catching
-here.
-
-</li>
-
-<li>
-
-**Set the fee rate and review the total.**
-
-The fee is funded from plain bitcoin only. If Inscribe holds outputs back and the remainder
-cannot cover the fee, it tells you how many outputs were withheld, how many satoshis they
-hold, and why, rather than telling you to add bitcoin you already have.
-
-</li>
-
-<li>
-
-**Confirm and sign.**
-
-*Expected wallet screen:* a transaction spending the output holding your asset, with the
-asset going to your destination and change returning to you. Check the destination in the
-wallet screen, not only in Inscribe.
-
-</li>
-
-<li>
-
-**For TAP, complete the second step.**
-
-TAP transfers are a two-part operation by protocol design: an inscription that authorises
-the transfer, then the transfer itself. A TAP transfer that has completed only the first
-step has not moved anything.
-
-</li>
-
-<li>
-
-**Verify.**
-
-Confirm on an explorer that the output arrived at the destination, and check the protocol
-workspace balance view for token transfers.
-
-</li>
-
+<ol class="ins-guide">
+  <li>
+    <h2>1. Open Send and pick it</h2>
+    <p>Connect the wallet that holds it.</p>
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-transfer-1.webp" width="780" height="1560" alt="The Send page on a phone, with the button to connect a wallet and a sample list of an inscription and a token" />
+  </li>
+  <li>
+    <h2>2. Paste the address</h2>
+    <p>Never type it.</p>
+    <ul class="ins-checks">
+      <li><span class="ins-path__icon"><Icon name="transfer" /></span><span><strong>Does that wallet know inscriptions?</strong>If not, it may spend yours as normal bitcoin.</span></li>
+      <li><span class="ins-path__icon"><Icon name="shield" /></span><span><strong>Not an exchange</strong>Things sent there are usually lost.</span></li>
+    </ul>
+  </li>
+  <li>
+    <h2>3. Compare, then sign</h2>
+    <p>Look at the address in your wallet too, not only in Inscribe.</p>
+  </li>
 </ol>
 
-## Other protocols with their own shape
+<p class="ins-plan__actions">
+  <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io/send">Open Send</a>
+  <a class="ins-cta" href="/docs-inscribe/practice/">Practice first</a>
+</p>
 
-- **SRC-20** data lives in 330-satoshi P2WSH outputs, and your wallet signs pre-built
-  transactions rather than a simple send.
-- **ARC-20** signs directly with your wallet, with no payment-address step.
-- **OP_DROP** transfers are funded wallet-only, and both funding and settlement go through
-  the asset screening described above.
-- **Taproot Assets** are not TAP. They move to a Taproot Assets address rather than a
-  Bitcoin address, your wallet signs an asset transaction whose input amount is asset
-  units, and the Bitcoin fee is paid by Universe or by you. See
-  [Taproot Assets](/docs-inscribe/protocols/taproot-assets/).
-- **Bitmap and UNAT** are recorded in the registry as transferable, but Inscribe has **no
-  creation or transfer workspace** for them. They appear in your portfolio and in the asset
-  inventory for an output, and that is all. Move them with a tool that supports them.
+## Tokens
 
-## Expected result
+| You send | How |
+| --- | --- |
+| **BRC-20** | Two steps. First **Transfer** on the BRC-20 page, **to your own address**. When Bitcoin has confirmed it, send that inscription with **Send**. |
+| **TAP** | Two steps on the TAP page. Inscribe asks you for the second signature. |
+| **SRC-20**, **OP-20**, **ARC-20**, **Mezcal** | **Transfer** on the page of that protocol. |
+| **A part of your runes** | [Split them first](/docs-inscribe/create/etch-a-rune/#split-a-balance), then send one part. |
+| **Taproot Assets** | [Its own page and its own addresses](/docs-inscribe/protocols/taproot-assets/). |
+| **DUST-20**, **Bitmap**, **UNAT** | Inscribe has no form for these. |
 
-The asset at the destination address, your fee paid from plain bitcoin, and nothing else
-moved.
+:::danger[BRC-20: do not enter the other person's address in the first step]
+You would pay the fee, and your tokens would stay where they are.
+:::
 
-## How to verify
+## The fee
 
-1. Any Bitcoin explorer shows the output at the destination address.
-2. **Portfolio** no longer lists it under your address, and the protocol balance view
-   reflects the change for a token transfer.
-3. For a transfer to your own second address, **Explore** on the destination shows it
-   arriving without needing a wallet connection.
+It comes from plain bitcoin in your wallet. Inscribe does not use coins where it found an inscription, a rune or a token. [How your items are protected](/docs-inscribe/safety/asset-safety/)
 
-## Common failure states
+## Did it arrive?
 
-| What you see | What it means | What to do |
-| --- | --- | --- |
-| Not enough bitcoin for the fee, but your balance looks fine | Asset-bearing outputs were withheld from fee funding. An output from a block the index has not read yet is also skipped | Send plain bitcoin to the payment address, or lower the fee rate. A skipped new output becomes usable once the index reads its block |
-| The destination is rejected | The address type cannot hold this asset | Use a Taproot address for inscriptions |
-| A warning that the paying address holds assets | Your wallet, not Inscribe, chooses the outputs for a wallet send | Pay from an address holding only bitcoin, or pick inputs yourself in the wallet |
-| A TAP balance did not move | Only the first of the two steps completed | Complete the second step in the TAP workspace |
-| The transfer confirmed but the balance is unchanged | The protocol index has not read that block, or rejected the transfer | Confirm the transaction in a block explorer. Wait for the index to read that block, then refresh the balance view |
-| No transfer option for Bitmap or UNAT | Inscribe has no workspace for these | Use another tool |
+Paste the other address into **Explore**. You need no wallet for that.
 
-## Recovery route
-
-There is **no recovery from a transfer to the wrong address**. The transaction did what you
-told it to.
-
-Everything else has a route: see [recovery routes](/docs-inscribe/manage/recovery/) for
-stuck transactions, and
-[advanced transaction tools](/docs-inscribe/manage/advanced-transactions/) for repairing an
-output.
-
-## Related
-
-- [Asset safety](/docs-inscribe/safety/asset-safety/)
-- [Wallets and the two addresses](/docs-inscribe/concepts/wallets-and-addresses/)
-- [Advanced transaction tools](/docs-inscribe/manage/advanced-transactions/)
+| What you see | What to do |
+| --- | --- |
+| Not enough bitcoin, but you have some | Those coins hold items, or are too new. Send a little plain bitcoin to your payment address. |
+| The address is refused | It cannot hold this. For inscriptions, ask for an address that starts with `bc1p`. |
+| Tokens did not move | The second step is missing. |
+| Confirmed, but the balance is the same | Wait a few blocks and look again. |
+| Not confirmed for a long time | [Raise the fee](/docs-inscribe/manage/recovery/#the-payment-is-stuck) |
