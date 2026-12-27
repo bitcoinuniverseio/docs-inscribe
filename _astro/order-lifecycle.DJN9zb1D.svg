@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 468" width="360" height="468" role="img" aria-labelledby="t d">
+  <title id="t">The life of an order</title>
+  <desc id="d">Four steps: you see the full cost, you pay once, Universe finishes the order, and it is confirmed. You can close the tab after paying. An order with no payment inside one hour expires.</desc>
+  <rect x="0.5" y="0.5" width="359" height="467" rx="18" fill="#12101a" stroke="#3a2f45"/>
+  <line x1="52" y1="56" x2="52" y2="344" stroke="#7b6d8a" stroke-width="2"/>
+  <circle cx="52" cy="56" r="24" fill="#ff5c9c" stroke="#ff5c9c" stroke-width="2"/>
+  <text x="52" y="63" text-anchor="middle" font-family="ui-sans-serif,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#12101a">1</text>
+  <text x="94" y="53" font-family="ui-sans-serif,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#f4f0f6">You see the cost</text>
+  <text x="94" y="78" font-family="ui-sans-serif,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#c9c1d2">Fees and the total</text>
+  <circle cx="52" cy="152" r="24" fill="#ff5c9c" stroke="#ff5c9c" stroke-width="2"/>
+  <text x="52" y="159" text-anchor="middle" font-family="ui-sans-serif,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#12101a">2</text>
+  <text x="94" y="149" font-family="ui-sans-serif,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#f4f0f6">You pay, once</text>
+  <text x="94" y="174" font-family="ui-sans-serif,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#c9c1d2">The exact amount shown</text>
+  <circle cx="52" cy="248" r="24" fill="#12101a" stroke="#b7aec2" stroke-width="2"/>
+  <text x="52" y="255" text-anchor="middle" font-family="ui-sans-serif,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#f4f0f6">3</text>
+  <text x="94" y="245" font-family="ui-sans-serif,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#f4f0f6">Universe finishes it</text>
+  <text x="94" y="270" font-family="ui-sans-serif,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#c9c1d2">You can close the tab</text>
+  <circle cx="52" cy="344" r="24" fill="#5eb8a0" stroke="#5eb8a0" stroke-width="2"/>
+  <text x="52" y="351" text-anchor="middle" font-family="ui-sans-serif,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#12101a">4</text>
+  <text x="94" y="341" font-family="ui-sans-serif,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#f4f0f6">Confirmed</text>
+  <text x="94" y="366" font-family="ui-sans-serif,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#c9c1d2">It is at your address</text>
+  <rect x="20" y="394" width="320" height="54" rx="12" fill="#2a1420" stroke="#ff5c9c"/>
+  <text x="180" y="427" text-anchor="middle" font-family="ui-sans-serif,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#f4f0f6">Not paid in one hour? It expires.</text>
+</svg>

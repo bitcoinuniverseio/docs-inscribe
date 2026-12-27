@@ -1,0 +1,2720 @@
+# Inscribe documentation, full corpus
+
+===== inscribe-docs/404 =====
+# That page is not here
+
+The page you asked for does not exist on this documentation site. Here is where to go instead.
+
+Nothing lives at that address. This is the documentation site, not the app.
+
+## If you were looking for a workspace
+
+Workspaces live in the app at
+[inscribe.bitcoinuniverse.io](https://inscribe.bitcoinuniverse.io), not here. The
+[workspace map](/docs-inscribe/create/workspaces/) lists every one of them and what it is
+for.
+
+If you reached a 404 **inside the app** at Recover Sats or the Dogecoin BlockPad, that is a
+switched-off feature rather than a broken link. Those two surfaces return a 404 when their
+feature is off. See [What works today](/docs-inscribe/start/status/).
+
+## If you followed an old link
+
+This repository used to be flat Markdown files. Old paths redirect, but a link with a `.md`
+extension will not.
+[Where pages moved](/docs-inscribe/about/migration/) maps every old file to its new home.
+
+## The usual destinations
+
+- [Start here](/docs-inscribe/)
+- [Your first inscription](/docs-inscribe/create/first-inscription/)
+- [What a transaction costs](/docs-inscribe/create/what-it-costs/)
+- [If an order stops](/docs-inscribe/safety/order-recovery/)
+- [Coverage matrix](/docs-inscribe/protocols/coverage/)
+
+Or use the search box at the top of the page. It searches every page on this site and works
+without contacting anything outside it.
+
+## Something is missing
+
+If a page you expected should exist,
+[open an issue](https://github.com/bitcoinuniverseio/docs-inscribe/issues) and say what you
+were looking for.
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+
+
+===== inscribe-docs/about/changelog =====
+# What changed
+
+What is new in this guide.
+
+This is about the guide. Is something new in the app? See [What works today](/docs-inscribe/start/status/).
+
+| When | What |
+| --- | --- |
+| December 2026 | Shorter pages with pictures. Practice without money. A map of every page in the app. Links that open a mint with the token filled in |
+| September 2026 | A new site with search, light and dark. How to read the mempool map |
+| August 2026 | The first guides |
+
+Every single change is on [GitHub](https://github.com/bitcoinuniverseio/docs-inscribe/commits/main).
+
+An old link does not work? [Where pages moved](/docs-inscribe/about/migration/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/about/migration =====
+# Where pages moved
+
+The new place of every old page.
+
+Old links bring you to the new page by themselves.
+
+| Old page | New page |
+| --- | --- |
+| `workspaces.md` | [Every page in the app](/docs-inscribe/create/workspaces/) |
+| `what-it-costs.md` | [What it costs](/docs-inscribe/create/what-it-costs/) and [Fee tiers](/docs-inscribe/reference/fee-tiers/) |
+| `asset-safety.md` | [Keep your items safe](/docs-inscribe/safety/asset-safety/) |
+| `protocol-data-status.md` | [Live data status](/docs-inscribe/reference/protocol-data-status/), [Orders you started](/docs-inscribe/manage/pending-orders/) and [What a message means](/docs-inscribe/troubleshooting/failure-states/) |
+| `accessibility.md` | [Accessibility](/docs-inscribe/reference/accessibility/) |
+| `performance-and-media.md` | [Speed and pictures](/docs-inscribe/reference/performance-and-media/) |
+| `release-evidence.md` | [How releases are checked](/docs-inscribe/reference/release-evidence/) |
+| `social-previews.md` | [Link previews](/docs-inscribe/reference/social-previews/) |
+| `assets/two-addresses.svg` | [Wallets and the two addresses](/docs-inscribe/concepts/wallets-and-addresses/) |
+| `assets/order-lifecycle.svg` | [How an order works](/docs-inscribe/concepts/order-lifecycle/) |
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/concepts/order-lifecycle =====
+# How an order works
+
+From the price to the item in your wallet. What happens when, how often you sign, and what the one-hour limit really means.
+
+You pay once. The rest happens by itself, even if you close the tab.
+
+- **Price**: You get one address and one total.
+- **You pay**: Your wallet opens once.
+- **Payment seen**: Universe checks every 10 seconds.
+- **Item sent**: You can close the tab from here.
+- **Bitcoin confirms**: A miner adds it to a block.
+- **In your wallet**: The item shows at your address.
+
+  <a class="ins-cta ins-cta--primary" href="/docs-inscribe/manage/pending-orders/">Find my order</a>
+  <a class="ins-cta" href="/docs-inscribe/safety/order-recovery/">Something is stuck</a>
+
+## The hour
+
+The price is good for **one hour**. After that:
+
+| Did you pay? | What to do |
+| --- | --- |
+| No | Start a new order. The old address may no longer get you into a block at that price. |
+| Yes | **Do not pay again.** Your order still exists, and late payments are still found. [Get it going](/docs-inscribe/safety/order-recovery/) |
+
+A gallery order has 24 hours.
+
+## Why it still says "in progress"
+
+Your payment is confirmed, but the item is not in your wallet yet. Inscribe says it is done only when the item really
+shows at your address. Usually that is a matter of a few blocks.
+
+## When you sign twice
+
+- **Child of an inscription you own.** You approve using the parent. You have 15 minutes for it.
+- **Your own satoshi.** You pay one address and send the satoshi to a second one.
+- **Sending a TAP token.** First you prepare it, then you send it.
+
+## Many items in one order
+
+| Items | Blocks to wait before they are made |
+| --- | --- |
+| Up to 22 | None |
+| 23 to 500 | 1 |
+| More than 500 | 3 |
+
+## How it works inside
+
+An inscription takes two transactions. The first is your payment to an address made only for this order. The second
+writes your content to Bitcoin and sends it to you. Universe signs the second one with the key of that address, so you
+do not have to.
+
+- Paid too much? The rest comes back in the second transaction. If it is only a few sats, it stays with your item.
+- If sending fails, the same signed transaction is sent again, never a new one. You cannot be charged twice.
+- The key of an order is kept until the order is safely finished.
+
+## Next
+
+- [What it costs](/docs-inscribe/create/what-it-costs/)
+- [Every order state](/docs-inscribe/reference/order-states/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/concepts/source-freshness =====
+# Where the data comes from
+
+The six states a data source can be in, what a source that is down or catching up affects, why an empty result is never shown as an answer, and why writes keep working.
+
+Inscribe keeps protocol construction tools separate from live discovery data. A provider
+problem in one protocol does not disable unrelated pages, wallet access, or inscription
+workflows.
+
+The rule underneath every state on this page: **a source that did not answer is never
+reported as a source that answered with nothing.**
+
+## The six states
+
+A data source is in exactly one of these:
+
+| State | What it means |
+| --- | --- |
+| **Live** | Answering, and current with the chain |
+| **Live, currency unverified** | Answering, but it reports no height, so how current it is cannot be checked |
+| **Tip not verified** | Answering with a height, but the chain tip could not be read, so the two cannot be compared |
+| **Behind** | Answering with a height that trails the chain tip |
+| **Unavailable** | Not answering |
+| **Unknown** | The payload named a source but not a state this build understands |
+
+Two of those exist because a plain HTTP success is not proof of anything. A source can be
+up, reachable and returning valid data while being a thousand blocks behind, and a source
+can report a height while the chain tip it should be compared against is unreadable.
+Calling either one "healthy" would be false.
+
+Separately from all six, a capability an operator has switched off is reported as
+**switched off by the operator**, not as a source being down. They are different problems
+with different fixes, so they are never shown as the same thing.
+
+## What a slow or missing source affects
+
+Nothing in the app's top bar or banners announces a source that is down or catching up.
+The effect shows only where you read that source.
+
+- **Reads from that source may be missing or out of date.** Balances, token lists and
+  search results can trail the chain until the index reads the latest blocks. A workspace
+  can still say that a particular read failed.
+- **Writes keep working.** Minting, inscribing, etching, deploying, transferring and every
+  other write stay available. None of them waits for an index to catch up or come back.
+- **Fee funding never spends what it cannot check.** When Inscribe picks outputs to pay
+  fees, it never spends an output whose inscriptions, runes or Atomicals it cannot verify.
+  If an index has not reached the block that created an output, that one output is
+  skipped. Other outputs still pay.
+- **A ChainBloom contribution does not wait for its index.** The index reads each block a
+  few seconds after the node sees it, and a contribution can go ahead while it is still
+  catching up. The inputs it spends are checked against the Bitcoin node.
+
+A workspace stays visible even when the index behind it is down or catching up, because a
+missing workspace looks like a product that never had the feature.
+
+## What the portfolio shows while a source is down
+
+The portfolio reads several independent sources: the Bitcoin node for your balance, the
+Ordinals index for inscriptions and Runes, and separate indexes for Mezcal, SRC-20,
+OP_DROP and OP_RETURN names. One of them being down does not empty the page; the rest
+still answer and what they report is still shown.
+
+When a source does not answer, a notice above your holdings says that some of them could
+not be loaded, so they are missing from this page, and that nothing you own has changed.
+
+An empty portfolio is never presented as an answer while a source is silent. The page says
+that nothing was found in the sources that answered, and that this is not a complete
+picture of what the address holds. "No assets found for this address" appears only when
+every source answered.
+
+This applies per source. If only the Ordinals index is behind, your Mezcal, SRC-20 and
+OP_DROP balances are still real numbers from indexes that answered.
+
+## Where the reads come from
+
+Blockchain reads come from Universe-operated nodes and indexes rather than public
+third-party APIs, so the data path is accountable end to end. Public blockchain providers
+are not used as a fallback: if the private source cannot answer, the app says so instead
+of quietly asking someone else.
+
+Browser requests for fees, transactions, addresses and outputs stay on the Inscribe origin.
+The API relays only reviewed read paths onward, so wallet and payment screens never connect
+to an indexer or a public explorer directly.
+
+Two things follow from that, and both are stated rather than hidden:
+
+- **A missing indexed height is never filled in from somewhere else.** If the authoritative
+  height cannot be read, the report carries no height and says it is not synchronised. It
+  does not borrow a number from the node or an explorer to make the shape look complete.
+- **Readiness tolerates a small lag and no more.** The index is expected to sit a block or
+  two behind a moving chain tip. Beyond the configured tolerance, or with a negative or
+  unreadable lag, readiness fails rather than rounding in its own favour. This changes
+  what the health report says about reads. It does not stop writes.
+
+Some protocols require more than one independent source to agree before they are treated as
+ready. Where two verifiers disagree about a finalized block, readiness stays unavailable
+rather than picking one.
+
+## Safety gates
+
+Some research protocols remain visible for documentation or controlled-network work while
+production actions stay disabled. Universe does not turn these on merely to make a status
+page look healthy. Mainnet writes require the protocol's network profile, independent
+authorization, an authoritative index, transaction safety checks, and a verified readiness
+canary.
+
+CAT-20 transaction features remain fail-closed when the required Fractal data and signing
+dependencies are unavailable. A CAT tracker that is only catching up does not block
+minting. Market discovery reports that dependency state directly instead of returning a
+misleading empty market.
+
+## Fee data specifically
+
+Fee rates refresh every 30 seconds. If the source stops answering, the fee control shows
+**Cached fees** in place of the refresh countdown, so a stale number is visibly stale.
+
+On a network where a fabricated rate would be worse than no rate, Inscribe refuses to quote
+and reports the service as unavailable rather than serving a fallback price.
+
+## Related
+
+- [Failure states](/docs-inscribe/troubleshooting/failure-states/)
+- [What a transaction costs](/docs-inscribe/create/what-it-costs/)
+- [Asset safety](/docs-inscribe/safety/asset-safety/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-09-01
+
+===== inscribe-docs/concepts/wallets-and-addresses =====
+# Your two addresses
+
+Why your wallet has a payment address and an Ordinals address, what each one is for, and which five wallets connect to Inscribe.
+
+Most Bitcoin wallets have two addresses. They do different jobs.
+
+  - 
+**Payment address**: Your bitcoin. It pays for orders and fees.
+    bc1q... or 3...
+  
+  - 
+**Ordinals address**: Your inscriptions, Runes and tokens. Keep fee money out of it.
+    bc1p...
+  
+
+Inscribe reads both and keeps them apart. It shows your bitcoin from the payment address only,
+because the coins at the Ordinals address carry your items.
+
+## Which one do I use?
+
+| You want to | Address |
+| --- | --- |
+| Pay for an order or a fee | Payment |
+| Receive an inscription, a Rune or a token | Ordinals |
+| Receive bitcoin | Payment |
+| Send an inscription | Ordinals. It signs, because it holds the item |
+
+## Wallets you can connect
+
+  - Xverse
+  - UniSat
+  - OKX Wallet
+  - Wizz
+  - Universe
+
+- **Wizz has one address.** It pays and receives, so be careful which coins you spend.
+- **UniSat asks you to connect again** when the extension is locked. Inscribe never uses an address the wallet did not just confirm.
+
+[Compare the wallets](/docs-inscribe/reference/wallets/)
+
+## No wallet yet?
+
+You can still look around, see prices, paste any address into **Explore**, and follow
+addresses in **Watchlist**. You need a wallet only to sign.
+
+:::caution[Sending from the wallet itself]
+There your wallet picks the coins, not Inscribe. It could pick one that carries an inscription.
+[How your items are protected](/docs-inscribe/safety/asset-safety/)
+:::
+
+## Related
+
+- [Your first inscription](/docs-inscribe/create/first-inscription/)
+- [Before you spend anything](/docs-inscribe/start/before-you-spend/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/create/batch =====
+# Inscribe many texts at once
+
+Turn a list into up to 1,000 inscriptions with one payment. How it works, what it costs, and why a long list waits a little.
+
+One line, one inscription. Up to 1,000 lines, one payment, one signature.
+
+  - <h2>1. Choose Bulk and paste your list</h2>
+Empty lines are skipped. **Repeat same text**: writes one text many times.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-inscribe-batch-1.webp" width="780" height="1560" alt="The Text tab on a phone with Bulk selected, and the choice between one line per inscription and repeating the same text" />
+  
+  - <h2>2. Check address, fee and total</h2>
+    The total is for all of them together.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-inscribe-batch-2.webp" width="780" height="1560" loading="lazy" alt="The receiving address, the four steps of the order, and Normal, Fast and Custom fees" />
+  
+  - <h2>3. Read it once more, then pay</h2>
+    Nobody can change it afterwards.
+    
+- **The number of items**: Is it the number you expect?
+- **First and last line**: A mistake in your list is in every item.
+- **The address**: All items go there.
+    
+  
+
+  <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io/inscribe">Open Inscribe</a>
+  <a class="ins-cta" href="/docs-inscribe/practice/">Practice first</a>
+
+## What it costs
+
+| Part | How it grows |
+| --- | --- |
+| Service fee | 1,500 sats, once for the whole list |
+| Network fee | With every line and every letter |
+| Sats kept with each item | 330 sats per item at a `bc1p` address |
+
+## Why it waits
+
+| Items | Blocks to wait before they are made |
+| --- | --- |
+| Up to 22 | None |
+| 23 to 500 | 1 |
+| More than 500 | 3 |
+
+Then they are sent in groups of up to 24. You can close the tab.
+
+## If something is not right
+
+| You see | What to do |
+| --- | --- |
+| The number of items is wrong | Look for a line break in the middle of a text. Fix it before you pay. |
+| No **Bulk** button | Choose **Ordinals**. The others take one item at a time. |
+| Some items are there, some are not | Wait, and do not pay again. Still some missing? [Find your order](/docs-inscribe/manage/pending-orders/) |
+| Nothing for a long time | [Find your order](/docs-inscribe/manage/pending-orders/) |
+
+## Next
+
+- [Make a collection](/docs-inscribe/create/collections/)
+- [How an order works](/docs-inscribe/concepts/order-lifecycle/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/create/collections =====
+# Make a collection
+
+Three ways to show that inscriptions belong together, which one to pick, and what each one needs from you.
+
+Pick one before you start. You cannot switch later.
+
+| You want | Choose |
+| --- | --- |
+| Proof that an item is yours, so nobody else can add to your set | **Parent/Child** |
+| The same picture many times, for a lower fee | **Delegate** |
+| To group inscriptions that already exist | **Gallery** |
+
+You find all three in **Inscribe**, under **More**.
+
+## Parent/Child
+
+First inscribe the parent, for example your logo. Every item then becomes its child. Only the owner of the parent can
+do that, and everyone can check it on Bitcoin.
+
+  - <h2>1. Pick the parent, add the item</h2>
+Connect the wallet that holds the parent, or paste its ID and press **Verify**: .
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-collection-1.webp" width="780" height="1560" alt="The Parent/Child tab on a phone, with the field for the parent inscription and the content of the child below it" />
+  
+  - <h2>2. Check fee and total, then pay</h2>
+    The price is shown line by line.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-collection-2.webp" width="780" height="1560" loading="lazy" alt="Network fee choices, and below them the inscription value, the network fee and the service fee" />
+  
+  - <h2>3. Sign a second time</h2>
+    Your parent moves in this transaction and comes straight back.
+    
+- **Does the parent return to you?**: Your wallet shows it.
+- **You have 15 minutes**: Too late? The order asks you again.
+    
+  
+
+  <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io/inscribe">Open Inscribe</a>
+  <a class="ins-cta" href="/docs-inscribe/practice/">Practice first</a>
+
+## Delegate
+
+You write the picture to Bitcoin once. Every other item only points to it, which is much cheaper. You can make up to
+1,000 in one order. All of them show the same content.
+
+## Gallery
+
+A gallery is a list of inscriptions that already exist. Paste their IDs, one per line, or upload a JSON file with
+titles and traits. It can hold up to 100 items, and the file can be up to 512 KB. The price is good for 24 hours.
+
+Being in a gallery does not prove who made an item. Anyone can list any inscription.
+
+## If something is not right
+
+| You see | What to do |
+| --- | --- |
+| The parent is refused | It moved, or it is in another wallet. Reload the page and pick it again. |
+| Your order waits for a signature | Open it under [orders you started](/docs-inscribe/manage/pending-orders/) and sign. |
+| The gallery is refused | More than 100 items, a wrong ID, or a file that is too large. |
+| It still waits for your payment | Wait. Do not pay twice. |
+
+## Next
+
+- [Inscribe many texts at once](/docs-inscribe/create/batch/)
+- [Inscribe a file](/docs-inscribe/create/inscribe-a-file/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/create/deploy-a-token =====
+# Launch a token
+
+Create your own token on Bitcoin in three steps. What you fix forever, what it costs, and how to see that it worked.
+
+You choose a name, how many exist, and how many one mint may take. **None of it can be changed later.**
+
+  - <a href="https://inscribe.bitcoinuniverse.io/brc20"><ProtocolLogo id="brc20" label="BRC-20" size={56} />BRC-20</a>
+  - <a href="/docs-inscribe/create/etch-a-rune/"><ProtocolLogo id="runes" label="Runes" size={56} />Runes</a>
+  - <a href="https://inscribe.bitcoinuniverse.io/src20"><ProtocolLogo id="src20" label="SRC-20" size={56} />SRC-20</a>
+  - <a href="https://inscribe.bitcoinuniverse.io/tap"><ProtocolLogo id="tap" label="TAP" size={56} />TAP</a>
+  - <a href="https://inscribe.bitcoinuniverse.io/op-return"><ProtocolLogo id="op_return" label="OP-20" size={56} />OP-20</a>
+
+[Every protocol and what works there](/docs-inscribe/protocols/coverage/)
+
+  - <h2>1. Pick a free name</h2>
+    Search it under Tokens first. A name that is taken costs you the fee and gives you nothing.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-brc20-deploy-1.webp" width="780" height="1560" alt="The BRC-20 Deploy form on a phone, with the ticker, the maximum supply, the limit per mint and the receiving address" />
+  
+  - <h2>2. Check fee and total</h2>
+    No hurry? Normal is enough.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-brc20-deploy-2.webp" width="780" height="1560" loading="lazy" alt="Normal, Fast and Custom fees, with the estimated total below them" />
+  
+  - <h2>3. Read it once more, then sign</h2>
+    This is your last chance to change something.
+    
+- **Name**: Every letter.
+- **Max supply**: Count the zeros.
+- **Limit per mint**: Too low, and minting gets expensive.
+    
+  
+
+  <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io/brc20">Launch a BRC-20 token</a>
+  <a class="ins-cta" href="/docs-inscribe/practice/">Practice first</a>
+
+## Did it work?
+
+Find your token under **Tokens** on the page of its protocol. That counts more than a confirmed payment: it shows that the protocol accepted it.
+
+| What you see | What to do |
+| --- | --- |
+| Confirmed, but not in the list | Wait a few blocks and look again. Still missing? The launch was most likely invalid. The fee is spent. |
+| The name is refused | It is taken, or too short or too long for this protocol. |
+| Still waiting for the payment | Wait. Do not pay twice. |
+
+## Good to know
+
+- Launching does not put your token on a market.
+- The same name on two protocols is two different tokens.
+- **ARC-20** has no payment address. You sign one transaction directly.
+- **BLOCK-20** writes the newest block into every mint. **DUST-20** counts tokens in sats.
+- **brc2.0** tokens cannot be launched in Inscribe, only minted and sent.
+- AVM tokens are not available yet.
+
+## Next
+
+- [Mint a token](/docs-inscribe/create/mint-a-token/)
+- [Send something](/docs-inscribe/create/transfer-an-asset/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/create/etch-a-rune =====
+# Create a rune
+
+Make your own rune in three steps, mint one that is open, or split a balance into smaller parts.
+
+A rune is a token on Bitcoin. Creating one is called **etching**. **You cannot change it afterwards.**
+
+  - <h2>1. Name it and set the numbers</h2>
+    Search the name under Tokens first. Decimals 0 means that nobody can ever own half a rune.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-runes-etch-1.webp" width="780" height="1560" alt="The Etch form for Runes on a phone, with ticker, decimals, symbol, maximum supply and limit per mint" />
+  
+  - <h2>2. Check fee and total</h2>
+    No hurry? Normal is enough.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-runes-etch-2.webp" width="780" height="1560" loading="lazy" alt="Normal, Fast and Custom fees, with the estimated total below them" />
+  
+  - <h2>3. Read it once more, then sign</h2>
+    This is your last chance to change something.
+    
+- **Name and decimals**: Fixed forever.
+- **Max supply and limit**: They decide who can get how much.
+- **Reserve Supply**: What you keep for yourself. Everyone can see it.
+    
+  
+
+  <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io/runes">Create a rune</a>
+  <a class="ins-cta" href="/docs-inscribe/practice/">Practice first</a>
+
+## Did it work?
+
+Find your rune under **Tokens** and compare the numbers. If the payment is confirmed but the rune is missing, wait a few blocks. Still missing? It was most likely invalid, and the fee is spent.
+
+## Options
+
+- **Turbo** marks the rune for future changes of the Runes rules.
+- **Block Limit** opens and closes minting at the blocks you choose.
+- **Unlimited** removes the maximum supply.
+
+## Mint an open rune
+
+Choose **Minting** in the list, then **Mint**. When the last one is gone, a late payment gets nothing. [Mint a token](/docs-inscribe/create/mint-a-token/)
+
+## Split a balance
+
+Your whole balance may sit in one coin. **Split** cuts it into parts, so you can send one without touching the rest. You pay only the network fee.
+
+## Runes or Mezcal?
+
+Both work the same way in Inscribe. They are two separate protocols with separate lists, so the same name can exist on both. The service fee is the same.
+
+## Next
+
+- [The Runes family](/docs-inscribe/protocols/runes-family/)
+- [Send something](/docs-inscribe/create/transfer-an-asset/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/create/first-inscription =====
+# Your first inscription
+
+Put a picture or a line of text on Bitcoin. See every screen first.
+
+You need a Bitcoin wallet, a few thousand sats and about ten minutes.
+
+  - <h2>1. Add your text or file</h2>
+    What you add is what gets written. It cannot be changed later.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-inscribe-file-1.webp" width="780" height="1560" alt="The File tab in Inscribe on a phone, with a box to choose a file" />
+  
+  - <h2>2. Check the total</h2>
+    Normal is fine for most people. The 546 sats stay yours.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-inscribe-text-2.webp" width="780" height="1560" loading="lazy" alt="Fee choices, with the inscription value, network fee and service fee listed below" />
+  
+  - <h2>3. Sign once</h2>
+    Match these in your wallet. A confirmed payment is final.
+    
+- **Address**: Compare all of it.
+- **Total**: The same number as in Inscribe.
+- **Network**: Mainnet in both places.
+    
+  
+
+  <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io/inscribe">Open Inscribe</a>
+  <a class="ins-cta" href="/docs-inscribe/practice/">Practice first</a>
+
+## After you pay
+
+- **Bitcoin confirms it**: Minutes, or hours when Bitcoin is busy. You can close the page.
+- **It is yours**: Find it in Portfolio.
+
+Nothing happening? Do not pay again. [Fix an order](/docs-inscribe/recovery/navigator/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-09-02
+
+===== inscribe-docs/create/inscribe-a-file =====
+# Inscribe a file
+
+Put a picture, sound, video or web page on Bitcoin. Which files work, what they cost, and three steps.
+
+- <h2>1. Add your file</h2>
+Open **File**: and choose it. What you see in the preview is what gets written. Nobody can change it later.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-inscribe-file-1.webp" width="780" height="1560" alt="The File tab on a phone: Ordinals is chosen, below it a box to choose a file and the address that receives it" />
+  
+  - <h2>2. Check the address and the total</h2>
+**Receive to**: is the owner. **Normal**: is fine for most people.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-inscribe-file-2.webp" width="780" height="1560" loading="lazy" alt="Receive to on top, then the network fee choices and the inscription value, network fee and service fee" />
+  
+  - <h2>3. Pay once</h2>
+    Send the full total in one payment. Two smaller ones are not added up. Compare the address in your wallet first.
+  
+
+  <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io/inscribe">Open Inscribe</a>
+  <a class="ins-cta" href="/docs-inscribe/practice/">Practice first</a>
+
+## Which files work?
+
+| Kind | Types |
+| --- | --- |
+| Picture | JPG, PNG, WEBP, GIF, SVG |
+| Sound and video | MP3, MP4 |
+| Text and web page | TXT, HTML, JSON |
+
+Up to 4 MB. Over about 400 KB only a few miners take it, so it can wait very long.
+
+## A smaller file saves money
+
+| File | Network fee at 1 sat/vB | At 10 sat/vB |
+| --- | --- | --- |
+| 10 KB | about 2,700 sats | about 27,000 sats |
+| 100 KB | about 26,000 sats | about 260,000 sats |
+| 400 KB | about 103,000 sats | about 1,030,000 sats |
+
+These numbers are for Ordinals. The page shows yours before you pay. [What it costs](/docs-inscribe/create/what-it-costs/)
+
+## Where does it go?
+
+| Choose | What you get | Largest file |
+| --- | --- | --- |
+| **Ordinals** | A collectible you own. Right for most people | 4 MB |
+| **Stamps** | A permanent picture. Costs more for each byte. Best under 8 KB | 65,529 bytes |
+| **OP_RETURN** | Data in the transaction, not a collectible | 25,000 bytes |
+| **Drops** | A tiny piece of raw data | 256 bytes |
+
+## After you pay
+
+You can close the page. **Activity** shows where it stands.
+
+| You see | Do this |
+| --- | --- |
+| **Awaiting payment** | Paid already? Wait. Do not pay again |
+| **Creation in progress** | Nothing. Bitcoin is confirming it |
+| **Wallet visible** | Done. It is in **Portfolio** |
+| **Order failed or expired** | [Fix an order](/docs-inscribe/recovery/navigator/) |
+
+## Next
+
+[Many files at once](/docs-inscribe/create/batch/) · [Make a collection](/docs-inscribe/create/collections/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/create/inscribe-text =====
+# Inscribe text
+
+Write a message, a name or JSON on Bitcoin. Where it goes, how long it may be, and three steps.
+
+- <h2>1. Write your text</h2>
+Open **Text**: and type or paste. Read it again: everybody can see it, for good, and nobody can correct it.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-inscribe-text-1.webp" width="780" height="1560" alt="The Text tab on a phone, with a field for the text" />
+  
+  - <h2>2. Check the address and the total</h2>
+**Receive to**: is the owner. **Normal**: is fine for most people.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-inscribe-text-2.webp" width="780" height="1560" loading="lazy" alt="Fee choices, with the inscription value, network fee and service fee listed below" />
+  
+  - <h2>3. Pay once</h2>
+    Send the full total in one payment. Two smaller ones are not added up. Compare the address in your wallet first.
+  
+
+  <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io/inscribe">Open Inscribe</a>
+  <a class="ins-cta" href="/docs-inscribe/practice/">Practice first</a>
+
+## Where does it go?
+
+| Choose | What you get | Longest text |
+| --- | --- | --- |
+| **Ordinals** | A collectible you own. Right for most people | 5,000 characters |
+| **OP_RETURN** | A note in the transaction, not a collectible. Over 79 bytes some miners may skip it | 34,000 bytes |
+| **Drops** | A tiny piece of raw data | 256 bytes |
+
+Longer? Save it as a TXT file and [inscribe the file](/docs-inscribe/create/inscribe-a-file/), up to 4 MB.
+
+A letter or digit is one byte. An emoji is four or more.
+
+## After you pay
+
+You can close the page. **Activity** shows where it stands, and **Portfolio** shows the finished item.
+
+Still **Awaiting payment** after you paid? Wait, and do not pay again. [Fix an order](/docs-inscribe/recovery/navigator/)
+
+## Next
+
+[Many lines at once](/docs-inscribe/create/batch/) · [What it costs](/docs-inscribe/create/what-it-costs/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/create/mint-a-token =====
+# Mint a token
+
+Claim your share of a token someone else has launched. See every screen first.
+
+Pick a token that is still open. If it sells out before Bitcoin confirms your payment, you get nothing and the fee is gone.
+
+  - <a href="https://inscribe.bitcoinuniverse.io/brc20"><ProtocolLogo id="brc20" label="BRC-20" size={56} />BRC-20</a>
+  - <a href="https://inscribe.bitcoinuniverse.io/runes"><ProtocolLogo id="runes" label="Runes" size={56} />Runes</a>
+  - <a href="https://inscribe.bitcoinuniverse.io/alkanes"><ProtocolLogo id="alkanes" label="Alkanes" size={56} />Alkanes</a>
+  - <a href="https://inscribe.bitcoinuniverse.io/src20"><ProtocolLogo id="src20" label="SRC-20" size={56} />SRC-20</a>
+  - <a href="https://inscribe.bitcoinuniverse.io/tap"><ProtocolLogo id="tap" label="TAP" size={56} />TAP</a>
+  - <a href="https://inscribe.bitcoinuniverse.io/mezcal"><ProtocolLogo id="mezcal" label="Mezcal" size={56} />Mezcal</a>
+  - <a href="https://inscribe.bitcoinuniverse.io/op-return"><ProtocolLogo id="op_return" label="OP-20" size={56} />OP-20</a>
+
+[Every protocol and what works there](/docs-inscribe/protocols/coverage/)
+
+  - <h2>1. Choose the token</h2>
+    Look under Tokens for one with supply left. Tap Mint and the form fills itself in.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-brc20-mint-1.webp" width="780" height="1560" alt="The BRC-20 Mint form on a phone, with the ticker, the quantity and the address that receives the tokens" />
+  
+  - <h2>2. Check fee and total</h2>
+    Many people minting right now? Choose Fast. Otherwise Normal is enough.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-brc20-mint-2.webp" width="780" height="1560" loading="lazy" alt="Normal, Fast and Custom fees, with the estimated total below them" />
+  
+  - <h2>3. Sign once</h2>
+    Match these in your wallet. A confirmed payment is final.
+    
+- **Address**: Compare all of it.
+- **Total**: The same number as in Inscribe.
+- **Amount**: Not above the limit of the token.
+    
+  
+
+  <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io/brc20">Mint a BRC-20 token</a>
+  <a class="ins-cta" href="/docs-inscribe/practice/">Practice first</a>
+
+## Did you get it?
+
+Open **Portfolio**. Your tokens are there once Bitcoin has confirmed the payment and Inscribe has read that block.
+
+| What you see | What to do |
+| --- | --- |
+| Confirmed, but no tokens | Wait a few blocks and look again. Still nothing? The token was sold out, or the amount was above its limit. The fee is spent. |
+| The payment does not confirm | [Raise its fee](/docs-inscribe/safety/order-recovery/#stuck-payment) soon. The token can sell out while you wait. |
+| The form refuses the amount | Lower it to the limit of the token. |
+| The token is not in the list | Check that you are on the page of the right protocol, then try again later. |
+| **This list did not load** | You can still mint. Look up the limit elsewhere first: an amount above it gets nothing, and the fee is spent. |
+
+## Good to know
+
+- **DUST-20** puts more sats into the payment the more you mint. The form works out the number.
+- **ARC-20** has no payment address. You sign one transaction directly.
+- **SRC-101** gives you a name ending in `.sats` or `.btc`, not a token.
+- **CAT-20** and **DRC-20** cannot be minted in Inscribe.
+
+## On a phone
+
+Switch between **Tokens** and **Mint** at the top. A shared link such as `/alkanes?ticker=2:27&action=mint` opens the form with that token filled in.
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/create/transfer-an-asset =====
+# Send something
+
+Send an inscription, a token or a rune to somebody else. Which button to use, what to check, and why some tokens need two steps.
+
+Nobody can bring it back from a wrong address. Take ten seconds to compare it.
+
+  - <h2>1. Open Send and pick it</h2>
+    Connect the wallet that holds it.
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-transfer-1.webp" width="780" height="1560" alt="The Send page on a phone, with the button to connect a wallet and a sample list of an inscription and a token" />
+  
+  - <h2>2. Paste the address</h2>
+    Never type it.
+    
+- **Does that wallet know inscriptions?**: If not, it may spend yours as normal bitcoin.
+- **Not an exchange**: Things sent there are usually lost.
+    
+  
+  - <h2>3. Compare, then sign</h2>
+    Look at the address in your wallet too, not only in Inscribe.
+  
+
+  <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io/send">Open Send</a>
+  <a class="ins-cta" href="/docs-inscribe/practice/">Practice first</a>
+
+## Tokens
+
+| You send | How |
+| --- | --- |
+| **BRC-20** | Two steps. First **Transfer** on the BRC-20 page, **to your own address**. When Bitcoin has confirmed it, send that inscription with **Send**. |
+| **BLOCK-20** | Two steps too. **Transfer** on the BLOCK-20 page always goes to your connected wallet. When Bitcoin has confirmed it, send that inscription with **Send**. |
+| **TAP** | Two steps on the TAP page. Inscribe asks you for the second signature. |
+| **SRC-20**, **OP-20**, **ARC-20**, **Mezcal** | **Transfer** on the page of that protocol. |
+| **A part of your runes** | [Split them first](/docs-inscribe/create/etch-a-rune/#split-a-balance), then send one part. |
+| **Taproot Assets** | [Its own page and its own addresses](/docs-inscribe/protocols/taproot-assets/). |
+| **DUST-20**, **Bitmap**, **UNAT** | Inscribe has no form for these. |
+
+:::danger[BRC-20: do not enter the other person's address in the first step]
+You would pay the fee, and your tokens would stay where they are.
+Does your wallet have two addresses, like Xverse? Then use the one that holds the tokens.
+:::
+
+## The fee
+
+It comes from plain bitcoin in your wallet. Inscribe does not use coins where it found an inscription, a rune or a token. [How your items are protected](/docs-inscribe/safety/asset-safety/)
+
+## Did it arrive?
+
+Paste the other address into **Explore**. You need no wallet for that.
+
+| What you see | What to do |
+| --- | --- |
+| Not enough bitcoin, but you have some | Those coins hold items, or are too new. Send a little plain bitcoin to your payment address. |
+| The address is refused | It cannot hold this. For inscriptions, ask for an address that starts with `bc1p`. |
+| Tokens did not move | The second step is missing. |
+| Confirmed, but the balance is the same | Wait a few blocks and look again. |
+| Not confirmed for a long time | [Raise the fee](/docs-inscribe/safety/order-recovery/#stuck-payment) |
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/create/what-it-costs =====
+# What it costs
+
+Two fees, and one amount that stays yours. You see the total before you sign.
+
+Example: a small item at 10 sat/vB:
+
+- Network fee: 1500 sats. Paid to miners.
+- Service fee: 1500 sats. Paid to Universe.
+- Stays yours: 546 sats. Sits with your new item.
+- You pay: 3546 sats.
+
+- **Bigger files cost more**: Miners charge by size.
+- **1,500 sats for most actions**: A set of OP Names pays it once. A token can also ask a mint price.
+- **546 sats are still yours**: They carry your item. You can choose 330.
+
+## Pick a speed
+
+<img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-inscribe-text-2.webp" width="780" height="1560" loading="lazy" alt="Normal, Fast and Custom fees, with the lowest fee and each part of the total below" />
+
+| Speed | Good for |
+| --- | --- |
+| Normal | Most people. Usually within half an hour. |
+| Fast | The next block, about ten minutes. |
+| Custom | Your own rate. A very low one can take days, or never arrive. |
+
+Same price for Normal and Fast? Blocks have room, so both are as quick.
+
+These times are averages. Nobody can promise the next block.
+
+[Try it with your own numbers](/docs-inscribe/labs/transaction-review/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-09-01
+
+===== inscribe-docs/create/workspaces =====
+# Every page in the app
+
+What do you want to do? Tap it and Inscribe opens the right page.
+
+What do you want to do? Tap it to open the page.
+
+## Make something
+
+<AppPages group="make" />
+
+## My items
+
+<AppPages group="own" />
+
+## Fix a payment or a coin
+
+<AppPages group="fix" />
+
+[How these four work](/docs-inscribe/manage/advanced-transactions/)
+
+## Look around
+
+<AppPages group="look" />
+
+## Tokens and collectibles
+
+<TokenPages />
+
+A page can be switched off for a while. [What works where](/docs-inscribe/protocols/coverage/)
+
+## Even faster
+
+Press <kbd>Ctrl</kbd> + <kbd>K</kbd>, or <kbd>Cmd</kbd> + <kbd>K</kbd> on a Mac, and type what you need. You can also paste an address or a
+transaction on [Home](https://inscribe.bitcoinuniverse.io/home), and Inscribe opens the right page.
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/manage/advanced-transactions =====
+# Tools for your coins
+
+Speed up a payment, split a coin, take out extra sats, or build a transaction yourself.
+
+Tap what you need. You see the cost before you sign.
+
+<AppPages group="fix" />
+
+**Before you sign, read the list of receivers in your wallet.** It is the last place to notice a mistake.
+
+## Speed up a payment
+
+Your payment waits because its fee is too low. There are two ways, and Inscribe picks the one that works:
+
+| Way | What happens |
+| --- | --- |
+| Replace it (RBF) | The same payment is sent again with a higher fee. You can also cancel it. |
+| Push it (CPFP) | A second payment with a high fee pulls the first one along. |
+
+## Split a coin
+
+Bitcoin spends a coin whole, like a banknote. A few smaller coins let you pay for several things at once, without
+waiting for the change to come back. Pick a coin, choose the number of pieces and check the fee.
+
+## Take out extra sats
+
+An item often sits on more sats than it needs. You get the rest back and the item stays yours. There is a network fee
+and a service fee, and the page shows both. [Leftover sats](/docs-inscribe/safety/order-recovery/#leftover-sats)
+
+## Build a transaction
+
+You choose every coin and every receiver.
+
+**Careful: here you can spend a coin with an item on it.** The coin has a label, but nothing stops you. If you do not
+need that, use one of the other tools. [Keep your items safe](/docs-inscribe/safety/asset-safety/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/manage/pending-orders =====
+# Orders you started
+
+Closed the tab or reloaded the page? How to get back to an order in Inscribe, and what Home remembers.
+
+**Your order is still there. If you have paid, do not pay again.** Inscribe goes on with a paid order, also when your
+browser is closed. If it does not move on, use one of the ways back below.
+
+## Get back to it
+
+1. Open [Inscribe](https://inscribe.bitcoinuniverse.io) in the **same browser**.
+2. Find **Orders you started in this browser** on Home, and open the order.
+3. Sign the message in your wallet. This proves that the order is yours. It costs nothing.
+
+| Your case | Do this |
+| --- | --- |
+| Another browser or device | Connect the wallet that paid and open **Activity** |
+| You saved a recovery kit | Open the page of the order and restore it there |
+| Nothing works | [All ways back to an order](/docs-inscribe/safety/order-recovery/) |
+
+## Why must I sign again?
+
+The key to your order lives only while the page is open. So nobody else can take it from your browser. A reload
+forgets it, and your wallet proves again who you are.
+
+## What Home remembers
+
+Only the order number, what you made and when. No address, no amount, nothing about your wallet.
+It keeps the last 50 orders for 30 days. You can remove one with **Forget this order**.
+
+It shows no status, because only you can read that. Open the order to see it.
+
+## "Reload" on the screen
+
+We released a new version while your tab was open, or your connection dropped. Reload. Your orders are still there.
+
+## Related
+
+- [How an order works](/docs-inscribe/concepts/order-lifecycle/)
+- [What each order state means](/docs-inscribe/reference/order-states/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/manage/portfolio =====
+# See what you own
+
+Everything your wallet holds, sorted by protocol, any other address without a wallet, and what to do when something is missing.
+
+| Open | You see | Wallet? |
+| --- | --- | --- |
+| [Portfolio](https://inscribe.bitcoinuniverse.io/portfolio) | What your wallet holds | Yes |
+| [Explore](https://inscribe.bitcoinuniverse.io/explore) | What any address holds. Paste it | No |
+| [Watchlist](https://inscribe.bitcoinuniverse.io/watchlist) | Addresses that you follow | No |
+
+## Something is missing?
+
+**A missing item is not a lost item.** Your items are on Bitcoin, not in Inscribe.
+
+1. Read the notice above your items. It says if a part did not load.
+2. Wait a minute and reload.
+3. Look at the address in **Explore**. Does your wallet have two addresses? Items are on the one that starts with `bc1p`.
+4. A new item shows after Bitcoin confirmed it.
+
+[Still missing](/docs-inscribe/troubleshooting/failure-states/)
+
+## Why is my bitcoin less than I think?
+
+The card shows only your payment address. The coins at your Ordinals address carry your items, so you
+cannot spend them. [Your two addresses](/docs-inscribe/concepts/wallets-and-addresses/)
+
+## Unclassified
+
+Inscribe found something and does not know what it is. It shows it anyway. Do not spend that coin before
+you know what it carries.
+
+## Pictures and videos
+
+They come from our own servers. A small preview makes the list fast. Your original file never changes.
+
+## Related
+
+- [Send an item](/docs-inscribe/create/transfer-an-asset/)
+- [Orders you started](/docs-inscribe/manage/pending-orders/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/protocols/atomicals-family =====
+# Atomicals
+
+ARC-20 tokens, Atomicals NFTs, Realms and Subrealms, containers and DMINT items in Inscribe, and what AVM Studio can do today.
+
+- ARC-20 (bitcoin): deploy, mint, transfer
+- Atomicals (bitcoin): mint, transfer
+- Atomicals NFTs (bitcoin): mint, transfer
+- AVM (bitcoin): deploy
+- Realms (bitcoin): mint, transfer
+- Subrealms (bitcoin): mint, transfer
+
+All of these may be off. The page tells you.
+
+## What do you want to make?
+
+| You want | Open |
+| --- | --- |
+| A token | [ARC-20](https://inscribe.bitcoinuniverse.io/arc20) |
+| A picture or a file | [Atomicals NFTs](https://inscribe.bitcoinuniverse.io/atomicals-nfts) |
+| A name, like `+alice` | [Realms](https://inscribe.bitcoinuniverse.io/atomicals-realms) |
+| A name under a name, like `+alice.shop` | [Subrealms](https://inscribe.bitcoinuniverse.io/atomicals-subrealms) |
+| A collection | [Containers](https://inscribe.bitcoinuniverse.io/atomicals-containers) |
+| An item from a collection | [DMINT](https://inscribe.bitcoinuniverse.io/atomicals-dmint) |
+
+Each page has **Browse**, **My assets** and **Create**.
+
+## ARC-20: the bitcoin is the token
+
+One token sits on each satoshi. You sign one transaction, and there is no address to pay first.
+
+:::caution
+Do not spend these coins as normal bitcoin. You would lose the tokens. [How your items are protected](/docs-inscribe/safety/asset-safety/)
+:::
+
+## Subrealms
+
+- **You own the name above it:** press **Claim my Subrealm**. Both names stay on one coin until you separate them.
+- **Somebody else owns it:** press **Claim Subrealm**. Their rules can ask for a payment. Then pay with **Pay Subrealm** in time, or you lose the claim.
+
+## Make a collection
+
+1. **Register container.** You choose the name.
+2. **Set up DMINT.** You set the first block, the list of items and the rules.
+3. **Seal container.** People can mint only after this.
+
+:::danger[You cannot undo the seal]
+After it, nobody can move or change the container or its rules.
+:::
+
+## Mint an item
+
+You need the item file and its proof. Press **Mint item**. Inscribe checks both, and that nobody has it yet, before you sign.
+
+Does the item cost something? Pay with **Pay item**, **3 to 15 blocks** after the claim. It is yours when the payment is confirmed.
+
+Not possible yet: items that ask for a payment in ARC-20, and items that ask for *reveal Bitwork*.
+
+## AVM Studio
+
+Write a contract, test it and learn. You cannot put one on Bitcoin yet, so do not plan a launch with it.
+[Open AVM Studio](https://inscribe.bitcoinuniverse.io/avm-studio)
+
+## Related
+
+- [What works today](/docs-inscribe/start/status/)
+- [Launch a token](/docs-inscribe/create/deploy-a-token/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/protocols/coverage =====
+# What works where
+
+Every protocol in Inscribe and what you can do with it.
+
+## Protocols
+
+A listed action is offered in the app. It is not proof that every wallet and
+service behind it is working right now, so check the page before you sign.
+
+- Alkanes (bitcoin): mint
+- ARC-20 (bitcoin): deploy, mint, transfer
+- Atomicals (bitcoin): mint, transfer
+- Atomicals NFTs (bitcoin): mint, transfer
+- AVM (bitcoin): deploy
+- Bitcoin Stamps (bitcoin): inscribe, transfer
+- Bitmap (bitcoin): transfer
+- BLOCK-20 (bitcoin): deploy, mint, transfer
+- BRC-20 (bitcoin): deploy, mint, transfer
+- CAT-20 (bitcoin): mint
+- ChainBloom (bitcoin): inscribe
+- Doginals (dogecoin): inscribe
+- DRC-20 (dogecoin): mint
+- DROPS (bitcoin): inscribe, transfer
+- DUST-20 (bitcoin): deploy, mint
+- Mezcal (bitcoin): etch, mint, transfer
+- OP_DROP (bitcoin): deploy, mint, transfer
+- OP-20 (bitcoin): deploy, mint, inscribe, transfer
+- Ordinals (bitcoin): inscribe, transfer
+- Realms (bitcoin): mint, transfer
+- Runes (bitcoin): etch, mint, transfer
+- SRC-101 (bitcoin): mint, transfer
+- SRC-20 (bitcoin): deploy, mint, transfer
+- Subrealms (bitcoin): mint, transfer
+- TAP (bitcoin): deploy, mint, transfer
+- TAP on Doge (dogecoin): mint
+- UNAT (bitcoin): transfer
+
+## What the labels mean
+
+| Label | Meaning |
+| --- | --- |
+| May be off | Built, but the site owner can turn it off |
+| View only | You can look, not create |
+| Not released | Not finished, so do not rely on it |
+
+Making something here does not mean it can be traded in
+[Bitcoin Universe](https://docs.bitcoinuniverse.io).
+
+## Not in Inscribe
+
+Bitcoin, Bitcoin Names, CAT-721, DMT, OP Inscriptions, OP Names, Ordex, Rare Sats, Runes (Native), Zerdinals, ZRunes.
+
+## Source
+
+This list is built from the Bitcoin Universe protocol registry, commit
+15dd03b5986a0a7ceba2b1a1ed30f3888ae4712c. The build fails if a page here claims an
+action the registry does not have.
+
+## Related
+
+- [What works today](/docs-inscribe/start/status/)
+- [Every page in the app](/docs-inscribe/create/workspaces/)
+- [Compare protocols](/docs-inscribe/labs/protocols/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-09-01
+
+===== inscribe-docs/protocols/dogecoin-family =====
+# Dogecoin protocols
+
+TAP on Doge, Doginals and DRC-20. The only non-Bitcoin chain Inscribe writes to, what a shared workspace means, and which one has no creation surface.
+
+Dogecoin is the only chain other than Bitcoin that Inscribe writes to. Everything here sits
+behind one deployment gate.
+
+- Doginals (dogecoin): inscribe
+- DRC-20 (dogecoin): mint
+- TAP on Doge (dogecoin): mint
+
+## One workspace, two protocols
+
+**TAP on Doge** and **Doginals** share the `/tap-doge` workspace. Doginals have no
+workspace of their own; their orders run through the same Dogecoin feature.
+
+The production contract records them as two separate entries, both released:
+
+| Contract entry | Operations it covers |
+| --- | --- |
+| `doge-tap` | explore, portfolio, mint preview, mint, reveal, status |
+| `doginals` | preview, inscribe, reveal, status |
+
+So the workspace mints TAP tokens indexed on Dogecoin, including Doge DMT blocks, and
+inscribes Doginals, and both are the same gate.
+
+## What the gate does here
+
+Most gated workspaces stay visible and refuse to act. The Dogecoin feature has one surface
+that behaves differently: **the Dogecoin BlockPad returns the 404 page** when the feature
+is off, rather than loading and refusing.
+
+If you reach a 404 at that route, the feature is off in this deployment. It is not a broken
+link.
+
+## TAP on Doge
+
+**Mint only.** The registry records `mint` and nothing else, so Inscribe cannot deploy or
+transfer a TAP token on Dogecoin for you, even though it can do all three on Bitcoin.
+
+## Doginals
+
+**Inscribe only.** The registry records `inscribe` and nothing else. You can create a
+Doginal; you cannot transfer one from Inscribe.
+
+## DRC-20
+
+**No creation surface in Inscribe.** The registry records a `mint` operation, and there is
+no workspace implementing it.
+
+DRC-20 does appear in read-only surfaces: portfolio classification, and the asset inventory
+for an output. As with Bitmap and UNAT on Bitcoin, that recognition still does useful work,
+because the safety screening will not spend a DRC-20 output to pay a fee.
+
+## Before you use any of this
+
+Dogecoin mainnet is real money on a different chain. Your Bitcoin wallet addresses do not
+apply, the fee market is different, and the assets are indexed separately from anything on
+Bitcoin.
+
+## Related
+
+- [What works today](/docs-inscribe/start/status/)
+- [Coverage matrix](/docs-inscribe/protocols/coverage/)
+- [Mint a token](/docs-inscribe/create/mint-a-token/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-09-01
+
+===== inscribe-docs/protocols/op-return-family =====
+# OP_RETURN family
+
+Write text and files, launch OP-20 tokens, register OP Names, and use Drops and OP_DROP, with the size limits and the price for each.
+
+These write their data straight into a Bitcoin transaction.
+
+- DROPS (bitcoin): inscribe, transfer
+- OP_DROP (bitcoin): deploy, mint, transfer
+- OP-20 (bitcoin): deploy, mint, inscribe, transfer
+
+## Which one?
+
+| You want | Use | Largest size |
+| --- | --- | --- |
+| Write text or a small file | [OP_RETURN](https://inscribe.bitcoinuniverse.io/op-return) | 25,000 bytes for a file |
+| Launch, mint or send a token | [OP-20](https://inscribe.bitcoinuniverse.io/op-return) | A ticker has up to 12 characters |
+| Register a name | [OP Names](https://inscribe.bitcoinuniverse.io/op-return) | 10 names in one order |
+| Write something tiny with its own number | [Drops](https://inscribe.bitcoinuniverse.io/drops) | 256 bytes |
+| Launch a token with a picture | [OP_DROP](https://inscribe.bitcoinuniverse.io/op-drop) | 256 KB for the picture |
+
+**Drops** and **OP_DROP** may be off. The page tells you.
+
+The service fee for OP_RETURN, OP-20 and OP Names is 1,500 sats for each order. Ten names in one
+order pay it once. OP_DROP shows its own total before you pay.
+
+## Find a Drop
+
+Open [Drops](https://inscribe.bitcoinuniverse.io/drops) and use **Find**. It takes a number, a full
+Drop ID, a mark, a file type or a transaction ID. Is the mark only digits? Write `mark:` in front of it.
+
+- Images and plain text show on the page. Everything else is a download.
+- The list did not load? Press **Refresh**. It does not mean that there are no Drops.
+
+## Pay safely
+
+An OP_DROP order picks the coins for you, and skips coins where it finds something of value.
+[How your items are protected](/docs-inscribe/safety/asset-safety/)
+
+## Related
+
+- [Launch a token](/docs-inscribe/create/deploy-a-token/)
+- [Write text](/docs-inscribe/create/inscribe-text/)
+- [What it costs](/docs-inscribe/create/what-it-costs/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/protocols/ordinals-family =====
+# Ordinals family
+
+Ordinals inscriptions, BRC-20, TAP, BLOCK-20, Bitmap and UNAT. What each does, what Inscribe can create, and the two that are recognised but not creatable.
+
+Everything in this family is built on Ordinals inscriptions: content written into the
+witness of a Bitcoin transaction and tracked to a particular satoshi.
+
+- Bitmap (bitcoin): transfer
+- BLOCK-20 (bitcoin): deploy, mint, transfer
+- BRC-20 (bitcoin): deploy, mint, transfer
+- Ordinals (bitcoin): inscribe, transfer
+- TAP (bitcoin): deploy, mint, transfer
+- UNAT (bitcoin): transfer
+
+## Ordinals
+
+The base layer for the rest. An inscription is content on a satoshi, and that satoshi lives
+in an output of its own.
+
+The **Inscribe** workspace at `/inscribe` has eight sub-tabs: Text, Files, Names,
+Parent/Child, Delegate, Gallery, Stamps and Data Lab. **Ord Studio** at `/ord-studio` gives
+full inscription-envelope control, with a live HTML sandbox, templates, and the ord
+specification fields including pointer, parent, metadata, gzip and metaprotocol.
+
+Start with [your first inscription](/docs-inscribe/create/first-inscription/), then
+[inscribe a file](/docs-inscribe/create/inscribe-a-file/) and
+[create a collection](/docs-inscribe/create/collections/).
+
+## BRC-20
+
+Tokens defined by JSON text inscriptions. Deploy fixes the ticker, supply and per-mint
+limit; mint claims an amount; transfer moves a balance.
+
+Inscribe supports 4-byte tickers, 5-byte self-issuance, and brc2.0.
+
+Workspace: `/brc20`. Released and ungated.
+
+## TAP
+
+Tokens with a two-step transfer. A TAP transfer is an inscription authorising the move,
+then the move itself, so a transfer that stops halfway has not moved anything.
+
+The TAP workspace also mints **DMT** tokens, which claim block numbers, and carries an
+airdrop, a private mint and a blockpad.
+
+Workspace: `/tap`. Released and ungated.
+
+## BLOCK-20
+
+Deploy, mint and transfer, with one distinctive rule: **every mint embeds the latest block
+hash**, filled in at mint time rather than by you. That ties each mint to the chain state
+it was made against.
+
+Workspace: `/block20`. Released.
+
+## Bitmap and UNAT
+
+Both are recorded in the protocol registry as transferable, and **neither has a creation or
+transfer workspace in Inscribe**.
+
+What they do have is recognition. Both appear in:
+
+- your **Portfolio**, classified by protocol;
+- **inscription search**;
+- the **asset inventory** for an output, so the safety screening knows an output carrying
+  one is not plain bitcoin.
+
+That last point is the useful one: Inscribe will not spend a Bitmap or UNAT output to pay a
+fee, even though it cannot create or move one for you.
+
+To transfer either, use a tool that supports it.
+
+## Related
+
+- [Coverage matrix](/docs-inscribe/protocols/coverage/)
+- [Deploy a token](/docs-inscribe/create/deploy-a-token/)
+- [Transfer an asset](/docs-inscribe/create/transfer-an-asset/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-09-01
+
+===== inscribe-docs/protocols/other =====
+# Other protocols
+
+DUST-20, ChainBloom, Spark and Taproot Assets in Inscribe, and which workspaces are not ready to use yet.
+
+- CAT-20 (bitcoin): mint
+- ChainBloom (bitcoin): inscribe
+- DUST-20 (bitcoin): deploy, mint
+
+## Their own guides
+
+- [Taproot Assets](/docs-inscribe/protocols/taproot-assets/): tokens and collectibles that your own key holds.
+- [Spark](/docs-inscribe/protocols/spark/): fast tokens without a network fee.
+
+## DUST-20
+
+A token where **the bitcoin in the output is the amount of tokens**. You can look up tokens in
+[DUST-20](https://inscribe.bitcoinuniverse.io/dust20), create one and mint one. Start with a small amount.
+**Inscribe cannot send DUST-20 yet.**
+
+:::caution
+Do not spend these outputs as normal bitcoin, and do not change their size. You would change or lose the tokens.
+:::
+
+## ChainBloom
+
+One living world that everybody grows together. Each contribution is an inscription of its own.
+[Open ChainBloom](https://inscribe.bitcoinuniverse.io/chainbloom)
+
+It picks the coins for the fee, and skips coins where it finds something of value.
+[How your items are protected](/docs-inscribe/safety/asset-safety/)
+
+## Not ready yet
+
+You can open these pages. Do not count on them with real money.
+
+| Workspace | What it is for | State |
+| --- | --- | --- |
+| **Nostr** | Notes, a market and tips with your own key | Not reachable, checked on 27 December 2026 |
+| **CAT-20** | Tokens on Fractal Bitcoin, a separate chain | Not released on Fractal Mainnet |
+| **RGB** | Tokens whose details stay private with the owner | Not released |
+| **RGB++ and Fiber** | Bitcoin assets on Nervos CKB, and fast payments | Not released on mainnet |
+| **Witness Circles** | A group signs together | Not finished |
+| **Drop Pacts** | Agreements for a drop | Not finished |
+
+## Next
+
+- [What works today](/docs-inscribe/start/status/)
+- [All protocols](/docs-inscribe/protocols/coverage/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/protocols/runes-family =====
+# Runes, Mezcal and Alkanes
+
+Launch, mint and send Runes and Mezcal tokens, mint Alkanes, and what is different between the three before you pay.
+
+- Alkanes (bitcoin): mint
+- Mezcal (bitcoin): etch, mint, transfer
+- Runes (bitcoin): etch, mint, transfer
+
+## What is different?
+
+| | How to send |
+| --- | --- |
+| **Runes** | [Split first](/docs-inscribe/create/etch-a-rune/#split-a-balance), then send one part |
+| **Mezcal** | The **Transfer** tab |
+| **Alkanes** | Not in Inscribe. You can only mint |
+
+The service fee is 1,500 sats for each order. Some tokens also ask a mint price.
+
+The same name on Runes and on Mezcal is **two different tokens**. Check the page you are on.
+
+## Runes
+
+You cannot change a rune after the launch: not the name, not the supply, not the rules for minting.
+[Launch a rune](/docs-inscribe/create/etch-a-rune/)
+
+## Mezcal
+
+Start with a small amount, above all when you send.
+
+| When you launch | What to enter |
+| --- | --- |
+| Decimals | 0 to 18. Empty means 8 |
+| Symbol | One character, such as `M` |
+| Mint cap | How many times people can mint, not how many tokens |
+| Amount per mint | In the smallest unit. With 8 decimals, 100,000,000 is one token |
+
+A transfer has arrived when it says **Delivered**. **Confirmed** is not enough.
+Save the recovery kit while the transfer is open. After a reload, choose the transfer under **Saved transfers**.
+
+## Alkanes
+
+[Open Alkanes](https://inscribe.bitcoinuniverse.io/alkanes) to see what people mint right now, and mint it too.
+You cannot launch or send one in Inscribe.
+
+## Related
+
+- [Mint a token](/docs-inscribe/create/mint-a-token/)
+- [What it costs](/docs-inscribe/create/what-it-costs/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/protocols/spark =====
+# Spark
+
+Look up, create, send and receive Spark tokens in Inscribe. Your keys stay in your browser. Read this before you send bitcoin to Spark.
+
+Spark is a fast layer on top of Bitcoin. Tokens there arrive at once and cost no network fee. A small group of companies
+runs it, the Spark operators.
+
+<LinkButton href="https://inscribe.bitcoinuniverse.io/spark">Open Spark</LinkButton>
+
+:::danger[Do not send bitcoin to Spark here yet]
+You cannot withdraw it to a Bitcoin address in Inscribe today. The only way back is the **Exit kit**. It needs your own
+Bitcoin node and extra bitcoin for fees, and nobody has proven it on mainnet yet.
+:::
+
+Spark tokens are new in Inscribe. Try each step with a small amount first.
+
+## Look up a token
+
+Open **Browse**. You need no wallet. For each token you see the supply, what was minted and burned, and whether the
+issuer can freeze it.
+
+## Get a Spark wallet
+
+1. Open **My tokens** and press **Create wallet**.
+2. Write down the words. **Anyone who has them can take your tokens.**
+3. Choose a password of at least 12 characters and press **Save wallet**.
+4. Press **Download backup**, confirm that you saved it, and press **Unlock**.
+
+The wallet is encrypted in this browser. We never get your keys, so we cannot restore it for you.
+
+## Receive and send
+
+- **Receive:** share your Spark address from **My tokens**.
+- **Send:** choose the token, enter the Spark address and the amount, press **Review token**, then **Confirm and sign**.
+
+Nobody can take it back afterwards.
+
+## Create a token
+
+1. Open **Create & manage** and press **Start**. Your token gets a wallet of its own.
+2. Enter name, ticker, decimals and maximum supply. Decide whether you may freeze it.
+3. Check it and sign. **You can never change these again.**
+4. Press **Mint**. New tokens go to the issuer wallet, and you send them on from there.
+
+## If something is not right
+
+| You see | What to do |
+| --- | --- |
+| **An earlier action is waiting for confirmation** | Wait and look at **Activity**. Do not send again. |
+| **Confirm your backup to enable Unlock** | Save the words and the backup file, then tick the box. |
+| **Not available on mainnet yet** | Withdrawals, Lightning and trades are off for now. |
+| You lost the password | Set the wallet up again with your words. |
+
+## Did you already send bitcoin?
+
+It is still yours. You can claim it under **Advanced**, **Claim deposit**, and send it to other Spark addresses. For the
+way back to Bitcoin without the operators, use **Exit kit** there. You need Bitcoin Core 29 or newer, and you have to
+wait between the steps.
+
+Small amounts can cost more in fees than they are worth.
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/protocols/stamps-family =====
+# Stamps family
+
+Bitcoin Stamps, SRC-20 and SRC-101. Data encoded into the UTXO set so it cannot be pruned, token deploys and mints, and permanent .sats and .btc domain names.
+
+The Stamps family encodes data directly into the UTXO set rather than into witness data.
+That is the whole point of it: UTXO data cannot be pruned by a node, so the content cannot
+quietly stop being available.
+
+It is also why Stamps cost more per byte than an equivalent Ordinals inscription. You are
+paying for permanence in the most expensive place on Bitcoin.
+
+- Bitcoin Stamps (bitcoin): inscribe, transfer
+- SRC-101 (bitcoin): mint, transfer
+- SRC-20 (bitcoin): deploy, mint, transfer
+
+## Bitcoin Stamps
+
+Images encoded straight into the UTXO set.
+
+| Property | Detail |
+| --- | --- |
+| Payload limit | 65,529 bytes |
+| Accepted types | One image: PNG, JPG, WEBP or GIF |
+| Operations | inscribe, transfer |
+| Address roles | Payment address only |
+
+Stamps can be created either from the **Stamps** sub-tab inside the Inscribe workspace or
+from the dedicated `/stamps` workspace, which also inspects existing stamps and shows a
+portfolio view.
+
+Workspace: `/stamps`. Released and ungated.
+
+## SRC-20
+
+Tokens in the Stamps family. Deploy, mint and transfer.
+
+The distinctive mechanic: **data lives in 330-satoshi P2WSH outputs**, and your wallet
+signs pre-built transactions rather than making a simple send. Expect the wallet screen to
+show a constructed transaction with several small outputs, not a single payment.
+
+330 satoshis is the dust threshold for P2WSH, so these outputs are as small as the network
+will relay.
+
+Workspace: `/src20`. Released and ungated.
+
+## SRC-101
+
+Permanent Bitcoin domain names ending in `.sats` or `.btc`.
+
+| Property | Detail |
+| --- | --- |
+| Operations | mint, transfer |
+| Funding | One signature |
+| Extras | Availability can be checked one name at a time or in a batch before you commit |
+
+A registration is permanent, so check the spelling of the name with more care than you
+think it needs.
+
+Workspace: `/src101`. Released and ungated.
+
+## Choosing between Stamps and Ordinals for an image
+
+| Property | Stamps | Ordinals |
+| --- | --- | --- |
+| Where the data lives | The UTXO set | Witness data |
+| Can a node prune it? | No | Yes, in principle |
+| Cost per byte | Higher | Lower |
+| Size ceiling | 65,529 bytes | No protocol cap, 4 MB upload limit in Inscribe |
+
+Use Stamps when unprunable permanence is the point. Use Ordinals otherwise.
+
+## Related
+
+- [Inscribe a file](/docs-inscribe/create/inscribe-a-file/)
+- [Deploy a token](/docs-inscribe/create/deploy-a-token/)
+- [Coverage matrix](/docs-inscribe/protocols/coverage/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-09-01
+
+===== inscribe-docs/protocols/taproot-assets-signet =====
+# Taproot Assets: try it and limits
+
+Practise with coins that have no value, let us pay the fee, use Lightning with assets, and look up every limit.
+
+Signet is a Bitcoin network for practice. Its coins have no value. Your address there starts with `tb1p`.
+
+## What works where
+
+| | Mainnet | Signet |
+| --- | --- | --- |
+| Hold, receive, send, proofs | Yes | Yes |
+| Create a token, you pay the fee | Yes | Yes |
+| Create or send, Universe pays the fee | No | Yes |
+| Add units to a token later | No | Yes |
+| Lightning with assets | Not yet | Yes |
+
+## Let Universe pay the fee
+
+1. Open **Mint** and choose **Universe pays**.
+2. Enter the name and the units. Under **Supply**, **Can mint more later** lets you add units later with the same wallet.
+   **Decimals (display)** only changes how the number looks.
+3. Set **Max fee**. If the fee is higher, the mint is cancelled.
+4. Press **Prepare mint**, then sign. You sign a message, and it spends nothing.
+5. Press **Mint**. Before that, **Cancel mint** costs nothing.
+
+## Lightning with assets
+
+Get paid and pay over Lightning with a token balance. **Universe holds this balance for you**, not your own key.
+
+- **Receive:** open **Receive**, choose Lightning, and press **Create invoice**.
+- **Pay:** open **Lightning**, paste an invoice, choose the asset and press **Get quote**. You see the **Max cost** before
+  you pay. If the quote runs out, press **New quote**.
+
+## Mint inside Composer
+
+Prepare the mint as **You pay**, then give Composer its mint ID and digest. You sign in Composer, and only there can this
+mint be finished. The step is complete after 6 confirmations with a valid proof.
+
+## Limits
+
+| What | Limit |
+| --- | --- |
+| Wallet | Taproot only: `bc1p` or `tb1p` |
+| Coins that can pay for one mint | Up to 8, confirmed |
+| Bitcoin locked with a new token | 1,000 sats |
+| Highest fee Universe pays for a send | 5,000 sats, unless you change it |
+| Your receive address | One asset, one amount (version 1) |
+| Sending to a version 2 address | Works |
+| Proof file | Up to 1 MB |
+| Units in one send | Some wallets refuse more than 2,100,000,000,000,000 |
+
+## Good to know
+
+- Other assets in the same output move to a new output of yours. If one belongs to someone else, the send is refused.
+- If our service restarts, it finishes looking up your open mints and sends. It never signs anything new.
+- **Index** shows the public records of an asset. **Sync** fetches the newest.
+
+## More
+
+- [Taproot Assets](/docs-inscribe/protocols/taproot-assets/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/protocols/taproot-assets =====
+# Taproot Assets
+
+Create, receive and send Taproot Assets tokens with your own wallet. What you sign, what it costs, and the one file you must keep.
+
+Tokens and collectibles on Bitcoin. Your own key holds them. Each one comes with a **proof file** that shows where it
+came from.
+
+[Open Taproot Assets](https://inscribe.bitcoinuniverse.io/taproot-assets)
+
+You need a wallet with an address that starts with `bc1p`, and some bitcoin there for the fee. Want to try it without
+real money? Use [Signet](/docs-inscribe/protocols/taproot-assets-signet/).
+
+:::danger[Keep the proof file]
+Without it you may not be able to show or move your tokens later. Open **Proofs**, export it, and save it somewhere safe.
+:::
+
+## Create a token
+
+1. Open **Mint** and pick **Token** or **Collectible (one)**.
+2. Enter a name of up to 27 characters and the number of units. The note is optional, public and permanent.
+3. Press **Prepare**. You see the exact transaction. **Cancel** still costs nothing.
+4. Press **Sign and mint**.
+
+You cannot undo it or add units later. After Bitcoin confirms it, the token is under **Overview**.
+
+## Receive
+
+1. Open **Receive**, choose the asset and the units.
+2. Press **Create address** and give the address or the QR code to the sender.
+3. Wait for **Received**.
+
+The address is only for this asset and this amount. **Never send bitcoin to it.**
+
+## Send
+
+1. Open **Send** and paste the address from the other person. It already names the asset and the units.
+2. Press **Review**, then **Sign and send**.
+3. Your wallet asks a second time, for the Bitcoin fee. Press **Sign fee**.
+4. Wait for **Delivered with proof**.
+
+Your wallet shows the token units where it normally shows bitcoin. You do not send that much bitcoin.
+
+After it is sent, nobody can take it back.
+
+## Check a proof
+
+Under **Proofs**, choose a `.proof` file of up to 1 MB and press **Check proof**.
+
+## If something is not right
+
+| You see | What to do |
+| --- | --- |
+| **Connect a Taproot wallet** | Switch to the account whose address starts with `bc1p`. |
+| **This address is for a different asset** | Ask the other person for an address for your asset. |
+| **The wallet changed** | Start again with the wallet that is connected now. |
+| Your wallet refuses to sign | The number of units may be too high for it. Send it in smaller parts. |
+| Something is unavailable | Try again later. The other tabs keep working. |
+
+## Which coins pay the fee
+
+Inscribe never picks coins where it found an inscription, a rune or a token. It cannot recognise everything, so use an
+account with plain bitcoin only, and read the inputs in your wallet.
+[How your items are protected](/docs-inscribe/safety/asset-safety/)
+
+## More
+
+- [Try it on Signet, and all limits](/docs-inscribe/protocols/taproot-assets-signet/)
+- [Which wallets work](/docs-inscribe/reference/wallets/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/reference/accessibility =====
+# Accessibility
+
+Use Inscribe with a keyboard, a screen reader or a magnifier. What you can change, what we check before each release, and how to tell us about a barrier.
+
+You can use Inscribe with a keyboard, a screen reader or a magnifier, on a phone or a computer.
+
+**Something is in your way?** [Tell us](https://github.com/bitcoinuniverseio/docs-inscribe/issues). Say what you wanted to
+do and what you use. You do not need to know any rules.
+
+## Make it fit you
+
+Open **Settings** in the app.
+
+| You want | What helps |
+| --- | --- |
+| Less glare | Light or dark. It follows your device until you choose. |
+| Clearer edges | High contrast |
+| Colours you can tell apart | Colour-blind safe colours. A state always has words or a symbol too. |
+| Less movement | Turn movement down. If your device asks for less, the app already does it. |
+| More on the screen | The compact layout |
+
+You can zoom with your browser. Pages still fit at 320 pixels, without scrolling sideways.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| `Tab` | Next control. The first one on each page jumps to the content. |
+| `Ctrl` + `K`, on a Mac `Cmd` + `K` | Search for any page and open it |
+| `Esc` | Close a window. You are back where you opened it. |
+
+## Screen reader
+
+Important changes are read out: an order moves on, or something cannot be loaded.
+
+## What we check before each change
+
+Automatic tests open the real pages in Chromium, Firefox and WebKit, light and dark, from 320 to 1440 pixels wide. A
+change is stopped by any of these:
+
+- a serious finding of axe-core against WCAG 2.0, 2.1 or 2.2, levels A and AA,
+- text with too little contrast (below 4.5:1, or 3:1 for large text),
+- text smaller than 11 pixels,
+- a button or link smaller than 24 by 24 pixels. The main buttons are 44 pixels tall,
+- a page that scrolls sideways, or jumps while it loads.
+
+## What we do not know
+
+Nobody outside our team has tested the app for accessibility yet. Automatic tests find only a part of all barriers. They
+cannot tell whether a label makes sense to you. That is why your message helps.
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/reference/agent-surfaces =====
+# For agents and LLMs
+
+Machine-readable surfaces: full-text corpus, JSONL, skill guidance, MCP tools, and how to cite provenance.
+
+## Read this site without a browser
+
+Every public page has a generated Markdown representation with the same content, headings, warnings, tables, captions, and links as the HTML. The generated artifacts come from the same source collection as the site, so they cannot drift.
+
+- `/llms.txt` indexes the site for retrieval agents.
+- `/llms-full.txt` holds the complete corpus in one document.
+- `/corpus.jsonl` lists one JSON object per page and section with stable ids, provenance, and last-verification data.
+- `/skill.md` describes the read-only Inscribe documentation tools and their safety boundaries in a form an agent can follow.
+- `/learning-manifest.json` is the structured manifest behind the planner, the labs, and the recovery navigator: workflows, protocols, guides, recovery outcomes, and the source commits every fact came from.
+- Every page supports `?format=markdown`, and the page footer offers "Copy as Markdown" and "View as Markdown".
+
+## MCP tools
+
+The existing documentation MCP server exposes deterministic, read-only Inscribe planning tools: plan an action, compare protocols, triage a recovery, explain a quote, fetch a walkthrough or practice scenario, and report learning health. Every answer carries the input as normalized by the schema, the result, assumptions, exclusion reasons, the three lifecycle states, the owning documentation route, and the source commits.
+
+The tools never accept wallet secrets, never connect to wallets, and never create orders. They call the same engines the browser uses, so an agent and a reader get the same answer for the same question.
+
+## Citing this site
+
+Cite the page URL plus the documentation commit from the page footer. If a fact matters to money, prefer the in-app quote over any number published here: documentation teaches, the app decides.
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-09-02
+
+===== inscribe-docs/reference/fee-tiers =====
+# Fee tiers
+
+What Normal, Fast, Custom and Sub 1 mean, the lowest and highest rate, how often prices change, and why two speeds can cost the same.
+
+| Speed | Usual wait | Good for |
+| --- | --- | --- |
+| **Normal** | About half an hour | Most people. It is chosen for you. |
+| **Fast** | The next block, about ten minutes | When you are in a hurry |
+| **Custom** | Depends on your rate | When you know what you want |
+| **Sub 1** (Beta) | Days, or never | When it does not matter if it arrives |
+
+Waits are averages. Nobody can promise the next block. Do not use **Sub 1** for a mint that others want too.
+
+## Why do Normal and Fast cost the same?
+
+| Reason | What it means |
+| --- | --- |
+| **Blocks have room** | Normal is as quick as Fast right now. |
+| **Whole numbers only** | Some protocols allow no decimals, so both are rounded to the same rate. |
+| **A higher minimum** | The protocol asks for more than both. |
+
+Paying more would then buy you nothing.
+
+## Limits
+
+| What | Value |
+| --- | --- |
+| Lowest rate | 0.1 sat/vB. Some protocols ask for more. |
+| Highest rate | 10,000 sat/vB |
+| New prices | Every 30 seconds |
+| Child of an inscription | About 101 virtual bytes more, for the parent and back |
+
+The final price is the one in your order. The price before that is an estimate.
+
+## Where the rates come from
+
+From our own Bitcoin nodes. If they do not answer, you see **Cached fees** instead of the countdown, so you know that the
+price may be old. If there is no price that we can trust, Inscribe shows none.
+
+## Next
+
+- [What it costs](/docs-inscribe/create/what-it-costs/)
+- [Your payment is stuck](/docs-inscribe/safety/order-recovery/#stuck-payment)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/reference/glossary =====
+# Words you will meet
+
+Short meanings of the words in Inscribe.
+
+## Things you make
+
+| Word | It means |
+| --- | --- |
+| **Inscription** | A picture, text or file written on Bitcoin. It sits on one sat |
+| **Deploy**, **Etch** | Create a new token. For Runes the word is etch |
+| **Mint** | Take some of a token that already exists |
+| **Parent and child** | The child proves that it belongs to a collection. You sign once more for it |
+| **Delegate** | An inscription that shows the content of another one, so the file is stored once |
+
+## Your wallet
+
+| Word | It means |
+| --- | --- |
+| **Payment address** | Holds the bitcoin you spend. Often begins with `bc1q` or `3` |
+| **Ordinals address** | Holds your items and tokens. Begins with `bc1p` |
+| **Coin**, **UTXO** | One amount you received. Bitcoin always spends a coin whole, together with an item on it |
+| **12 words** | The key to everything. Never show them to anybody |
+
+## What you pay
+
+| Word | It means |
+| --- | --- |
+| **Network fee** | What the miners get. It grows with the size of your content |
+| **Service fee** | What Universe gets. [What it costs](/docs-inscribe/create/what-it-costs/) |
+| **Mint UTXO Value** | The sats your item sits on, usually 546. **Not a fee**, they stay yours |
+| **sat/vB** | The price for a piece of space in a block. Higher is faster |
+| **Speed it up**, **RBF** | Pay a higher network fee for a payment that is stuck |
+
+## Your order
+
+| Word | It means |
+| --- | --- |
+| **Commit** | Your payment. It is the only one you sign |
+| **Reveal** | The second transaction. It writes your content. Inscribe sends it for you |
+| **Confirmed** | It is in a block |
+
+[What each order state means](/docs-inscribe/reference/order-states/)
+
+## What is on a coin?
+
+| You see | It means |
+| --- | --- |
+| **No known risk** | Checked. Only bitcoin on it. Spent first |
+| **Assets detected** | An item or token is on it. Never spent by itself |
+| **Unverified** | Not checked. It may hold something |
+
+## Easy to mix up
+
+| This | Is not |
+| --- | --- |
+| **Taproot Assets** | TAP. They are two different protocols |
+| **Taproot Assets address** | A Bitcoin address. It is for one asset and one amount |
+| **Proof file** | Optional. You need it together with your key, so keep a copy |
+
+## Next
+
+- [Keep your items safe](/docs-inscribe/safety/asset-safety/)
+- [What a message means](/docs-inscribe/troubleshooting/failure-states/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/reference/order-states =====
+# Order states
+
+The four states of an Inscribe order, what each one means, and the exact times and limits behind them.
+
+| State | What it means | Your turn? |
+| --- | --- | --- |
+| **Waiting for payment** | Nobody has paid the address yet. | **Yes.** Pay it, or leave it. |
+| **In progress** | Paid. Your item is being made, sent and confirmed. | No. |
+| **Done** | The item shows in your wallet. | No. |
+| **Failed** | Something needs you. | **Yes.** [Get it going](/docs-inscribe/safety/order-recovery/) |
+
+The app may word a state a little differently.
+
+## An order does not disappear
+
+One hour is how long the **price** is good. After it, the order is not deleted, its key is kept, and its address is
+still checked, less and less often. A late payment is still found.
+
+## Times and limits
+
+| What | Value |
+| --- | --- |
+| Universe looks for a payment | Every 10 seconds |
+| Confirmations for one inscription | None |
+| Price is good for | 1 hour, a gallery 24 hours |
+| Your approval for a child inscription | 15 minutes |
+| First new try after a failed broadcast | 30 seconds |
+| Items sent in one group | Up to 24 |
+
+| Items in one order | Blocks to wait before they are made |
+| --- | --- |
+| Up to 22 | None |
+| 23 to 500 | 1 |
+| More than 500 | 3 |
+
+## Too little or too much
+
+- **Too little:** the order does not start. Do not send the missing part, because payments are not added up. [Ask us](/docs-inscribe/safety/order-recovery/#ask-us)
+- **Too much:** the rest comes back to the address that paid. If it is only a few sats, it stays with your item.
+- **Several payments:** only one is used: the one that matches the price, or else the smallest that covers it.
+
+## A failed broadcast
+
+The same signed transaction is sent again, never a new one. You cannot be charged twice.
+
+## Next
+
+- [How an order works](/docs-inscribe/concepts/order-lifecycle/)
+- [Orders you started](/docs-inscribe/manage/pending-orders/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/reference/performance-and-media =====
+# Speed and pictures
+
+What loads first, and how pictures, sound and video are shown.
+
+The page comes first, the lists follow. You can start while a list is still loading.
+
+| You see | It means |
+| --- | --- |
+| A grey box | This part is still loading |
+| A message with **Try again** | It could not be read. It is not empty |
+| A list with a time | How fresh the list is |
+
+Your balance, your items and your orders are always read new. They are never taken from a shared copy.
+
+## Pictures, sound and video
+
+- They come from our own servers.
+- In a list you see a small picture. The original is never changed.
+- Sound and video play when you press play.
+- Items that run code are closed in a frame. They cannot reach your wallet.
+
+## Slow connection?
+
+Turn movement down in **Settings**, and open one page at a time. You can keep minting while a list loads.
+
+## Next
+
+- [Live data status](/docs-inscribe/reference/protocol-data-status/)
+- [What a message means](/docs-inscribe/troubleshooting/failure-states/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/reference/protocol-data-status =====
+# Live protocol data status
+
+Where live data comes from, what health means, and how order recovery works.
+
+When BRC-20 transaction counts are unavailable, the list shows no activity
+ranks or featured token. Unknown counts stay separate from zero. On phones,
+swipe the table for more details; mint and page controls keep a larger touch
+area. Search, sorting, paging and mint selection remain available.
+
+On 9 October 2026, the home page passed desktop and mobile loading checks.
+The BRC-20 page still failed because live fees were unavailable. This is a
+limited operational check, not full functional acceptance or a new release.
+The API repair remains a candidate awaiting required source and release checks.
+
+The candidate keeps live fee quotes for 30 seconds. If the source cannot
+refresh an expired quote, fees become unavailable until a fresh read succeeds.
+Each Bitcoin network keeps its own quote. These candidate changes are not yet
+deployed.
+
+Universe Inscribe keeps protocol construction tools separate from live discovery data. A provider problem in one protocol does not disable unrelated pages, wallet access, or inscription workflows.
+
+## What each state means
+
+- **Healthy** means the configured source is reachable, on the correct network, structurally valid, and within its freshness limit.
+- **Syncing** means a replacement index is being built and has not yet been promoted for production reads.
+- **Stale** means the last verified generation is available but is too old to be represented as current.
+- **Tip not verified** means the source answered and reported the block it reached, but the chain tip could not be read. How current its reads are cannot be checked until the comparison is available. Writes keep working.
+- **Unavailable** means the source cannot currently provide trustworthy data. This state is never presented as an authoritative empty result.
+- **Disabled by policy** means the protocol is intentionally unavailable because its production safety requirements have not been satisfied.
+
+Empty results are shown only after a healthy source confirms that no records match the request. Retry controls repeat read-only requests and never replay mint, transfer, deploy, signing, or broadcast actions.
+
+## Live data architecture
+
+The production service uses independently monitored sources for OP-20, Drops and OP_DROP, ARC-20 and Atomicals, TAP on Dogecoin, BLOCK-20, ChainBloom, DUST-20, and other enabled explorers. Each source has its own liveness, readiness, freshness, network, schema, and checkpoint checks.
+
+Bitcoin fee, transaction, address, and UTXO reads use the Universe-operated
+Mempool service. Inscription, content and Rune reads use the shared private Ord
+service. BRC-20 catalogs use their own protocol reader. Inscribe reaches these
+services through private transports, so node and indexer ports are never exposed
+to the browser and public blockchain providers are not used as fallbacks.
+
+On 10 October 2026, current fee quotes were available again. The Ord identity
+check was repaired after a verified native software update. Ord still needs to
+catch up, so actions that require current inscription or Rune data remain paused.
+These checks do not establish full functional acceptance.
+
+The prepared direct-source update checks that Ord and the owned Bitcoin node
+agree on the indexed block, then repeats the observations before reporting
+current data. A matching source that is still behind remains syncing. This
+update has passed source tests and a read-only check against the owned services;
+production adoption and full functional acceptance remain separate steps.
+
+The release can switch the known older provider configuration to its verified
+replacement after checking the installed source. It keeps the previous settings
+for rollback. A different or split source configuration refuses that migration.
+
+The Ord service reports the block height it has reached. `/api/health` carries
+that height, the chain tip, and the difference between them for each source, so
+the difference between "not answering," "answering without a readable chain
+tip," and "still reading older blocks" is visible rather than inferred.
+
+Browser fee, transaction, address, and UTXO requests stay on the Inscribe
+origin. The API relays only reviewed read paths to the private Mempool service,
+so wallet and payment screens never connect to an indexer or public explorer
+directly.
+
+Drops and OP_DROP also require verified protocol and custody data. A source
+can answer a network request while the custody of its artifacts remains
+unresolved. Those records must stay unavailable until their verification
+succeeds. A reachable source alone does not establish that an artifact can
+be used.
+
+Their authoritative index also runs on a private, loopback-only MySQL 8.4 service.
+Database migration is prepared beside the active service from a consistent
+snapshot, verified for the complete table set and custody rules, and promoted
+only with an exact release candidate. A database version label alone is never
+treated as protocol readiness.
+
+The Inscribe application database follows the same no-interruption rule. The
+serving MariaDB database keeps accepting writes while a private MySQL 8.4
+candidate is loaded and checked. Transactional change capture records the exact
+events present in the snapshot and uses committed replay receipts, so a retry
+cannot apply an acknowledged event twice. Traffic moves only after schema, row,
+health, drain, and smoke checks pass.
+
+Atomicals NFT and Realm browsing uses one unified generation so NFT, Realm, Subrealm, lookup, and resolver views agree at the same chain checkpoint. Drops and OP_DROP use one authoritative source for artifact and token state. BLOCK-20 reads are derived from a self-hosted Bitcoin Ordinals projection rather than an unbounded legacy worker.
+
+## Reading the mempool map
+
+The mempool map shows which protocols fill Bitcoin blocks and the waiting
+mempool, from the last hour to the last 30 days. It reads only Universe-owned
+Bitcoin nodes, and every window fills in on its own: 1H can be complete while
+30D is still being read.
+
+| You see             | It means                                                                            |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| A number or a share | Measured from the blocks and waiting transactions read so far                       |
+| **0** or **0%**     | The whole window was read and nothing of that kind was found                        |
+| **-**               | That part has not been read yet, or the data is too old. It is not zero             |
+| **≥3/14**           | At least 3 of the 14 protocols seen so far; the window is still filling in          |
+| **partial**         | Only part of the window has been read so far                                        |
+| **not current**     | The last reading is shown with its time, but collection has fallen behind           |
+| **Others**          | Many small tokens grouped into one grey tile                                        |
+| No volume figure    | Economic volume needs each protocol's own records, so the map does not show a guess |
+
+**Detected** next to the window means the map recognizes protocol payloads in
+transactions. It does not check token balances or whether a transfer was valid
+under that protocol's rules.
+
+## What changes while a source is catching up or down
+
+Nothing in the app's top bar or banners announces it. The effect shows only
+where you read that source:
+
+- Reads from that source may be missing or out of date. Balances, token lists
+  and search results can trail the chain until the index reads the latest
+  blocks. A workspace can still say that a particular read failed.
+- Writes keep working. Minting, inscribing, etching, deploying, transferring
+  and every other write stay available, and none of them waits for an index.
+- When Inscribe picks outputs to pay fees, it never spends an output whose
+  inscriptions, runes or Atomicals it cannot verify. If an index has not
+  reached the block that created an output, that one output is skipped. Other
+  outputs still pay.
+- A feature an operator switched off is a different thing from a source that
+  is down, with a different fix.
+
+## What the portfolio shows while a source is down
+
+The portfolio reads several independent sources: the Bitcoin node for your
+balance, the Ordinals index for inscriptions and Runes, and separate indexes
+for Mezcal, SRC-20, OP_DROP and OP_RETURN names. One of them being down does
+not empty the page; the rest still answer and what they report is still shown.
+
+When a source does not answer, a notice above your holdings says that some of
+them could not be loaded, so they are missing from this page, and that nothing
+you own has changed.
+
+An empty portfolio is never presented as an answer while a source is silent.
+The page says that nothing was found in the sources that answered and that this
+is not a complete picture of what the address holds. "No assets found for this
+address" appears only when every source answered.
+
+This applies per source. If only the Ordinals index is behind, your Mezcal,
+SRC-20 and OP_DROP balances are still real numbers from indexes that answered.
+SRC-20 balance reads need their own source to answer; a different protocol
+index cannot confirm those balances. An unavailable read does not mean the
+address holds zero tokens.
+
+A catalog can also omit a metric that its source does not measure. An unknown
+mint or transaction count is not zero and should not be used to compare token
+activity. Token supply, holder counts and activity counts are different facts.
+
+## Getting back to an order you left
+
+![The life of a commit-address order. You see the full cost, you pay the commit
+address once, Universe detects the payment and broadcasts the reveal, and the
+reveal confirms. Closing the tab after paying does not lose the order. An order
+with no payment inside one hour expires.](../../assets/order-lifecycle.svg)
+
+Access to an order is a secret Inscribe keeps in the browser's memory and never
+writes to storage. That is what stops another site reading it, and it means a
+reload lets it go. Reopening an order asks your wallet to prove it owns the
+order before any payment detail is shown, or accepts an encrypted recovery kit
+if you saved one.
+
+Home lists the orders this browser started under "Orders you started in this
+browser", newest first, with the workflow, the order reference, and how long
+ago it was recorded. Opening one takes you to its status page, where the
+ownership check above runs. You can forget an entry at any time, and an order
+that finishes drops off on its own.
+
+The list is a set of references. It holds the order id, the workflow, and the
+time this browser saw it. It never holds the order secret, an address, an
+amount, or anything about your wallet, and it is not sent anywhere. It is kept
+to the 50 most recent orders and to 30 days.
+
+Because it cannot read an order without the secret, the list does not show a
+status. It tells you the order exists and how to reach it; the status page,
+after the ownership check, tells you where the order stands.
+
+An order started before this list existed still appears, because its reference
+was already in the browser. Those entries carry no time and say so rather than
+showing an age that would be wrong.
+
+## When a screen cannot load
+
+Each screen loads additional application files. An older tab may ask for a
+file replaced by a release. A dropped connection or a temporary server error
+can also prevent a current file from loading, even when the page frame appears.
+A recovery message alone does not establish which of these happened.
+
+Reload once to fetch the current files. If the same failure returns, wait and
+try later. Data requests may fail independently after a screen opens; follow
+the notice beside the affected read. Retrying a read does not require a new
+order, payment, signature or broadcast.
+
+Nothing you started is lost by the reload. The orders this browser recorded are
+listed on Home when it comes back, and your wallet reconnects the way it did
+before. Reopening an order still asks your wallet to prove it owns the order,
+as it does after any reload, because the order secret is only ever held in
+memory.
+
+## Safety gates
+
+Some research protocols remain visible for documentation or controlled-network work while production actions stay disabled. Universe does not turn these features on merely to make a status page appear healthy. Mainnet writes require the protocol's network profile, independent authorization, authoritative index, transaction safety checks, and a verified readiness canary.
+
+CAT-20 transaction features remain fail-closed when the required Fractal data and signing dependencies are unavailable. A CAT tracker that is only catching up does not block minting. Market discovery reports that dependency state directly instead of returning a misleading empty market.
+
+## Contributor validation infrastructure, 9 October 2026
+
+The API repair candidate removes GitHub-hosted runner routing. Protected
+`main` and `develop` push, schedule and manual runs retain the existing
+self-hosted fleet. Same-repository pull requests and other branch runs require
+a separate isolated self-hosted pool. Existing fork pull-request guards remain
+in place; external fork code is not admitted by this change.
+
+The isolated pool is a provisioning prerequisite. Contributor validation is
+awaiting that pool, and the existing fleet was offline during the current
+read-only inventory. Source checks do not qualify a workflow run. All required
+build, test, security and release gates remain required at the accepted commit.
+No PR, deployment or workflow dispatch was performed for this routing change.
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-10-09
+
+===== inscribe-docs/reference/release-evidence =====
+# How releases are checked
+
+What happens before a new version of Inscribe goes live.
+
+| Step | What is checked |
+| --- | --- |
+| 1. **Build** | The version is made from one exact state of the code |
+| 2. **Test** | Real pages open in real browsers, on phone and desktop size |
+| 3. **Compare** | What goes live is the same as what was tested |
+| 4. **Look** | The live app must answer and show the new version |
+
+If a check fails, that is written down and stays visible to the team.
+
+**A tested release does not mean that every protocol is open.** See [What works today](/docs-inscribe/start/status/).
+
+## Next
+
+- [Accessibility](/docs-inscribe/reference/accessibility/)
+- [What changed](/docs-inscribe/about/changelog/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/reference/social-previews =====
+# Link previews
+
+What people see when you share a link to Inscribe.
+
+Paste a link from Inscribe into a chat, and a picture with a title appears.
+
+| You share | They see |
+| --- | --- |
+| A page, a tool or a protocol | Its name, one sentence and a picture |
+| A token or an item | Its own name and picture |
+| Your portfolio, activity, watchlist or an order | Nothing about you |
+
+Private pages also tell search engines not to list them. A preview never holds your address, your balance or an order.
+
+The old picture still shows? Chat apps keep a copy for a while.
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/reference/wallets =====
+# Compare the wallets
+
+The five wallets that connect to Inscribe, what each one is good at, how often you sign, and what your wallet decides on its own.
+
+| Wallet | Good for | Know this first |
+| --- | --- | --- |
+| **Universe** | All of Bitcoin Universe | Not installed? Inscribe opens the store page |
+| **UniSat** | Ordinals, BRC-20, Runes | Locked? You connect again |
+| **Xverse** | Ordinals, Stamps, Runes | |
+| **OKX** | Many chains | It may show one address only |
+| **Wizz** | Ordinals, Atomicals, Runes | One address for everything |
+
+[What the two addresses are for](/docs-inscribe/concepts/wallets-and-addresses/)
+
+## How often do I sign?
+
+| You do this | You sign |
+| --- | --- |
+| Create, launch, mint | **Once.** You pay the order |
+| Create a child of your inscription | **Twice.** You pay, then you move the parent. The second one waits 15 minutes, then Inscribe asks again |
+| Use your own rare satoshi | **Twice** |
+| Send TAP | **Twice** |
+| Send BRC-20 or BLOCK-20 | **Twice**, with a confirmation in between |
+| Taproot Assets | A message first, then each action |
+
+## Connecting is not paying
+
+When you connect, Inscribe sees your addresses. It cannot spend. Each payment opens your wallet and you approve it there.
+
+Another network, or a wallet that does not answer? Look under **Connection options**.
+
+:::caution[Sending from the wallet itself]
+There your wallet picks the coins, not Inscribe. It could pick one that carries an inscription.
+[How your items are protected](/docs-inscribe/safety/asset-safety/)
+:::
+
+## Related
+
+- [Your first inscription](/docs-inscribe/create/first-inscription/)
+- [Taproot Assets](/docs-inscribe/protocols/taproot-assets/): your wallet must use a `bc1p` address
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/safety/asset-safety =====
+# Keep your items safe
+
+How Inscribe avoids spending your collectibles by accident, and what to check yourself.
+
+Your art and tokens sit on small amounts of bitcoin. Spend that bitcoin by accident and the item goes with it.
+
+## One wallet, two addresses
+
+- **Payment address**: Bitcoin you can spend. It pays the fees.
+- **Ordinals address**: Your art, Runes and tokens. Keep spending money out of here.
+
+## What Inscribe does
+
+- **Leaves your items alone**: Bitcoin known to hold an item never pays a fee.
+- **Uses plain bitcoin first**: Anything unknown comes last.
+- **Warns before you pay**: It lists items it can see on the address you pay from.
+
+## What you should check
+
+Your wallet picks the bitcoin for a payment, not Inscribe.
+
+- **Pay from an address with only bitcoin on it.** This is the safest habit.
+- **See a warning?** Pay from another address, or pick the bitcoin yourself in your wallet.
+- **No warning is not a promise.** Inscribe can only warn about items it knows.
+
+## Not enough bitcoin?
+
+Inscribe may hold some back because it carries an item. It shows how much, and why. Add plain bitcoin, or choose a lower fee.
+
+To choose the bitcoin yourself, open **Split UTXO** or **Custom transaction** in the app. Both show what each amount holds.
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-09-01
+
+===== inscribe-docs/safety/order-recovery =====
+# If an order stops
+
+Paid, but nothing happens? Find what you see and what to do next.
+
+- **Do not pay twice**: Your order is kept, and a slow or late payment still counts.
+- **Never share your 12 words**: Nobody from Universe will ask for them.
+
+  <a class="ins-cta ins-cta--primary" href="/docs-inscribe/recovery/navigator/">Find my next step</a>
+
+## Your payment
+
+| What you see | What to do |
+| --- | --- |
+| You paid, but it does not show | Compare the address in your wallet with the one on the order. Is it the same? Then wait. |
+| You paid too little | **Stop. Do not send the missing part**, it is not added up. [Ask us](#ask-us). |
+| You paid too much | Nothing. The rest goes back to the address that paid. A few sats stay with your item. |
+| The hour ran out before you paid | Start a new order. The old price is no longer good. |
+| The hour ran out after you paid | Wait. A late payment is still found. |
+
+Only **one payment with the full total** starts an order. Do you pay from an exchange? Check that its fee is not taken
+out of the amount.
+
+## Stuck payment
+
+Your payment does not confirm because its fee is too low. Raise the fee of the same payment:
+
+1. Open [Fix a stuck payment](https://inscribe.bitcoinuniverse.io/fix-payment) with the wallet that paid.
+2. Choose your payment, then **Speed it up**.
+3. Check the cost and sign.
+
+You pay only the network. Did you pay from an exchange? Then you can only wait.
+
+## Lost order
+
+| You have | Do this |
+| --- | --- |
+| The same browser | Open [Home](https://inscribe.bitcoinuniverse.io/home). Your orders are listed there. |
+| The same wallet | Connect it and open [Activity](https://inscribe.bitcoinuniverse.io/activity). |
+| A recovery kit | Open the order page and restore the kit there. |
+
+Your wallet asks for a signature to prove the order is yours. It costs nothing.
+
+## Your item
+
+| What you see | What to do |
+| --- | --- |
+| **Inscribing** for a long time | Wait. If sending fails, Inscribe sends the same transaction again by itself. |
+| **Order stopped** | Paid? Do not start again. [Ask us](#ask-us). |
+| **On Bitcoin**, but not in your wallet | Wait a few blocks. |
+| Sent to a wrong address | Is it yours? Open it there. If not, nobody can bring it back. |
+
+## Leftover sats
+
+Every item sits on a few hundred sats or more. [Recover sats](https://inscribe.bitcoinuniverse.io/recover-sats) takes out
+what the item does not need, and shows both fees before you sign. Wait for **Recovery complete** before you move the item.
+
+## Ask us
+
+Write to us on [Discord](https://discord.gg/Tza3V9aNBx) or [GitHub](https://github.com/bitcoinuniverseio/docs-inscribe/issues).
+Send the order link, the payment ID and both amounts. Never send your 12 words, a key or a recovery kit.
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/start/before-you-spend =====
+# Before you spend anything
+
+Four mistakes that cost people money on Bitcoin, and what to check before you sign. One minute to read.
+
+**Nobody can undo a confirmed payment.** Not you, not your wallet, not us. So take a minute before you sign.
+
+## Four checks
+
+1. **The address.** Is it the one you want? Your wallet has two: one for bitcoin, and one for inscriptions and tokens.
+   [Which is which](/docs-inscribe/concepts/wallets-and-addresses/)
+2. **The total.** Does your wallet ask for the same amount that Inscribe showed? If not, reject it.
+   [What it costs](/docs-inscribe/create/what-it-costs/)
+3. **What pays.** Use an address that holds only bitcoin. A coin with an inscription looks like any other coin to many
+   wallets. [How your items are protected](/docs-inscribe/safety/asset-safety/)
+4. **Paid already?** Never pay a second time to fix the first. [Find your order](/docs-inscribe/safety/order-recovery/)
+
+## If you see a warning
+
+Inscribe does not pick coins where it found an inscription, a rune or a token. But when you pay from your wallet's own
+send screen, the **wallet** picks the coins. Inscribe can only warn you. Read that warning before you go on.
+
+## This is normal
+
+| You see | Why |
+| --- | --- |
+| **In progress**, although Bitcoin confirmed it | Inscribe waits until the item shows in your wallet. |
+| You closed the tab | Inscribe goes on with a paid order. Find it on **Home**. If it does not move on, [get help here](/docs-inscribe/safety/order-recovery/). |
+| The hour is over | Only the price ends. Your order stays. If you have paid, do not pay again. |
+
+## This needs you
+
+| You see | What to do |
+| --- | --- |
+| Your payment does not confirm | The fee is too low. [Raise it](/docs-inscribe/safety/order-recovery/#stuck-payment) |
+| You sent too little | Stop. The missing part is not added up. [Ask us](/docs-inscribe/safety/order-recovery/#ask-us) |
+
+## Next
+
+- [Try it with your own numbers](/docs-inscribe/labs/transaction-review/)
+- [Your first inscription](/docs-inscribe/create/first-inscription/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/start/status =====
+# What works today
+
+What you can always use in Inscribe, what may be switched off, what is not finished, and what to do when a button stays off.
+
+## Ready to use
+
+Inscriptions, collections and these protocols. Try anything new with a small amount first.
+
+Alkanes, Bitcoin Stamps, BLOCK-20, BRC-20, DUST-20, Mezcal, OP-20, Ordinals, Runes, SRC-101, SRC-20, TAP.
+
+## May be off
+
+Finished, but we can switch them off. The page still opens and tells you.
+
+ARC-20, Atomicals, Atomicals NFTs, ChainBloom, Doginals, DROPS, OP_DROP, Realms, Subrealms, TAP on Doge.
+
+## Not finished
+
+Do not rely on these yet.
+
+AVM, CAT-20.
+
+- **CAT-20**: you cannot create, mint or send it.
+- **AVM**: you can write a contract and learn. You cannot put one on Bitcoin.
+- **Witness Circles**: not finished.
+
+[More that is not ready](/docs-inscribe/protocols/other/)
+
+## You can look, not create
+
+Bitmap, DRC-20, UNAT.
+
+They show in your portfolio and in search.
+
+## A button stays off?
+
+| You see | What to do |
+| --- | --- |
+| The page says the feature is off | Nothing is wrong with your wallet. Use another protocol, or come back later |
+| A balance or a list is missing | The data may be behind. Your coins are not gone, and you can still create and send |
+| You paid already | Do not pay again. [Find your order](/docs-inscribe/safety/order-recovery/) |
+
+## Real money
+
+Everything here is on Bitcoin mainnet. TAP on Doge and Doginals are on Dogecoin.
+Inscribe never holds your coins.
+
+## Related
+
+- [What you can do with each protocol](/docs-inscribe/protocols/coverage/)
+- [Where the data comes from](/docs-inscribe/concepts/source-freshness/)
+- [What changed](/docs-inscribe/about/changelog/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
+
+===== inscribe-docs/start/what-you-can-create =====
+# What you can create
+
+Pictures, text, tokens and Runes on Bitcoin.
+
+- **Art and text**: One at a time, or many at once.
+- **Collections**: Keep your pieces together.
+- **Tokens**: Create, mint and send them.
+- **Runes**: Give your token a name on Bitcoin.
+
+## Pick how to start
+
+  - <strong><a href="/docs-inscribe/guided/">Plan it</a></strong>Say what you want to make. See the steps and the cost.
+  - <strong><a href="/docs-inscribe/practice/">Practice it</a></strong>Sample data. Nothing is spent.
+  - <strong><a href="https://inscribe.bitcoinuniverse.io">Make it</a></strong>Check the total, then sign.
+
+A confirmed payment cannot be undone. [See what it costs](/docs-inscribe/create/what-it-costs/) first.
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-09-02
+
+===== inscribe-docs/troubleshooting/failure-states =====
+# What a message means
+
+Something did not work or looks empty. Find what you see, and what to do about it.
+
+**Did you already pay? Do not pay again.** [Find your order first.](/docs-inscribe/manage/pending-orders/)
+
+## Your order
+
+| You see | What to do |
+| --- | --- |
+| It waits for payment, but the hour is over | Not paid? Start a new order. Paid? [Get it going](/docs-inscribe/safety/order-recovery/) |
+| You sent too little | Stop. Do not send the missing part, it is not added up. [Ask us](/docs-inscribe/safety/order-recovery/#ask-us) |
+| **Order stopped** | [Find the next step](/docs-inscribe/recovery/navigator/) |
+| It has been in progress for a long time | Look at the network fee. [Raise it](/docs-inscribe/safety/order-recovery/#stuck-payment) if Bitcoin is busy. |
+
+## Your items and balance
+
+| You see | What to do |
+| --- | --- |
+| A part of your portfolio could not be loaded | Nothing you own has changed. Try again in a few minutes. |
+| A new item or balance is missing | Wait a few blocks, then look again. |
+| Not enough bitcoin, but you have some | Those coins hold items or are too new. Send a little plain bitcoin to your payment address. |
+| The warning that your address holds items | Your wallet picks the coins that pay. Pay from an address with only bitcoin on it. |
+| **Unverified** next to a coin | Inscribe could not check what is on it. Do not spend it as plain bitcoin. |
+
+You can keep minting and inscribing while a list is loading or incomplete.
+
+## Fees
+
+| You see | What to do |
+| --- | --- |
+| **Normal** and **Fast** cost the same | Bitcoin has room. Take **Normal**. |
+| The total is higher than you expected | The network fee grows with the size of your content. [What it costs](/docs-inscribe/create/what-it-costs/) |
+
+## The app
+
+| You see | What to do |
+| --- | --- |
+| Text is too small or hard to read | Open **Settings** and turn on **Large text** or **High contrast**. |
+| Reload, or a new version | Reload the page. Your orders are kept. Text you did not save may be lost. |
+| A page is not found, or its button stays off | This feature is not available yet. [What works today](/docs-inscribe/start/status/) |
+
+**Try again** buttons only load something again. They never pay, sign or send.
+
+## Still stuck?
+
+- [If an order stops](/docs-inscribe/safety/order-recovery/)
+- [Every order state](/docs-inscribe/reference/order-states/)
+
+---
+Source: bitcoinuniverseio/docs-inscribe@b816c9f929dd (2026-12-27T13:48:55.851Z)
+Last verified: 2026-12-27
