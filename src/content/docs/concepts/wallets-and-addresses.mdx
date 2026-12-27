@@ -1,114 +1,81 @@
 ---
-title: Wallets and the two addresses
-description: Why an Ordinals wallet keeps a payment address and an Ordinals address, what each one is for, how Inscribe keeps them apart, and which wallets it connects to.
+title: Your two addresses
+description: Why your wallet has a payment address and an Ordinals address, what each one is for, and which five wallets connect to Inscribe.
 provenance:
   owner: bitcoinuniverseio/inscribe
   chain: Bitcoin
   network: mainnet
   release: Continuous, from a verified commit
   lifecycle: Stable
-  lastVerified: 2026-09-01
+  lastVerified: 2026-12-27
 ---
 
 import Icon from '../../../components/Icon';
 
-The single most useful thing to understand before you spend anything: your wallet almost
-certainly has two Bitcoin addresses, and they do different jobs.
+export const wallets = [
+  ['xverse', 'Xverse'],
+  ['unisat', 'UniSat'],
+  ['okx', 'OKX Wallet'],
+  ['wizz', 'Wizz'],
+  ['universe', 'Universe'],
+];
 
-## One wallet, two addresses
+Most Bitcoin wallets have two addresses. They do different jobs.
 
 <ul class="ins-duo">
   <li>
     <span class="ins-path__icon"><Icon name="wallet" /></span>
     <strong>Payment address</strong>
-    <span>Bitcoin you can spend. It pays for orders and fees.</span>
+    <span>Your bitcoin. It pays for orders and fees.</span>
     <code>bc1q... or 3...</code>
   </li>
   <li>
     <span class="ins-path__icon"><Icon name="etch" /></span>
     <strong>Ordinals address</strong>
-    <span>Collectibles, Runes and tokens. Keep fee money out of it.</span>
+    <span>Your inscriptions, Runes and tokens. Keep fee money out of it.</span>
     <code>bc1p...</code>
   </li>
 </ul>
 
-An Ordinals wallet keeps a payment address for spendable bitcoin and a Taproot Ordinals
-address for inscriptions, Runes and token balances. Inscribe reads both, keeps them apart,
-and signs each action from the address that actually holds what it moves.
+Inscribe reads both and keeps them apart. It shows your bitcoin from the payment address only,
+because the coins at the Ordinals address carry your items.
 
-The bitcoin balance card reports the payment address on its own. Satoshis sitting at an
-Ordinals address are carrying assets and are not spendable from there, so adding the two
-figures together would tell you that you can spend money you cannot.
+## Which one do I use?
 
-There is one rule the product holds itself to, and it is worth knowing as a reader:
-
-> Payment addresses fund orders. Destination and recipient addresses receive assets. A
-> wallet adapter must not silently substitute one for the other.
-
-## Which address does what
-
-| Question | Answer |
+| You want to | Address |
 | --- | --- |
-| Which address pays for an order? | The payment address |
-| Which address receives the inscription? | The Ordinals address, or whatever destination you name |
-| Which address pays a network fee? | The payment address, funded only from screened plain-bitcoin outputs |
-| Which address signs a transfer of an inscription? | The one holding it, which is the Ordinals address |
-| Which balance is "my bitcoin"? | The payment address balance |
+| Pay for an order or a fee | Payment |
+| Receive an inscription, a Rune or a token | Ordinals |
+| Receive bitcoin | Payment |
+| Send an inscription | Ordinals. It signs, because it holds the item |
 
-## Supported wallets
+## Wallets you can connect
 
-Inscribe connects to five wallets. All five are production integrations.
+<ul class="ins-names">
+  {wallets.map(([id, name]) => (
+    <li>
+      <img class="ins-logo" src={`/docs-inscribe/logos/wallet-${id}.webp`} alt="" width="40" height="40" loading="lazy" decoding="async" />
+      <span>{name}</span>
+    </li>
+  ))}
+</ul>
 
-| Wallet | What it covers | Address model |
-| --- | --- | --- |
-| Universe | The Bitcoin Universe wallet | Payment and Ordinals addresses |
-| UniSat | Ordinals, BRC-20, Runes | Payment and Taproot addresses |
-| Xverse | Ordinals, Stamps, Runes | Payment and Ordinals addresses, declared explicitly |
-| OKX | Multi-chain | Payment and Ordinals where the provider exposes them |
-| Wizz | Bitcoin, Ordinals, Atomicals and Runes | One active address, see below |
+- **Wizz has one address.** It pays and receives, so be careful which coins you spend.
+- **UniSat asks you to connect again** when the extension is locked. Inscribe never uses an address the wallet did not just confirm.
 
-Two limitations are worth reading before you pick one:
+[Compare the wallets](/docs-inscribe/reference/wallets/)
 
-- **Wizz exposes a single active address.** Inscribe does not invent a second one to fill
-  the gap, so a flow that genuinely needs two distinct addresses behaves differently here.
-  Mobile support varies by Wizz version, and an optional operation the installed version
-  does not support fails rather than silently doing something else.
-- **UniSat sessions are not revived from memory.** If the extension cannot confirm a live
-  active account, Inscribe drops the session rather than trusting a stored address. You
-  reconnect; you never act against an address the wallet has not just confirmed.
+## No wallet yet?
 
-If Universe Wallet is not installed, its install action and the `/wallet` shortcut open
-the reviewed browser-store listing.
+You can still look around, see prices, paste any address into **Explore**, and follow
+addresses in **Watchlist**. You need a wallet only to sign.
 
-The wallet chooser keeps network, retry and diagnostic controls under **Connection
-options**, so the first choice stays focused on picking a wallet.
-
-## How Inscribe tells the two apart
-
-By address form. A Taproot address, one starting `bc1p` on mainnet, is treated as the
-Ordinals address, because that is where inscriptions live. When a wallet exposes only one
-address, that address is used for both jobs, and Inscribe does not pretend otherwise.
-
-When it looks up what you hold, it checks Taproot addresses first for the same reason.
-
-## You do not need a wallet to look
-
-Connecting is required only for actions needing a signature. Without a wallet you can:
-
-- browse every workspace and read live protocol data;
-- price an action in full, including the fee tiers;
-- paste any address into **Explore** and see everything it holds;
-- track addresses in **Watchlist** without connecting them.
-
-## What Inscribe cannot control
-
-When you send bitcoin from your wallet's own send screen, your wallet chooses which
-outputs to spend, not Inscribe. Inscribe warns where it can see a risk, but it cannot
-change that selection. Read [asset safety](/docs-inscribe/safety/asset-safety/) for what
-that warning says and when it appears.
+:::caution[Sending from the wallet itself]
+There your wallet picks the coins, not Inscribe. It could pick one that carries an inscription.
+[How your items are protected](/docs-inscribe/safety/asset-safety/)
+:::
 
 ## Related
 
-- [Asset safety](/docs-inscribe/safety/asset-safety/)
-- [Wallet matrix](/docs-inscribe/reference/wallets/)
 - [Your first inscription](/docs-inscribe/create/first-inscription/)
+- [Before you spend anything](/docs-inscribe/start/before-you-spend/)
