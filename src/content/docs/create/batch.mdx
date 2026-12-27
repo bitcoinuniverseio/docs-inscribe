@@ -1,0 +1,76 @@
+---
+title: Inscribe many texts at once
+description: Turn a list into up to 1,000 inscriptions with one payment. How it works, what it costs, and why a long list waits a little.
+protocols: [ordinals]
+operations: [inscribe]
+provenance:
+  owner: bitcoinuniverseio/inscribe
+  chain: Bitcoin
+  network: mainnet
+  release: Continuous, from a verified commit
+  lifecycle: Stable, ungated
+  lastVerified: 2026-12-27
+tableOfContents: false
+---
+import Icon from '../../../components/Icon'
+
+One line, one inscription. Up to 1,000 lines, one payment, one signature.
+
+<ol class="ins-guide">
+  <li>
+    <h2>1. Choose Bulk and paste your list</h2>
+    <p>Empty lines are skipped. <strong>Repeat same text</strong> writes one text many times.</p>
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-inscribe-batch-1.webp" width="780" height="1560" alt="The Text tab on a phone with Bulk selected, and the choice between one line per inscription and repeating the same text" />
+  </li>
+  <li>
+    <h2>2. Check address, fee and total</h2>
+    <p>The total is for all of them together.</p>
+    <img class="ins-phone" src="/docs-inscribe/screens/vw-ordinals-inscribe-batch-2.webp" width="780" height="1560" loading="lazy" alt="The receiving address, the four steps of the order, and Normal, Fast and Custom fees" />
+  </li>
+  <li>
+    <h2>3. Read it once more, then pay</h2>
+    <p>Nobody can change it afterwards.</p>
+    <ul class="ins-checks">
+      <li><span class="ins-path__icon"><Icon name="check" /></span><span><strong>The number of items</strong>Is it the number you expect?</span></li>
+      <li><span class="ins-path__icon"><Icon name="shield" /></span><span><strong>First and last line</strong>A mistake in your list is in every item.</span></li>
+      <li><span class="ins-path__icon"><Icon name="wallet" /></span><span><strong>The address</strong>All items go there.</span></li>
+    </ul>
+  </li>
+</ol>
+
+<p class="ins-plan__actions">
+  <a class="ins-cta ins-cta--primary" href="https://inscribe.bitcoinuniverse.io/inscribe">Open Inscribe</a>
+  <a class="ins-cta" href="/docs-inscribe/practice/">Practice first</a>
+</p>
+
+## What it costs
+
+| Part | How it grows |
+| --- | --- |
+| Service fee | 1,500 sats, once for the whole list |
+| Network fee | With every line and every letter |
+| Sats kept with each item | 330 sats per item at a `bc1p` address |
+
+## Why it waits
+
+| Items | Blocks to wait before they are made |
+| --- | --- |
+| Up to 22 | None |
+| 23 to 500 | 1 |
+| More than 500 | 3 |
+
+Then they are sent in groups of up to 24. You can close the tab.
+
+## If something is not right
+
+| You see | What to do |
+| --- | --- |
+| The number of items is wrong | Look for a line break in the middle of a text. Fix it before you pay. |
+| No **Bulk** button | Choose **Ordinals**. The others take one item at a time. |
+| Some items are there, some are not | Wait. The rest is sent again by itself, and you do not pay twice. |
+| Nothing for a long time | [Find your order](/docs-inscribe/manage/pending-orders/) |
+
+## Next
+
+- [Make a collection](/docs-inscribe/create/collections/)
+- [How an order works](/docs-inscribe/concepts/order-lifecycle/)
