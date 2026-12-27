@@ -12,14 +12,6 @@ provenance:
 
 import Icon from '../../../components/Icon';
 
-export const wallets = [
-  ['xverse', 'Xverse'],
-  ['unisat', 'UniSat'],
-  ['okx', 'OKX Wallet'],
-  ['wizz', 'Wizz'],
-  ['universe', 'Universe'],
-];
-
 Most Bitcoin wallets have two addresses. They do different jobs.
 
 <ul class="ins-duo">
@@ -52,12 +44,11 @@ because the coins at the Ordinals address carry your items.
 ## Wallets you can connect
 
 <ul class="ins-names">
-  {wallets.map(([id, name]) => (
-    <li>
-      <img class="ins-logo" src={`/docs-inscribe/logos/wallet-${id}.webp`} alt="" width="40" height="40" loading="lazy" decoding="async" />
-      <span>{name}</span>
-    </li>
-  ))}
+  <li><img class="ins-logo" src="/docs-inscribe/logos/wallet-xverse.webp" alt="" width="40" height="40" loading="lazy" decoding="async" /><span>Xverse</span></li>
+  <li><img class="ins-logo" src="/docs-inscribe/logos/wallet-unisat.webp" alt="" width="40" height="40" loading="lazy" decoding="async" /><span>UniSat</span></li>
+  <li><img class="ins-logo" src="/docs-inscribe/logos/wallet-okx.webp" alt="" width="40" height="40" loading="lazy" decoding="async" /><span>OKX Wallet</span></li>
+  <li><img class="ins-logo" src="/docs-inscribe/logos/wallet-wizz.webp" alt="" width="40" height="40" loading="lazy" decoding="async" /><span>Wizz</span></li>
+  <li><img class="ins-logo" src="/docs-inscribe/logos/wallet-universe.webp" alt="" width="40" height="40" loading="lazy" decoding="async" /><span>Universe</span></li>
 </ul>
 
 - **Wizz has one address.** It pays and receives, so be careful which coins you spend.
