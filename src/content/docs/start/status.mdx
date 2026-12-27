@@ -15,21 +15,21 @@ import ProtocolNames from '@components/ProtocolNames.astro';
 
 ## Ready to use
 
-Inscriptions, collections and these protocols. We check them with every release.
+Inscriptions, collections and these protocols. Try anything new with a small amount first.
 
-<ProtocolNames state="core" label="Ready to use" />
+<ProtocolNames group="on" label="Ready to use" />
 
 ## May be off
 
 Finished, but we can switch them off. The page still opens and tells you.
 
-<ProtocolNames state="enabled" label="May be off" />
+<ProtocolNames group="switched" label="May be off" />
 
 ## Not finished
 
 Do not rely on these yet.
 
-<ProtocolNames state="incomplete" label="Not finished" />
+<ProtocolNames group="unfinished" label="Not finished" />
 
 - **CAT-20**: you cannot create, mint or send it.
 - **AVM**: you can write a contract and learn. You cannot put one on Bitcoin.
@@ -39,7 +39,7 @@ Do not rely on these yet.
 
 ## You can look, not create
 
-<ProtocolNames state="not-implemented" label="You can look, not create" />
+<ProtocolNames group="viewOnly" label="You can look, not create" />
 
 They show in your portfolio and in search.
 

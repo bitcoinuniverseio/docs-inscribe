@@ -4,13 +4,15 @@ import coverage from '../data/protocol-coverage.json';
 import workspaces from '../data/workspaces.json';
 import ProtocolLogo from './ProtocolLogo';
 
+import { GROUPS } from '../data/protocol-groups.mjs';
+
 interface Props {
-  state: 'core' | 'enabled' | 'incomplete' | 'not-implemented';
+  group: keyof typeof GROUPS;
   label: string;
 }
-const { state, label } = Astro.props;
+const { group, label } = Astro.props;
 const rows = Object.entries(workspaces.protocols)
-  .filter(([, w]) => w.production === state)
+  .filter(([, w]) => GROUPS[group](w))
   .map(([id]) => ({ id, name: coverage.inscribable.find((p) => p.id === id)?.name ?? id }))
   .sort((a, b) => a.name.localeCompare(b.name));
 ---
